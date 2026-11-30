@@ -17,6 +17,40 @@
     "post": null
   },
   {
+    "id": 79553,
+    "title": "One-Day National Conference on Emerging Technologies for Sustainable Multidisciplinary Transformation: Evolution and Advancement in Education, Innovation, and Research [ETSMT-2027] on 6th February, 2027.",
+    "date": "2026-11-30",
+    "postedAt": "2026-11-30T12:00:00+05:30",
+    "category": "College Activity",
+    "topic": "noise",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/sal-education-0a5a105993.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/sal-education-0a5a105993.pdf",
+        "name": "One-Day National Conference on Emerging Technologies for Sustainable Multidisciplinary Transformation: Evolution and Advancement in Education, Innovation, and Research [ETSMT-2027]  on  6th February, 2027."
+      }
+    ],
+    "important": false,
+    "post": null
+  },
+  {
+    "id": 79552,
+    "title": "Pre-Submission Seminar of Kartik Chauhan (Enrollment No. : 221459910002; Biotechnology Discipline)",
+    "date": "2026-11-30",
+    "postedAt": "2026-11-30T12:00:00+05:30",
+    "category": "Circular",
+    "topic": "other",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/pre-submission-kartik-chauhan-9f74e18e53.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/pre-submission-kartik-chauhan-9f74e18e53.pdf",
+        "name": "Pre-Submission Seminar of Kartik Chauhan (Enrollment No.: 221459910002; Biotechnology Discipline)"
+      }
+    ],
+    "important": false,
+    "post": null
+  },
+  {
     "id": 79551,
     "title": "Pre-Submission Seminar of Shetlur Divya Sounderrajan (Enrollment No. : 199999903528; Management Discipline)",
     "date": "2026-11-30",
@@ -7394,39 +7428,5 @@
     ],
     "important": false,
     "post": null
-  },
-  {
-    "id": 49135,
-    "title": "Research Week-2026 schedule for Architecture discipline",
-    "date": "2026-09-11",
-    "postedAt": "2026-09-11T12:00:00+05:30",
-    "category": "PHD",
-    "topic": "noise",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/research-week-architect-e4975d564f.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/research-week-architect-e4975d564f.pdf",
-        "name": "Research Week_Architect.pdf"
-      }
-    ],
-    "important": false,
-    "post": null
-  },
-  {
-    "id": 49134,
-    "title": "Notification for Result Declaration of Bachelor of Pharmacy Semester 5 (Remedial) Recheck - Reassessment - Summer 2026 Examination",
-    "date": "2026-09-11",
-    "postedAt": "2026-09-11T12:00:00+05:30",
-    "category": "Circular",
-    "topic": "result",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/sem-5-remedial-659-recheck-reassemernt-659-e66073bcfa.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/sem-5-remedial-659-recheck-reassemernt-659-e66073bcfa.pdf",
-        "name": "Sem-5 Remedial - 659 Recheck Reassemernt 659.pdf"
-      }
-    ],
-    "important": false,
-    "post": "/blog/gtu-recheck-result-summer-2026.html"
   }
 ]

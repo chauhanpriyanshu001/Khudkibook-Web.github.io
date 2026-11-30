@@ -35,6 +35,76 @@
     }
   },
   {
+    "id": 79553,
+    "title": "One-Day National Conference on Emerging Technologies for Sustainable Multidisciplinary Transformation: Evolution and Advancement in Education, Innovation, and Research [ETSMT-2027] on 6th February, 2027.",
+    "rawTitle": "One-Day National Conference on Emerging Technologies for Sustainable Multidisciplinary Transformation: Evolution and Advancement in Education, Innovation, and Research [ETSMT-2027] on 6th February, 2027.",
+    "date": "2026-11-30",
+    "postedAt": "2026-11-30T12:00:00+05:30",
+    "category": "College Activity",
+    "categoryId": 5,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/sal-education-0a5a105993.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/sal-education-0a5a105993.pdf",
+        "name": "One-Day National Conference on Emerging Technologies for Sustainable Multidisciplinary Transformation: Evolution and Advancement in Education, Innovation, and Research [ETSMT-2027]  on  6th February, 2027."
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "noise",
+      "key": "noise:college activity",
+      "label": "College Activity",
+      "newsworthy": false,
+      "priority": 0
+    }
+  },
+  {
+    "id": 79552,
+    "title": "Pre-Submission Seminar of Kartik Chauhan (Enrollment No. : 221459910002; Biotechnology Discipline)",
+    "rawTitle": "Pre-Submission Seminar of Kartik Chauhan (Enrollment No.: 221459910002; Biotechnology Discipline)",
+    "date": "2026-11-30",
+    "postedAt": "2026-11-30T12:00:00+05:30",
+    "category": "Circular",
+    "categoryId": 1,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/pre-submission-kartik-chauhan-9f74e18e53.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/pre-submission-kartik-chauhan-9f74e18e53.pdf",
+        "name": "Pre-Submission Seminar of Kartik Chauhan (Enrollment No.: 221459910002; Biotechnology Discipline)"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:79552",
+      "label": "Circular",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
     "id": 79551,
     "title": "Pre-Submission Seminar of Shetlur Divya Sounderrajan (Enrollment No. : 199999903528; Management Discipline)",
     "rawTitle": "Pre-Submission Seminar of Shetlur Divya Sounderrajan (Enrollment No.: 199999903528; Management Discipline)",

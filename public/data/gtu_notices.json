@@ -17,6 +17,40 @@
     "post": null
   },
   {
+    "id": 79545,
+    "title": "Research Week-2026 schedule for Computer Science discipline",
+    "date": "2026-11-30",
+    "postedAt": "2026-11-30T12:00:00+05:30",
+    "category": "Circular",
+    "topic": "other",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/18.-computer-science-2026-533fe4d52d.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/18.-computer-science-2026-533fe4d52d.pdf",
+        "name": "Research Week-2026 schedule for Computer Science discipline"
+      }
+    ],
+    "important": false,
+    "post": null
+  },
+  {
+    "id": 79542,
+    "title": "GUIDELINES AND INSTRUCTIONS REGARDING ONLINE MARKS ENTRY FOR MCA Sem 4, MCA INTEGRATED SEM 6 TO 10, M. SC (IT)- INTEGRATED SEM 6 TO 9 WINTER-2026 EXAMINATION",
+    "date": "2026-11-30",
+    "postedAt": "2026-11-30T12:00:00+05:30",
+    "category": "Exam",
+    "topic": "other",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/0420-261130150810-001-60c1f55a43.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/0420-261130150810-001-60c1f55a43.pdf",
+        "name": "GUIDELINES AND INSTRUCTIONS REGARDING ONLINE MARKS ENTRY FOR MCA SEM-4, MCA INTEGRATED SEM 6 TO 10, M.SC (IT)- INTEGRATED SEM 6 TO 9  WINTER-2026 EXAMINATION"
+      }
+    ],
+    "important": false,
+    "post": null
+  },
+  {
     "id": 79539,
     "title": "Notification for result declaration of Bachelor of Engineering Semester 08 (Remedial) of Winter 2026 Examination.",
     "date": "2026-11-28",
@@ -7422,39 +7456,5 @@
     ],
     "important": false,
     "post": "/blog/gtu-winter-2026-exam-form-instructions.html"
-  },
-  {
-    "id": 49126,
-    "title": "Research Week-2026 schedule for Management discipline",
-    "date": "2026-09-10",
-    "postedAt": "2026-09-10T12:00:00+05:30",
-    "category": "PHD",
-    "topic": "noise",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/management-2026-dec108b950.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/management-2026-dec108b950.pdf",
-        "name": "Management_2026.pdf"
-      }
-    ],
-    "important": false,
-    "post": null
-  },
-  {
-    "id": 49125,
-    "title": "Instructions for filling the TERM EXTENSION REGULAR/ REMEDIAL Exam Forms of Master of Engineering (ME), Master of Arts (Hindu Studies), PG Diploma in Bioinformatics and M. Sc. (Industrial Biotechnology) for Winter – 2026 Examination",
-    "date": "2026-09-10",
-    "postedAt": "2026-09-10T12:00:00+05:30",
-    "category": "Circular",
-    "topic": "term-extension",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/img20260910-17130772-e3659ef0b3.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/img20260910-17130772-e3659ef0b3.pdf",
-        "name": "img20260910_17130772.pdf"
-      }
-    ],
-    "important": false,
-    "post": "/blog/gtu-winter-2026-term-extension-form.html"
   }
 ]

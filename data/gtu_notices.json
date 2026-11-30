@@ -35,6 +35,85 @@
     }
   },
   {
+    "id": 79545,
+    "title": "Research Week-2026 schedule for Computer Science discipline",
+    "rawTitle": "Research Week-2026 schedule for Computer Science discipline",
+    "date": "2026-11-30",
+    "postedAt": "2026-11-30T12:00:00+05:30",
+    "category": "Circular",
+    "categoryId": 1,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/18.-computer-science-2026-533fe4d52d.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/18.-computer-science-2026-533fe4d52d.pdf",
+        "name": "Research Week-2026 schedule for Computer Science discipline"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:79545",
+      "label": "Circular",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
+    "id": 79542,
+    "title": "GUIDELINES AND INSTRUCTIONS REGARDING ONLINE MARKS ENTRY FOR MCA Sem 4, MCA INTEGRATED SEM 6 TO 10, M. SC (IT)- INTEGRATED SEM 6 TO 9 WINTER-2026 EXAMINATION",
+    "rawTitle": "GUIDELINES AND INSTRUCTIONS REGARDING ONLINE MARKS ENTRY FOR MCA SEM-4, MCA INTEGRATED SEM 6 TO 10, M.SC (IT)- INTEGRATED SEM 6 TO 9 WINTER-2026 EXAMINATION",
+    "date": "2026-11-30",
+    "postedAt": "2026-11-30T12:00:00+05:30",
+    "category": "Exam",
+    "categoryId": 2,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/0420-261130150810-001-60c1f55a43.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/0420-261130150810-001-60c1f55a43.pdf",
+        "name": "GUIDELINES AND INSTRUCTIONS REGARDING ONLINE MARKS ENTRY FOR MCA SEM-4, MCA INTEGRATED SEM 6 TO 10, M.SC (IT)- INTEGRATED SEM 6 TO 9  WINTER-2026 EXAMINATION"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "session": "Winter 2026",
+      "sessionSlug": "winter-2026",
+      "sessionYear": "2026",
+      "sessionName": "Winter",
+      "semester": 4,
+      "semesterFrom": 6,
+      "semesterTo": 10,
+      "program": "Master of Computer Applications",
+      "programShort": "MCA",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:79542",
+      "label": "Exam",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
     "id": 79539,
     "title": "Notification for result declaration of Bachelor of Engineering Semester 08 (Remedial) of Winter 2026 Examination.",
     "rawTitle": "Notification for result declaration of Bachelor of Engineering Semester - 08 (Remedial) of Winter 2026 Examination.",

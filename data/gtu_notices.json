@@ -35,6 +35,125 @@
     }
   },
   {
+    "id": 79557,
+    "title": "INSTRUCTIONS FOR FILLING THE EXAM FORMS OF PGDDS Sem 1 [REGULAR] WINTER-2026 EXAMINATION",
+    "rawTitle": "INSTRUCTIONS FOR FILLING THE EXAM FORMS OF PGDDS SEM -1 [REGULAR] WINTER-2026 EXAMINATION",
+    "date": "2026-12-01",
+    "postedAt": "2026-12-01T12:00:00+05:30",
+    "category": "Exam",
+    "categoryId": 2,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/0426-261201151034-001-c4b08dd7a2.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/0426-261201151034-001-c4b08dd7a2.pdf",
+        "name": "INSTRUCTIONS FOR FILLING THE EXAM FORMS OF PGDDS SEM -1 [REGULAR] WINTER-2026 EXAMINATION"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "session": "Winter 2026",
+      "sessionSlug": "winter-2026",
+      "sessionYear": "2026",
+      "sessionName": "Winter",
+      "semester": 1,
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": true,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "exam-form",
+      "key": "exam-form:winter-2026",
+      "label": "Exam form — Winter 2026",
+      "newsworthy": true,
+      "priority": 8
+    }
+  },
+  {
+    "id": 79555,
+    "title": "Theory & Practical Exam Centre for BA, BI, BH and BV course semester 1 & 2 for W26 Examination - Phase II",
+    "rawTitle": "Theory & Practical Exam Centre for BA, BI, BH and BV course semester 1 & 2 for W26 Examination - Phase II",
+    "date": "2026-12-01",
+    "postedAt": "2026-12-01T12:00:00+05:30",
+    "category": "Exam",
+    "categoryId": 2,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/exam-centre-phase-ii-61affa225b.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/exam-centre-phase-ii-61affa225b.pdf",
+        "name": "Theory & Practical Exam Centre for BA, BI, BH and BV course semester 1 & 2 for W26 Examination - Phase II"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "semester": 1,
+      "semesterFrom": 1,
+      "semesterTo": 2,
+      "program": "Bachelor of Arts",
+      "programShort": "BA",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:79555",
+      "label": "Exam",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
+    "id": 79554,
+    "title": "Name Correction and Photo Upload Last Date 08-12-2026 Extension Circular for 16th Annual convocation Summer-2026 Passout",
+    "rawTitle": "Name Correction and Photo Upload Last Date 08-12-2026 Extension Circular for 16th Annual convocation Summer-2026 Passout",
+    "date": "2026-12-01",
+    "postedAt": "2026-12-01T12:00:00+05:30",
+    "category": "Convocation",
+    "categoryId": 19,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/name-correction-and-photo-upload-last-date-08-12-2026-extens-d15982e18d.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/name-correction-and-photo-upload-last-date-08-12-2026-extens-d15982e18d.pdf",
+        "name": "Name Correction and Photo Upload Last Date 08-12-2026 Extension Circular for 16th Annual convocation Summer-2026 Passout"
+      }
+    ],
+    "important": true,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "session": "Summer 2026",
+      "sessionSlug": "summer-2026",
+      "sessionYear": "2026",
+      "sessionName": "Summer",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:79554",
+      "label": "Convocation",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
     "id": 79553,
     "title": "One-Day National Conference on Emerging Technologies for Sustainable Multidisciplinary Transformation: Evolution and Advancement in Education, Innovation, and Research [ETSMT-2027] on 6th February, 2027.",
     "rawTitle": "One-Day National Conference on Emerging Technologies for Sustainable Multidisciplinary Transformation: Evolution and Advancement in Education, Innovation, and Research [ETSMT-2027] on 6th February, 2027.",

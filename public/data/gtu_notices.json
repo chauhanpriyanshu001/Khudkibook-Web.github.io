@@ -17,6 +17,48 @@
     "post": null
   },
   {
+    "id": 79561,
+    "title": "Public Viva-Voce Examination of Majithiya Devang Prafulchandra (179999912008) on 15/12/2026",
+    "date": "2026-12-02",
+    "postedAt": "2026-12-02T12:00:00+05:30",
+    "category": "Circular",
+    "topic": "other",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-devang-majithiya-ebaac425a4.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-devang-majithiya-ebaac425a4.pdf",
+        "name": "Public Viva-Voce Examination of Majithiya Devang Prafulchandra (179999912008) on 15/12/2026"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/0-majithiya-abstract-format-25-11-26-da15d22fa8.pdf",
+        "name": "Abstract"
+      }
+    ],
+    "important": false,
+    "post": null
+  },
+  {
+    "id": 79560,
+    "title": "Public Viva-Voce of Vishwa Vraj Shah (199999916504) on 14/12/2026",
+    "date": "2026-12-02",
+    "postedAt": "2026-12-02T12:00:00+05:30",
+    "category": "Circular",
+    "topic": "other",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-vishwa-shah-7f773af205.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-vishwa-shah-7f773af205.pdf",
+        "name": "Public Viva-Voce of Vishwa Vraj Shah (199999916504) on 14/12/2026"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/0-abstract-vishwa-shah-fdeb22ea5b.pdf",
+        "name": "Abstract"
+      }
+    ],
+    "important": false,
+    "post": null
+  },
+  {
     "id": 79559,
     "title": "Pre-Submission Seminar of Rabari Prachi Bhikhabhai (Enrollment No. : 232059901001; Pharmacy Discipline)",
     "date": "2026-12-02",
@@ -7370,43 +7412,5 @@
     ],
     "important": false,
     "post": "/blog/gtu-recheck-result-summer-2026.html"
-  },
-  {
-    "id": 49145,
-    "title": "Public Viva-Voce of Dhangar Dharmeshkumar Natthuram (219999913039) on 22/09/2026",
-    "date": "2026-09-14",
-    "postedAt": "2026-09-14T12:00:00+05:30",
-    "category": "PHD",
-    "topic": "noise",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Public Viva Voce Notice- Dharmesh Dhangar_436329.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Public Viva Voce Notice- Dharmesh Dhangar_436329.pdf",
-        "name": "Viva-Voce Notice"
-      },
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/0-Abstract of thesis (1)_525814.pdf",
-        "name": "Abstract"
-      }
-    ],
-    "important": false,
-    "post": null
-  },
-  {
-    "id": 49144,
-    "title": "Pre-Submission Seminar of Chauhan Pareshbhai Mansangbhai (199999913509); Computer/IT Engineering Discipline) on 21/09/2026",
-    "date": "2026-09-14",
-    "postedAt": "2026-09-14T12:00:00+05:30",
-    "category": "PHD",
-    "topic": "noise",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Paresh Chauhan_OS_789800.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Paresh Chauhan_OS_789800.pdf",
-        "name": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Paresh Chauhan_OS_789800.pdf"
-      }
-    ],
-    "important": false,
-    "post": null
   }
 ]

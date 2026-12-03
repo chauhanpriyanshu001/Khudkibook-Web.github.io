@@ -35,6 +35,41 @@
     }
   },
   {
+    "id": 79568,
+    "title": "Pre-Submission Seminar of Gohel Pooja Lalitbhai (Enrollment No. : 199999918501; Biomedical Engineering Discipline)",
+    "rawTitle": "Pre-Submission Seminar of Gohel Pooja Lalitbhai (Enrollment No.: 199999918501; Biomedical Engineering Discipline)",
+    "date": "2026-12-03",
+    "postedAt": "2026-12-03T12:00:00+05:30",
+    "category": "PHD",
+    "categoryId": 3,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/gohel-pooja-lalitbhai-os-d4002022dc.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/gohel-pooja-lalitbhai-os-d4002022dc.pdf",
+        "name": "Pre-Submission Seminar of Gohel Pooja Lalitbhai (Enrollment No.: 199999918501; Biomedical Engineering Discipline)"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "noise",
+      "key": "noise:phd",
+      "label": "PHD",
+      "newsworthy": false,
+      "priority": 0
+    }
+  },
+  {
     "id": 79567,
     "title": "Pre-Submission Seminar of Solanki Ajaykumar Manandbhai (Enrollment No. : 199999919546; Mechanical Engineering Discipline)",
     "rawTitle": "Pre-Submission Seminar of Solanki Ajaykumar Manandbhai (Enrollment No.: 199999919546; Mechanical Engineering Discipline)",

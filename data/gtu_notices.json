@@ -35,6 +35,41 @@
     }
   },
   {
+    "id": 79571,
+    "title": "Notification No: 320/2026 - List of Eligible/Not Eligible Candidates for the Personal Interview of Tenure Based Post of Director - GTU – School of Pharmacy (GTU-SP) (GTU Advt. No: 04/2026)",
+    "rawTitle": "Notification No: 320/2026 - List of Eligible/Not Eligible Candidates for the Personal Interview of Tenure Based Post of Director - GTU – School of Pharmacy (GTU-SP) (GTU Advt. No: 04/2026)",
+    "date": "2026-12-04",
+    "postedAt": "2026-12-04T12:00:00+05:30",
+    "category": "Recruitment",
+    "categoryId": 8,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-no.-320.2026-24767107a5.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-no.-320.2026-24767107a5.pdf",
+        "name": "Notification No: 320/2026 - List of Eligible/Not Eligible Candidates for the Personal Interview of Tenure Based Post of Director - GTU – School of Pharmacy (GTU-SP) (GTU Advt. No: 04/2026)"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "noise",
+      "key": "noise:recruitment",
+      "label": "Recruitment",
+      "newsworthy": false,
+      "priority": 0
+    }
+  },
+  {
     "id": 79570,
     "title": "ELECTIVE SUBJECT'S ENTRY FOR BCA Sem I (REGULAR) AND MCA INTEGRATED Sem I [REGULAR] WINTER 2026 EXAMINATION",
     "rawTitle": "ELECTIVE SUBJECT'S ENTRY FOR BCA SEM-I (REGULAR) AND MCA INTEGRATED SEM-I [REGULAR] WINTER 2026 EXAMINATION",

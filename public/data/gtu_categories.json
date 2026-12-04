@@ -1,7 +1,7 @@
 [
   {
     "name": "Exam",
-    "count": 159
+    "count": 161
   },
   {
     "name": "PHD",
@@ -28,16 +28,16 @@
     "count": 9
   },
   {
+    "name": "Convocation",
+    "count": 6
+  },
+  {
     "name": "College Activity",
     "count": 5
   },
   {
-    "name": "Convocation",
-    "count": 5
-  },
-  {
     "name": "Potential Funding Resources",
-    "count": 3
+    "count": 4
   },
   {
     "name": "UFM",

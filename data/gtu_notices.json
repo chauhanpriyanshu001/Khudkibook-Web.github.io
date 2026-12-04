@@ -35,6 +35,160 @@
     }
   },
   {
+    "id": 79578,
+    "title": "INSTRUCTIONS FOR FILLING THE EXAM FORMS OF BCA Sem 1 (REGULAR), MCA INTEGRATED Sem 1 (REGULAR) AND M. SC (IT)- INTEGRATED Sem 1 (REGULAR) WINTER-2026 EXAMINATION",
+    "rawTitle": "INSTRUCTIONS FOR FILLING THE EXAM FORMS OF BCA SEM-1 (REGULAR), MCA INTEGRATED SEM-1 (REGULAR) AND M.SC (IT)- INTEGRATED SEM-1 (REGULAR) WINTER-2026 EXAMINATION",
+    "date": "2026-12-04",
+    "postedAt": "2026-12-04T12:00:00+05:30",
+    "category": "Exam",
+    "categoryId": 2,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/0437-261204144508-001-5b21acbc4b.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/0437-261204144508-001-5b21acbc4b.pdf",
+        "name": "INSTRUCTIONS FOR FILLING THE EXAM FORMS OF BCA SEM-1 (REGULAR), MCA INTEGRATED  SEM-1 (REGULAR) AND M.SC (IT)- INTEGRATED SEM-1 (REGULAR) WINTER-2026 EXAMINATION"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "session": "Winter 2026",
+      "sessionSlug": "winter-2026",
+      "sessionYear": "2026",
+      "sessionName": "Winter",
+      "semester": 1,
+      "program": "Master of Computer Applications",
+      "programShort": "MCA",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": true,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "exam-form",
+      "key": "exam-form:winter-2026",
+      "label": "Exam form — Winter 2026",
+      "newsworthy": true,
+      "priority": 8
+    }
+  },
+  {
+    "id": 79577,
+    "title": "Subject selection for Bridge course for MCA Sem 1 Regular Winter-2026 Examination",
+    "rawTitle": "Subject selection for Bridge course for MCA Sem-1 Regular Winter-2026 Examination",
+    "date": "2026-12-04",
+    "postedAt": "2026-12-04T12:00:00+05:30",
+    "category": "Exam",
+    "categoryId": 2,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/bridge-course-mca-7d01ce6078.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/bridge-course-mca-7d01ce6078.pdf",
+        "name": "Subject selection for Bridge course for MCA Sem-1 Regular Winter-2026 Examination"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "session": "Winter 2026",
+      "sessionSlug": "winter-2026",
+      "sessionYear": "2026",
+      "sessionName": "Winter",
+      "semester": 1,
+      "program": "Master of Computer Applications",
+      "programShort": "MCA",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": true,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:79577",
+      "label": "Exam",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
+    "id": 79576,
+    "title": "16th Annual convocation - Option to Select In-person or Absentia: Last date extended",
+    "rawTitle": "16th Annual convocation - Option to Select In-person or Absentia : Last date extended",
+    "date": "2026-12-04",
+    "postedAt": "2026-12-04T12:00:00+05:30",
+    "category": "Convocation",
+    "categoryId": 19,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/circular-for-16th-annual-convocation-option-to-select-in-per-585a0d5c05.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/circular-for-16th-annual-convocation-option-to-select-in-per-585a0d5c05.pdf",
+        "name": "16th Annual convocation - Option to Select In-person or Absentia : Last date extended"
+      }
+    ],
+    "important": true,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:79576",
+      "label": "Convocation",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
+    "id": 79575,
+    "title": "Information about some research grants available during Dec. 26-Jan 27",
+    "rawTitle": "Information about some research grants available during Dec.26-Jan 27",
+    "date": "2026-12-04",
+    "postedAt": "2026-12-04T12:00:00+05:30",
+    "category": "Potential Funding Resources",
+    "categoryId": 24,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/jan-27-8259da1110.docx",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/jan-27-8259da1110.docx",
+        "name": "Information about some research grants available during Dec.26-Jan 27"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "noise",
+      "key": "noise:potential funding resources",
+      "label": "Potential Funding Resources",
+      "newsworthy": false,
+      "priority": 0
+    }
+  },
+  {
     "id": 79574,
     "title": "Guidelines and Instructions Regarding Online Marks Entry for Pharm. D Year-6 (Remedial) & Pharm D. (PB) Year- 3 (Remedial) Winter-2026 Examination",
     "rawTitle": "Guidelines and Instructions Regarding Online Marks Entry for Pharm.D Year-6 (Remedial) & Pharm D. (PB) Year- 3 (Remedial) Winter-2026 Examination",

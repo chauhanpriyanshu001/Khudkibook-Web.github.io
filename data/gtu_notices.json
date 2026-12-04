@@ -35,6 +35,84 @@
     }
   },
   {
+    "id": 79580,
+    "title": "Enrollment Process (A. Y. 2026-27) - Penalty Phase",
+    "rawTitle": "Enrollment Process (A.Y. 2026-27) - Penalty Phase",
+    "date": "2026-12-04",
+    "postedAt": "2026-12-04T12:00:00+05:30",
+    "category": "Academic",
+    "categoryId": 10,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261204165330-d7a8fbeffd.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261204165330-d7a8fbeffd.pdf",
+        "name": "Enrollment Process (A.Y. 2026-27) - Penalty Phase"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "academicYear": "2026-2027",
+      "academicYearSlug": "2026-2027",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:79580",
+      "label": "Academic",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
+    "id": 79579,
+    "title": "NCC as a General Elective Course Registration for A. Y. 2026-27",
+    "rawTitle": "NCC as a General Elective Course Registration for A.Y. 2026-27",
+    "date": "2026-12-04",
+    "postedAt": "2026-12-04T12:00:00+05:30",
+    "category": "Academic",
+    "categoryId": 10,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/manual-of-ncc-elective-1ddfa0788c.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/manual-of-ncc-elective-1ddfa0788c.pdf",
+        "name": "NCC as a General Elective Course Registration for A.Y. 2026-27"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/manual-of-ncc-elective-516ded4888.pdf",
+        "name": "Manual"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "academicYear": "2026-2027",
+      "academicYearSlug": "2026-2027",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:79579",
+      "label": "Academic",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
     "id": 79578,
     "title": "INSTRUCTIONS FOR FILLING THE EXAM FORMS OF BCA Sem 1 (REGULAR), MCA INTEGRATED Sem 1 (REGULAR) AND M. SC (IT)- INTEGRATED Sem 1 (REGULAR) WINTER-2026 EXAMINATION",
     "rawTitle": "INSTRUCTIONS FOR FILLING THE EXAM FORMS OF BCA SEM-1 (REGULAR), MCA INTEGRATED SEM-1 (REGULAR) AND M.SC (IT)- INTEGRATED SEM-1 (REGULAR) WINTER-2026 EXAMINATION",

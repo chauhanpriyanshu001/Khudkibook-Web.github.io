@@ -35,6 +35,164 @@
     }
   },
   {
+    "id": 79586,
+    "title": "Guidelines and Instructions Regarding Online Marks Entry For B. E (Sem 5 & 7(Regular/Remedial) & Sem 4 & 6 (Remedial)), B. E Working Professional (Sem 5 & 7 (Regular/Remedial) & Sem 4 & 6 (Remedial)), PDDC(Sem 5 & 7 (Regular/Remedial) & Sem 6 (Remedial)), B. Voc (Sem 3 & 5 (Regular/Remedial) & Sem 4 & 6(Remedial)), B. Arch (Sem 5, 7 & 9 (Regular/Remedial) & Sem 6 & 8, 10 (Remedial)), BHMCT (Sem 3, 5 & 7 (Regular/Remedial) & Sem 4 & 6, 8 (Remedial)), and BID - Sem 3, 5 & 7 (Regular/Remedial) & Sem 4, 6 & 8 (Remedial)) Winter-2026 Examination",
+    "rawTitle": "Guidelines and Instructions Regarding Online Marks Entry For B.E (Sem- 5 & 7(Regular/Remedial) & Sem- 4 & 6 (Remedial)), B.E Working Professional (Sem- 5 & 7 (Regular/Remedial) & Sem -4 & 6 (Remedial)), PDDC(Sem- 5 & 7 (Regular/Remedial) & Sem- 6 (Remedial)), B.Voc (Sem-3 & 5 (Regular/Remedial) & Sem- 4 & 6(Remedial)), B.Arch (Sem-5,7 & 9 (Regular/Remedial) & Sem-6 & 8, 10 (Remedial)), BHMCT (Sem-3, 5 & 7 (Regular/Remedial) & Sem-4 & 6, 8 (Remedial)), and BID - Sem- 3, 5 & 7 (Regular/Remedial) & Sem -4 , 6 & 8 (Remedial)) Winter-2026 Examination",
+    "date": "2026-12-05",
+    "postedAt": "2026-12-05T12:00:00+05:30",
+    "category": "Exam",
+    "categoryId": 2,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261205163106-c6cc8d59f9.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261205163106-c6cc8d59f9.pdf",
+        "name": "Guidelines and Instructions Regarding Online Marks Entry For B.E (Sem- 5 & 7(Regular/Remedial) & Sem- 4 & 6 (Remedial)), B.E Working Professional (Sem- 5 & 7 (Regular/Remedial) & Sem -4 & 6 (Remedial)), PDDC(Sem- 5 & 7 (Regular/Remedial) & Sem- 6 (Remedial)), B.Voc (Sem-3 & 5 (Regular/Remedial) & Sem- 4 & 6(Remedial)), B.Arch (Sem-5,7 & 9 (Regular/Remedial) & Sem-6 & 8, 10 (Remedial)), BHMCT (Sem-3, 5 & 7 (Regular/Remedial) & Sem-4 & 6, 8 (Remedial)), and BID - Sem- 3, 5 & 7 (Regular/Remedial) & Sem -4 , 6 & 8 (Remedial)) Winter-2026 Examination"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "session": "Winter 2026",
+      "sessionSlug": "winter-2026",
+      "sessionYear": "2026",
+      "sessionName": "Winter",
+      "semester": 5,
+      "semesterFrom": 5,
+      "semesterTo": 7,
+      "program": "Bachelor of Engineering",
+      "programShort": "BE",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": true,
+      "isRemedial": true,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:79586",
+      "label": "Exam",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
+    "id": 79585,
+    "title": "Pre-Submission Seminar of Jani Harshilkumar Sharadchandra (Enrollment No. : 229999901019; Pharmacy Discipline)",
+    "rawTitle": "Pre-Submission Seminar of Jani Harshilkumar Sharadchandra (Enrollment No.: 229999901019; Pharmacy Discipline)",
+    "date": "2026-12-05",
+    "postedAt": "2026-12-05T12:00:00+05:30",
+    "category": "PHD",
+    "categoryId": 3,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/jani-harshilkumar-sharadchandra-os-d1dc5b5771.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/jani-harshilkumar-sharadchandra-os-d1dc5b5771.pdf",
+        "name": "Pre-Submission Seminar of Jani Harshilkumar Sharadchandra (Enrollment No.: 229999901019; Pharmacy Discipline)"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "noise",
+      "key": "noise:phd",
+      "label": "PHD",
+      "newsworthy": false,
+      "priority": 0
+    }
+  },
+  {
+    "id": 79584,
+    "title": "Academic Calendar with Tentative Examination Dates for AY 2026-27 (Even Term) for all Programs",
+    "rawTitle": "Academic Calendar with Tentative Examination Dates for AY 2026-27 (Even Term) for all Programs",
+    "date": "2026-12-05",
+    "postedAt": "2026-12-05T12:00:00+05:30",
+    "category": "Academic",
+    "categoryId": 10,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/final-academic-calendar-for-ay-2026-27-even-term-83273c83cc.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/final-academic-calendar-for-ay-2026-27-even-term-83273c83cc.pdf",
+        "name": "Academic Calendar with Tentative Examination Dates for AY 2026-27 (Even Term) for all Programs"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "academicYear": "2026-2027",
+      "academicYearSlug": "2026-2027",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "academic-calendar",
+      "key": "academic-calendar:2026-2027",
+      "label": "Academic calendar — A.Y. 2026-2027",
+      "newsworthy": true,
+      "priority": 9
+    }
+  },
+  {
+    "id": 79583,
+    "title": "Academic Calendar of MBA (International Business) [Delivered in Online Mode] For semester 3 and 4 (A. Y. 2026-27)",
+    "rawTitle": "Academic Calendar of MBA (International Business) [Delivered in Online Mode] For semester 3 and 4 (A.Y. 2026-27)",
+    "date": "2026-12-05",
+    "postedAt": "2026-12-05T12:00:00+05:30",
+    "category": "Academic Calendar",
+    "categoryId": 16,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/academic-caleder-mba-international-business-in-online-mode-s-a9e35fcdff.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/academic-caleder-mba-international-business-in-online-mode-s-a9e35fcdff.pdf",
+        "name": "Academic Calendar of MBA (International Business) [Delivered in Online Mode] For semester 3 and 4 (A.Y. 2026-27)"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "academicYear": "2026-2027",
+      "academicYearSlug": "2026-2027",
+      "semester": 3,
+      "semesterFrom": 3,
+      "semesterTo": 4,
+      "program": "Master of Business Administration",
+      "programShort": "MBA",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "academic-calendar",
+      "key": "academic-calendar:2026-2027",
+      "label": "Academic calendar — A.Y. 2026-2027",
+      "newsworthy": true,
+      "priority": 9
+    }
+  },
+  {
     "id": 79581,
     "title": "PhD Notification No. 321/2026 for Joshi Shraddha Dipakkumar (199999913568)",
     "rawTitle": "PhD Notification No. 321/2026 for Joshi Shraddha Dipakkumar (199999913568)",

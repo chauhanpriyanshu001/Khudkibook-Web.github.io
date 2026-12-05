@@ -267,5 +267,17 @@
     ],
     "firstSeen": "2026-11-28T11:31:33.436Z",
     "lastPublished": "2026-11-28T11:31:33.436Z"
+  },
+  "academic-calendar:2026-2027": {
+    "key": "academic-calendar:2026-2027",
+    "type": "academic-calendar",
+    "slug": "gtu-academic-calendar-2026-2027",
+    "title": "GTU Academic Calendar A.Y. 2026-2027: Tentative Exam Dates & Key Deadlines",
+    "noticeIds": [
+      79584,
+      79583
+    ],
+    "firstSeen": "2026-12-05T12:01:42.519Z",
+    "lastPublished": "2026-12-05T12:01:42.519Z"
   }
 }

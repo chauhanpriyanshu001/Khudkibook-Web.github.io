@@ -1,11 +1,11 @@
 [
   {
     "name": "Exam",
-    "count": 161
+    "count": 162
   },
   {
     "name": "PHD",
-    "count": 158
+    "count": 159
   },
   {
     "name": "Circular",
@@ -17,7 +17,7 @@
   },
   {
     "name": "Academic",
-    "count": 14
+    "count": 15
   },
   {
     "name": "Affiliation",
@@ -46,6 +46,10 @@
   {
     "name": "Institute Transfer",
     "count": 2
+  },
+  {
+    "name": "Academic Calendar",
+    "count": 1
   },
   {
     "name": "Industry-Led Minor / Hons. Programs",

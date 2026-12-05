@@ -17,6 +17,31 @@
     "post": null
   },
   {
+    "id": 79581,
+    "title": "PhD Notification No. 321/2026 for Joshi Shraddha Dipakkumar (199999913568)",
+    "date": "2026-12-05",
+    "postedAt": "2026-12-05T12:00:00+05:30",
+    "category": "Circular",
+    "topic": "other",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-shraddha-joshi-9bf1fe5b60.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-shraddha-joshi-9bf1fe5b60.pdf",
+        "name": "PhD Notification No. 321/2026 for Joshi Shraddha Dipakkumar (199999913568)"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/01-199999913568-sdj-finalthesis-signed-297eecfbf1.pdf",
+        "name": "Thesis"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/02-199999913568-sdj-synopsis-4ba394ba86.pdf",
+        "name": "Synopsis"
+      }
+    ],
+    "important": false,
+    "post": null
+  },
+  {
     "id": 79580,
     "title": "Enrollment Process (A. Y. 2026-27) - Penalty Phase",
     "date": "2026-12-04",
@@ -7359,23 +7384,6 @@
       {
         "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/mam-3-remedial-recheck-reassessment-e2b3643c1f.pdf",
         "name": "MAM-3 (Remedial) Recheck-Reassessment.pdf"
-      }
-    ],
-    "important": false,
-    "post": "/blog/gtu-recheck-result-summer-2026.html"
-  },
-  {
-    "id": 49172,
-    "title": "Notification for Result Declaration of Master of Business Administration-Integrated Sem 04 (Regular) Recheck/Reassessment of Summer-2026 Examination",
-    "date": "2026-09-17",
-    "postedAt": "2026-09-17T12:00:00+05:30",
-    "category": "Circular",
-    "topic": "result",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/mam-4-regular-recheck-reassessment-89e8ee9f0e.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/mam-4-regular-recheck-reassessment-89e8ee9f0e.pdf",
-        "name": "MAM-4 (Regular) Recheck-Reassessment.pdf"
       }
     ],
     "important": false,

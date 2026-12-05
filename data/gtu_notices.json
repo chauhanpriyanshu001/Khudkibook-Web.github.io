@@ -35,6 +35,51 @@
     }
   },
   {
+    "id": 79581,
+    "title": "PhD Notification No. 321/2026 for Joshi Shraddha Dipakkumar (199999913568)",
+    "rawTitle": "PhD Notification No. 321/2026 for Joshi Shraddha Dipakkumar (199999913568)",
+    "date": "2026-12-05",
+    "postedAt": "2026-12-05T12:00:00+05:30",
+    "category": "Circular",
+    "categoryId": 1,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-shraddha-joshi-9bf1fe5b60.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-shraddha-joshi-9bf1fe5b60.pdf",
+        "name": "PhD Notification No. 321/2026 for Joshi Shraddha Dipakkumar (199999913568)"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/01-199999913568-sdj-finalthesis-signed-297eecfbf1.pdf",
+        "name": "Thesis"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/02-199999913568-sdj-synopsis-4ba394ba86.pdf",
+        "name": "Synopsis"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "program": "PhD",
+      "programShort": "PhD",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:79581",
+      "label": "Circular",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
     "id": 79580,
     "title": "Enrollment Process (A. Y. 2026-27) - Penalty Phase",
     "rawTitle": "Enrollment Process (A.Y. 2026-27) - Penalty Phase",

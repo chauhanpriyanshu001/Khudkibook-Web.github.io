@@ -17,6 +17,23 @@
     "post": null
   },
   {
+    "id": 79589,
+    "title": "GeM Bid: GEM/2026/B/8346872 for CUSTOM bid of Purchase of 42U Smart Rack (V2) with 1 Ton AC with installation.",
+    "date": "2026-12-07",
+    "postedAt": "2026-12-07T12:00:00+05:30",
+    "category": "Tender",
+    "topic": "noise",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/gem-bidding-10250341-4033dbde97.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/gem-bidding-10250341-4033dbde97.pdf",
+        "name": "GeM Bid  :  GEM/2026/B/8346872  for CUSTOM bid of Purchase of 42U Smart Rack (V2) with 1 Ton AC with installation."
+      }
+    ],
+    "important": true,
+    "post": null
+  },
+  {
     "id": 79588,
     "title": "GeM Bid (No. GEM/2026/B/8358463) for Rotary Evaporator for AIC-GISC Foundation.",
     "date": "2026-12-07",
@@ -7363,30 +7380,5 @@
     ],
     "important": false,
     "post": "/blog/gtu-recheck-result-summer-2026.html"
-  },
-  {
-    "id": 49179,
-    "title": "PhD Notification No. 258/2026 for Trivedi Naimisha Shashikantbhai (179999913019)",
-    "date": "2026-09-18",
-    "postedAt": "2026-09-18T12:00:00+05:30",
-    "category": "PHD",
-    "topic": "noise",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Notification-%20Naimisha%20Trivedi_203872.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Notification-%20Naimisha%20Trivedi_203872.pdf",
-        "name": "PhD Notification No. 258/2026 for Trivedi Naimisha Shashikantbhai (179999913019)"
-      },
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/179999913019_NST_SignedThesis_432777.pdf",
-        "name": "Thesis"
-      },
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/179999913019_Trivedi_Naimisha_Synopsis_353596.pdf",
-        "name": "Synopsis"
-      }
-    ],
-    "important": false,
-    "post": null
   }
 ]

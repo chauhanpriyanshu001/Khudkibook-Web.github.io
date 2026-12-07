@@ -35,6 +35,43 @@
     }
   },
   {
+    "id": 79589,
+    "title": "GeM Bid: GEM/2026/B/8346872 for CUSTOM bid of Purchase of 42U Smart Rack (V2) with 1 Ton AC with installation.",
+    "rawTitle": "GeM Bid : GEM/2026/B/8346872 for CUSTOM bid of Purchase of 42U Smart Rack (V2) with 1 Ton AC with installation.",
+    "date": "2026-12-07",
+    "postedAt": "2026-12-07T12:00:00+05:30",
+    "category": "Tender",
+    "categoryId": 6,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/gem-bidding-10250341-4033dbde97.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/gem-bidding-10250341-4033dbde97.pdf",
+        "name": "GeM Bid  :  GEM/2026/B/8346872  for CUSTOM bid of Purchase of 42U Smart Rack (V2) with 1 Ton AC with installation."
+      }
+    ],
+    "important": true,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "program": "Bachelor of Interior Design",
+      "programShort": "BID",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "noise",
+      "key": "noise:tender",
+      "label": "Tender",
+      "newsworthy": false,
+      "priority": 0
+    }
+  },
+  {
     "id": 79588,
     "title": "GeM Bid (No. GEM/2026/B/8358463) for Rotary Evaporator for AIC-GISC Foundation.",
     "rawTitle": "GeM Bid (No. GEM/2026/B/8358463) for Rotary Evaporator for AIC-GISC Foundation.",

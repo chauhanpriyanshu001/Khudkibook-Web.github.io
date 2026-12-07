@@ -17,6 +17,48 @@
     "post": null
   },
   {
+    "id": 79591,
+    "title": "PhD Notification No. 323/2026 for Kaneria Anchitkumar Jamnadas (169999919004)",
+    "date": "2026-12-07",
+    "postedAt": "2026-12-07T12:00:00+05:30",
+    "category": "Circular",
+    "topic": "other",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-anchit-kaneria-5021b11c5e.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-anchit-kaneria-5021b11c5e.pdf",
+        "name": "PhD Notification No. 323/2026 for Kaneria Anchitkumar Jamnadas (169999919004)"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/ph.-d-thesis-anchit-kaneria-scan-26890781a2.pdf",
+        "name": "Thesis"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/synopsis-0423b62a09.pdf",
+        "name": "Synopsis"
+      }
+    ],
+    "important": false,
+    "post": null
+  },
+  {
+    "id": 79590,
+    "title": "Notification No: 322/2026: GTU - Contractual Policy 2. 0",
+    "date": "2026-12-07",
+    "postedAt": "2026-12-07T12:00:00+05:30",
+    "category": "Circular",
+    "topic": "other",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/gtu-notification-3222026-2-90fa3bdddd.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/gtu-notification-3222026-2-90fa3bdddd.pdf",
+        "name": "Notification No : 322/2026 : GTU - Contractual Policy 2.0"
+      }
+    ],
+    "important": true,
+    "post": null
+  },
+  {
     "id": 79589,
     "title": "GeM Bid: GEM/2026/B/8346872 for CUSTOM bid of Purchase of 42U Smart Rack (V2) with 1 Ton AC with installation.",
     "date": "2026-12-07",
@@ -1554,11 +1596,11 @@
         "name": "Student Guideline & Schedule for Online M.Pharm Dissertation Examination (Sem-3 Regular/Remedial and Sem-4 Regular/Remedial) (Winter-2026)"
       },
       {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/student-list-for-m.pharm-sem-3-regularremedial-dissertation--1c2b3fb02b.pdf",
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/student-list-for-m.pharm-sem-3-regularremedial-dissertation--58ad5603c4.pdf",
         "name": "Student list for  M.Pharm Sem-3 (Regular & Remedial) Online Dissertation Phase 1 Exam Winter-26"
       },
       {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/student-list-for-m.pharm-sem-4-regularremedial-online-disser-d184a241b1.pdf",
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/student-list-for-m.pharm-sem-4-regularremedial-online-disser-16c9cbf237.pdf",
         "name": "Student list for M.Pharm Sem-4 (Regular & Remedial) Online Dissertation Exam Winter-26"
       },
       {
@@ -7342,40 +7384,6 @@
       {
         "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/bca-sem-1-rem-recheck-s26-84a8767bd8.pdf",
         "name": "BCA SEM 1 REM RECHECK S26.pdf"
-      }
-    ],
-    "important": false,
-    "post": "/blog/gtu-recheck-result-summer-2026.html"
-  },
-  {
-    "id": 49181,
-    "title": "Notification for Result Declaration of Bachelor of Computer Applications Sem 2 (Remedial) Recheck/Reassessment of Summer-2026 Examination",
-    "date": "2026-09-18",
-    "postedAt": "2026-09-18T12:00:00+05:30",
-    "category": "Circular",
-    "topic": "result",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/bca-sem-2-rem-recheck-s26-057a0f39db.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/bca-sem-2-rem-recheck-s26-057a0f39db.pdf",
-        "name": "BCA SEM 2 REM RECHECK S26.pdf"
-      }
-    ],
-    "important": false,
-    "post": "/blog/gtu-recheck-result-summer-2026.html"
-  },
-  {
-    "id": 49180,
-    "title": "Notification for Result Declaration of Bachelor of Computer Applications/Bachelor of Computer Applications (Honours/Honours with Research) Sem 2 (Regular) Recheck/Reassessment of Summer-2026 Examination",
-    "date": "2026-09-18",
-    "postedAt": "2026-09-18T12:00:00+05:30",
-    "category": "Circular",
-    "topic": "result",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/bca-sem-2-reg-recheck-s26-38136bc7b9.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/bca-sem-2-reg-recheck-s26-38136bc7b9.pdf",
-        "name": "BCA SEM 2 REG RECHECK S26.pdf"
       }
     ],
     "important": false,

@@ -35,6 +35,43 @@
     }
   },
   {
+    "id": 79592,
+    "title": "GeM Bid (No. GEM/2026/B/8358602) for Interior Furnishing and Electrical Works for GISC Regional Innovation Hub at VNSGU, Surat.",
+    "rawTitle": "GeM Bid (No. GEM/2026/B/8358602) for Interior Furnishing and Electrical Works for GISC Regional Innovation Hub at VNSGU, Surat.",
+    "date": "2026-12-07",
+    "postedAt": "2026-12-07T12:00:00+05:30",
+    "category": "Tender",
+    "categoryId": 6,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/gem-bidding-10263655-28c45547b9.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/gem-bidding-10263655-28c45547b9.pdf",
+        "name": "GeM Bid (No. GEM/2026/B/8358602) for Interior Furnishing and Electrical Works for GISC Regional Innovation Hub at VNSGU, Surat."
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "program": "Bachelor of Interior Design",
+      "programShort": "BID",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "noise",
+      "key": "noise:tender",
+      "label": "Tender",
+      "newsworthy": false,
+      "priority": 0
+    }
+  },
+  {
     "id": 79591,
     "title": "PhD Notification No. 323/2026 for Kaneria Anchitkumar Jamnadas (169999919004)",
     "rawTitle": "PhD Notification No. 323/2026 for Kaneria Anchitkumar Jamnadas (169999919004)",

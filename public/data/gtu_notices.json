@@ -17,6 +17,23 @@
     "post": null
   },
   {
+    "id": 79596,
+    "title": "EXTENSION IN DATE FOR FILLING EXAM FORMS OF WINTER 2026 EXAMINATION Diploma in Engineering (DE) Sem–2 Regular (For Bi-annual Students only)",
+    "date": "2026-12-08",
+    "postedAt": "2026-12-08T12:00:00+05:30",
+    "category": "Exam",
+    "topic": "exam-form",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261208173359-9d7c53f068.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261208173359-9d7c53f068.pdf",
+        "name": "EXTENSION IN DATE FOR FILLING EXAM FORMS OF WINTER 2026 EXAMINATION Diploma in Engineering (DE) Sem–2 Regular (For Bi-annual Students only)"
+      }
+    ],
+    "important": false,
+    "post": "/blog/gtu-winter-2026-exam-form-instructions.html"
+  },
+  {
     "id": 79595,
     "title": "Extension in Dates for filling the REMEDIAL/TERM EXTENSION REMEDIAL Exam Forms of Master of Engineering (ME), Master of Architecture (M. Arch), Master of Science (Industrial Biotechnology), Master of Arts (Hindu Studies), PG Diploma in Bioinformatics and PG Diploma in Intellectual Property Rights for Winter – 2026 Examination",
     "date": "2026-12-07",
@@ -7371,22 +7388,5 @@
     ],
     "important": false,
     "post": null
-  },
-  {
-    "id": 49186,
-    "title": "INSTRUCTIONS FOR FILLING THE EXAM FORMS OF MCA Sem 3 & 4 [REM], MCA INTEGRATED SEM – 3 & 6 TO 10 [REM] AND PGDDS Sem 1 (REM) TERM EXTENSION WINTER-2026 EXAMINATION",
-    "date": "2026-09-19",
-    "postedAt": "2026-09-19T12:00:00+05:30",
-    "category": "Circular",
-    "topic": "term-extension",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/mca-sem-3-4ic-sem-3-6-to-10-pgdds-sem-1-rem-term-ext-7253352ae0.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/mca-sem-3-4ic-sem-3-6-to-10-pgdds-sem-1-rem-term-ext-7253352ae0.pdf",
-        "name": "MCA SEM 3 & 4,IC sem -3 & 6 to 10 PGDDS Sem-1 REM Term Ext.pdf"
-      }
-    ],
-    "important": false,
-    "post": "/blog/gtu-winter-2026-term-extension-form.html"
   }
 ]

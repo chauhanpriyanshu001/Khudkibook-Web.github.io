@@ -35,6 +35,88 @@
     }
   },
   {
+    "id": 79604,
+    "title": "PhD Notification No. 325/2026 for Lanjewar Mangesh Khushal (209999911007)",
+    "rawTitle": "PhD Notification No. 325/2026 for Lanjewar Mangesh Khushal (209999911007)",
+    "date": "2026-12-09",
+    "postedAt": "2026-12-09T12:00:00+05:30",
+    "category": "Circular",
+    "categoryId": 1,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-mangesh-lanjewar-c3710dda67.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-mangesh-lanjewar-c3710dda67.pdf",
+        "name": "PhD Notification No. 325/2026 for Lanjewar Mangesh Khushal (209999911007)"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/thesis-submitted-to-gtu-final-print-signed-621755621f.pdf",
+        "name": "Thesis"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/synopsis-209999911007-mangesh-k-lanjewar-ca38dacf3f.pdf",
+        "name": "Synopsis"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "program": "PhD",
+      "programShort": "PhD",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:79604",
+      "label": "Circular",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
+    "id": 79603,
+    "title": "GeM Bid No. : GEM/2026/B/8372436 for laboratory water purification system (Type II & Type I)",
+    "rawTitle": "GeM Bid No.: GEM/2026/B/8372436 for laboratory water purification system (Type II & Type I)",
+    "date": "2026-12-09",
+    "postedAt": "2026-12-09T12:00:00+05:30",
+    "category": "Tender",
+    "categoryId": 6,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/gem-bidding-10279607-fbe9b3a7df.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/gem-bidding-10279607-fbe9b3a7df.pdf",
+        "name": "GeM Bid No.: GEM/2026/B/8372436 for laboratory water purification system (Type II & Type I)"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "program": "Bachelor of Interior Design",
+      "programShort": "BID",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "noise",
+      "key": "noise:tender",
+      "label": "Tender",
+      "newsworthy": false,
+      "priority": 0
+    }
+  },
+  {
     "id": 79602,
     "title": "Notification for result declaration of Post Diploma Degree Course Sem 8 (Remedial) of Winter - 2026 Examination",
     "rawTitle": "Notification for result declaration of Post Diploma Degree Course Sem - 8 (Remedial) of Winter - 2026 Examination",

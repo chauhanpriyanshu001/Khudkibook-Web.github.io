@@ -35,6 +35,41 @@
     }
   },
   {
+    "id": 79597,
+    "title": "Pre-Submission Seminar of Patel Kishan Jayantibhai (Enrollment No. : 239999919010; Mechanical Engineering Discipline)",
+    "rawTitle": "Pre-Submission Seminar of Patel Kishan Jayantibhai (Enrollment No.: 239999919010; Mechanical Engineering Discipline)",
+    "date": "2026-12-09",
+    "postedAt": "2026-12-09T12:00:00+05:30",
+    "category": "PHD",
+    "categoryId": 3,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/patel-kishan-jayantibhai-os-04b0d1327d.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/patel-kishan-jayantibhai-os-04b0d1327d.pdf",
+        "name": "Pre-Submission Seminar of Patel Kishan Jayantibhai (Enrollment No.: 239999919010; Mechanical Engineering Discipline)"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "noise",
+      "key": "noise:phd",
+      "label": "PHD",
+      "newsworthy": false,
+      "priority": 0
+    }
+  },
+  {
     "id": 79596,
     "title": "EXTENSION IN DATE FOR FILLING EXAM FORMS OF WINTER 2026 EXAMINATION Diploma in Engineering (DE) Sem–2 Regular (For Bi-annual Students only)",
     "rawTitle": "EXTENSION IN DATE FOR FILLING EXAM FORMS OF WINTER 2026 EXAMINATION Diploma in Engineering (DE) Sem–2 Regular (For Bi-annual Students only)",

@@ -35,6 +35,47 @@
     }
   },
   {
+    "id": 79610,
+    "title": "Instructions for filling REGULAR Exam Forms of Master of Engineering (ME) for Winter-2026 Examination",
+    "rawTitle": "Instructions for filling REGULAR Exam Forms of Master of Engineering (ME) for Winter-2026 Examination",
+    "date": "2026-12-10",
+    "postedAt": "2026-12-10T12:00:00+05:30",
+    "category": "Exam",
+    "categoryId": 2,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/img20261210-17285268-beef60b55a.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/img20261210-17285268-beef60b55a.pdf",
+        "name": "Instructions for filling REGULAR Exam Forms of Master of Engineering (ME) for Winter-2026 Examination"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "session": "Winter 2026",
+      "sessionSlug": "winter-2026",
+      "sessionYear": "2026",
+      "sessionName": "Winter",
+      "program": "Master of Engineering",
+      "programShort": "ME",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": true,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "exam-form",
+      "key": "exam-form:winter-2026",
+      "label": "Exam form — Winter 2026",
+      "newsworthy": true,
+      "priority": 8
+    }
+  },
+  {
     "id": 79609,
     "title": "Public Viva-Voce of Patel Dharmendra Jerambhai (189999919012) on 24/12/2026",
     "rawTitle": "Public Viva-Voce of Patel Dharmendra Jerambhai (189999919012) on 24/12/2026",

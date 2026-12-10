@@ -35,6 +35,133 @@
     }
   },
   {
+    "id": 79607,
+    "title": "PhD Notification No. 325/2026 for Patel Nidhi Arvindkumar (199999913550)",
+    "rawTitle": "PhD Notification No. 325/2026 for Patel Nidhi Arvindkumar (199999913550)",
+    "date": "2026-12-10",
+    "postedAt": "2026-12-10T12:00:00+05:30",
+    "category": "Circular",
+    "categoryId": 1,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-nidhi-patel-7564903219.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-nidhi-patel-7564903219.pdf",
+        "name": "PhD Notification No. 325/2026 for Patel Nidhi Arvindkumar (199999913550)"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/thesis-199999913550-patel-nidhi-arvindkumar-da6bef042d.pdf",
+        "name": "Thesis"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/synopsis-199999913550-patel-nidhi-arvindkumar-7370b99fba.pdf",
+        "name": "Synopsis"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "program": "PhD",
+      "programShort": "PhD",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:79607",
+      "label": "Circular",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
+    "id": 79606,
+    "title": "Revised BCA and MCA Theory Exam Center for Winter-2026 Examination",
+    "rawTitle": "Revised BCA and MCA Theory Exam Center for Winter-2026 Examination",
+    "date": "2026-12-10",
+    "postedAt": "2026-12-10T12:00:00+05:30",
+    "category": "Exam",
+    "categoryId": 2,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/exam-center-change-329-929aaff2be.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/exam-center-change-329-929aaff2be.pdf",
+        "name": "Revised BCA and MCA Theory Exam Center for Winter-2026 Examination"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "session": "Winter 2026",
+      "sessionSlug": "winter-2026",
+      "sessionYear": "2026",
+      "sessionName": "Winter",
+      "program": "Master of Computer Applications",
+      "programShort": "MCA",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": true
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:79606",
+      "label": "Exam",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
+    "id": 79605,
+    "title": "Revised BBA Theory Exam Center for Winter-2026 Examination",
+    "rawTitle": "Revised BBA Theory Exam Center for Winter-2026 Examination",
+    "date": "2026-12-10",
+    "postedAt": "2026-12-10T12:00:00+05:30",
+    "category": "Exam",
+    "categoryId": 2,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/revised-bba-theory-exam-center-for-winter-2026-examination-eadb68f227.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/revised-bba-theory-exam-center-for-winter-2026-examination-eadb68f227.pdf",
+        "name": "Revised BBA Theory Exam Center for Winter-2026 Examination"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "session": "Winter 2026",
+      "sessionSlug": "winter-2026",
+      "sessionYear": "2026",
+      "sessionName": "Winter",
+      "program": "Bachelor of Business Administration",
+      "programShort": "BBA",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": true
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:79605",
+      "label": "Exam",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
     "id": 79604,
     "title": "PhD Notification No. 325/2026 for Lanjewar Mangesh Khushal (209999911007)",
     "rawTitle": "PhD Notification No. 325/2026 for Lanjewar Mangesh Khushal (209999911007)",

@@ -17,6 +17,31 @@
     "post": null
   },
   {
+    "id": 79608,
+    "title": "PhD Notification No. 326/2026 for Patel Nidhi Arvindkumar (199999913550)",
+    "date": "2026-12-10",
+    "postedAt": "2026-12-10T12:00:00+05:30",
+    "category": "Circular",
+    "topic": "other",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-nidhi-patel-6b86025285.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-nidhi-patel-6b86025285.pdf",
+        "name": "PhD Notification No. 326/2026 for Patel Nidhi Arvindkumar (199999913550)"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/thesis-199999913550-patel-nidhi-arvindkumar-86d710e75c.pdf",
+        "name": "Thesis"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/synopsis-199999913550-patel-nidhi-arvindkumar-097b4eb495.pdf",
+        "name": "Synopsis"
+      }
+    ],
+    "important": false,
+    "post": null
+  },
+  {
     "id": 79607,
     "title": "PhD Notification No. 325/2026 for Patel Nidhi Arvindkumar (199999913550)",
     "date": "2026-12-10",
@@ -7371,23 +7396,6 @@
       {
         "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Nishant%20Sanghani_OS_398060.pdf",
         "name": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Nishant%20Sanghani_OS_398060.pdf"
-      }
-    ],
-    "important": false,
-    "post": null
-  },
-  {
-    "id": 49198,
-    "title": "List of Doctoral Progress Committee Members_Batch 2025-26 (January 2026 session)",
-    "date": "2026-09-22",
-    "postedAt": "2026-09-22T12:00:00+05:30",
-    "category": "PHD",
-    "topic": "noise",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Doctoral%20Progress%20Committee%20Members_Batch-2025-26%20%28January%202026%20session%29_657726.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Doctoral%20Progress%20Committee%20Members_Batch-2025-26%20%28January%202026%20session%29_657726.pdf",
-        "name": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Doctoral%20Progress%20Committee%20Members_Batch-2025-26%20%28January%202026%20session%29_657726.pdf"
       }
     ],
     "important": false,

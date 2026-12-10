@@ -35,6 +35,51 @@
     }
   },
   {
+    "id": 79608,
+    "title": "PhD Notification No. 326/2026 for Patel Nidhi Arvindkumar (199999913550)",
+    "rawTitle": "PhD Notification No. 326/2026 for Patel Nidhi Arvindkumar (199999913550)",
+    "date": "2026-12-10",
+    "postedAt": "2026-12-10T12:00:00+05:30",
+    "category": "Circular",
+    "categoryId": 1,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-nidhi-patel-6b86025285.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-nidhi-patel-6b86025285.pdf",
+        "name": "PhD Notification No. 326/2026 for Patel Nidhi Arvindkumar (199999913550)"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/thesis-199999913550-patel-nidhi-arvindkumar-86d710e75c.pdf",
+        "name": "Thesis"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/synopsis-199999913550-patel-nidhi-arvindkumar-097b4eb495.pdf",
+        "name": "Synopsis"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "program": "PhD",
+      "programShort": "PhD",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:79608",
+      "label": "Circular",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
     "id": 79607,
     "title": "PhD Notification No. 325/2026 for Patel Nidhi Arvindkumar (199999913550)",
     "rawTitle": "PhD Notification No. 325/2026 for Patel Nidhi Arvindkumar (199999913550)",

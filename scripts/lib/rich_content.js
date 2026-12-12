@@ -359,43 +359,14 @@ function renderSemesterBlock(facts) {
     return wrapBlock('semester', `${facts.branchId}/${facts.semId}`, html);
 }
 
-/** Render the block for the site homepage. */
-function renderHomepageBlock(facts) {
+/** Render the block for the site homepage. Only the FAQ is shown on the homepage. */
+function renderHomepageBlock() {
     const content = loadRichContent();
     const home = content.homepage || {};
     const shared = content.shared || {};
 
-    const vars = {
-        nBranches: facts.nBranches || 0,
-        nSubjects: facts.nSubjects || 0,
-        nPapers: facts.nPapers || 0,
-        university: (content.site || {}).universityShort || 'GTU'
-    };
-
     const html = `
 <section class="kb-rich kb-rich-home" data-kb-rich="homepage" data-kb-rich-id="home">
-  <div class="kb-rich-head">
-    <h2>${icon('fa-book-open')} ${esc(fill(home.title, vars))}</h2>
-    <p class="kb-rich-lead">${esc(fill(home.intro, vars))}</p>
-    <p>${esc(fill(home.intro2, vars))}</p>
-  </div>
-
-  <div class="kb-rich-facts">
-    <div class="kb-rich-fact"><strong>${esc(String(vars.nBranches))}</strong><span>branches listed</span></div>
-    <div class="kb-rich-fact"><strong>${esc(String(vars.nSubjects))}</strong><span>subject pages</span></div>
-    <div class="kb-rich-fact"><strong>Diploma, BE, ME</strong><span>all three levels</span></div>
-    <div class="kb-rich-fact"><strong>Free</strong><span>forever, no login</span></div>
-  </div>
-
-  <div class="kb-rich-grid">${sectionCards(home.sections)}</div>
-
-  ${h2(`${icon('fa-tasks')} ${(shared.howToUse || {}).title || 'How To Use This Site'}`)}
-  <ol class="kb-rich-steps">${stepsList((shared.howToUse || {}).steps)}</ol>
-
-  ${h2(`${icon('fa-file-pdf')} ${(shared.whatYouGet || {}).title || 'What You Get'}`)}
-  <p class="kb-rich-note">${esc((shared.whatYouGet || {}).intro || '')}</p>
-  <ul class="kb-rich-points">${pointsList((shared.whatYouGet || {}).points)}</ul>
-
   <div class="kb-rich-faq-wrap">
     ${h2(`${icon('fa-comments')} ${esc(home.faqTitle || 'Frequently Asked Questions')}`)}
     ${faqList(shared.faq)}

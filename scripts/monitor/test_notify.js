@@ -1,6 +1,6 @@
 const assert = require('assert');
 const { audienceFor } = require('./gtu_watch');
-const { buildEvents } = require('./notify');
+const { buildEvents, enqueue } = require('./notify');
 
 let passed = 0;
 
@@ -84,4 +84,65 @@ ok('refreshed posts do not create events', () => {
   return true;
 });
 
-console.log(`notify: ${passed} checks passed`);
+function fakeDb(writes, createError) {
+  return {
+    collection(name) {
+      assert.strictEqual(name, 'notification_events');
+      return {
+        doc(id) {
+          return {
+            async create(doc) {
+              if (createError) throw createError;
+              writes.push({ id, doc });
+            },
+          };
+        },
+      };
+    },
+  };
+}
+
+async function okAsync(name, check) {
+  await check();
+  passed++;
+}
+
+(async () => {
+  const writes = [];
+  const events = buildEvents(report);
+  const result = await enqueue(events, fakeDb(writes));
+  assert.deepStrictEqual(result, { queued: 1, skipped: 0, total: 1 });
+  assert.strictEqual(writes.length, 1);
+  assert.strictEqual(writes[0].id, events[0].id);
+  assert.deepStrictEqual(writes[0].doc, events[0].doc);
+  await okAsync('enqueue writes the event to notification_events', () => {});
+
+  const duplicate = new Error('already exists');
+  duplicate.code = 6;
+  const duplicateResult = await enqueue(
+    events,
+    fakeDb([], duplicate),
+  );
+  assert.deepStrictEqual(duplicateResult, {
+    queued: 0,
+    skipped: 1,
+    total: 1,
+  });
+  await okAsync('enqueue treats ALREADY_EXISTS as skipped', () => {});
+
+  const fatal = new Error('permission denied');
+  fatal.code = 7;
+  let rejected = false;
+  try {
+    await enqueue(events, fakeDb([], fatal));
+  } catch (error) {
+    rejected = error === fatal;
+  }
+  assert.strictEqual(rejected, true);
+  await okAsync('enqueue surfaces real Firestore errors', () => {});
+
+  console.log(`notify: ${passed} checks passed`);
+})().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

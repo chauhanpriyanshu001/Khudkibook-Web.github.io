@@ -1,8 +1,9 @@
 const fs = require('fs');
 const path = require('path');
-const { cleanUrl, cleanInternalLinks, isThinPlaceholder, isLowValueSubjectPage } = require('./lib/seo');
+const { cleanUrl, cleanInternalLinks, isThinPlaceholder, isLowValueSubjectPage, visibleWordCount } = require('./lib/seo');
 const { renderSyllabusSection } = require('./lib/syllabus_render');
 const { renderSubjectEditorial } = require('./lib/subject_editorial');
+const { renderSubjectGuide } = require('./lib/subject_guide');
 const { renderBranchBlock, renderSemesterBlock } = require('./lib/rich_content');
 
 // Configuration
@@ -10,8 +11,13 @@ const ROOT_DIR = path.join(__dirname, '..');
 const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
 const DATA_FILE = path.join(ROOT_DIR, 'data/site_db.json');
 const TEMPLATE_FILE = path.join(PUBLIC_DIR, 'templates/base.html');
+const CANONICAL_MAP_FILE = path.join(ROOT_DIR, 'data/subject_canonicals.json');
 const DEFAULT_SITE_URL = 'https://khudkibook.in';
 const DEFAULT_AD_PUB_ID = 'ca-pub-4211827566541334';
+// Branch/semester hubs join the index once their curated rich-content block
+// clears the same word floor fix_indexing.js uses, so a rebuild and the
+// committed-tree pass agree on what is a search landing page.
+const MIN_CATALOG_WORDS = 300;
 
 /**
  * Main function to generate the site.
@@ -25,6 +31,14 @@ function generateSite() {
     const db = JSON.parse(fs.readFileSync(DATA_FILE, 'utf-8'));
     const SITE_URL = (db.config && db.config.siteUrl) || DEFAULT_SITE_URL;
     const AD_PUB_ID = (db.config && db.config.adPubId) || DEFAULT_AD_PUB_ID;
+    let subjectCanonicals = {};
+    try {
+        if (fs.existsSync(CANONICAL_MAP_FILE)) {
+            subjectCanonicals = JSON.parse(fs.readFileSync(CANONICAL_MAP_FILE, 'utf-8')).codes || {};
+        }
+    } catch (e) {
+        console.warn('Ignoring unreadable subject canonical map:', e.message);
+    }
     const template = fs.readFileSync(TEMPLATE_FILE, 'utf-8').replace(/ca-pub-\d{16}/g, AD_PUB_ID);
 
     // Firebase cleanUrls 301s the `.html` form of every page, so a canonical
@@ -48,16 +62,32 @@ function generateSite() {
     // for it: left indexable they turn one subject into three or four indexable
     // URLs for identical content, which is what produced the AdSense
     // "low value content" finding. See scripts/dedupe_canonicals.js.
-    const finish = (html, { indexable = true } = {}) => {
+    const finish = (html, { indexable = true, canonicalUrl = null } = {}) => {
         // A subject page is only indexable when it has a real textbook or
         // reviewed editorial copy; the syllabus alone is not enough. This mirrors
         // isLowValueSubjectPage() in scripts/lib/seo.js.
         const robots = (!indexable || isThinPlaceholder(html) || isLowValueSubjectPage(html)) ? ROBOTS_THIN : ROBOTS_DEFAULT;
-        return cleanInternalLinks(
-            html.replace(/<meta name="robots" content="[^"]*" \/>/i, `<meta name="robots" content="${robots}" />`),
-            SITE_URL
-        );
+        let out = html.replace(/<meta name="robots" content="[^"]*" \/>/i, `<meta name="robots" content="${robots}" />`);
+        if (canonicalUrl) {
+            out = out.replace(/<link rel="canonical" href="[^"]*" \/>/i, `<link rel="canonical" href="${canonicalUrl}" />`);
+            out = out.replace(/(<meta property="og:url" content=")[^"]*(")/i, `$1${canonicalUrl}$2`);
+            out = out.replace(/(<meta name="twitter:url" content=")[^"]*(")/i, `$1${canonicalUrl}$2`);
+        }
+        return cleanInternalLinks(out, SITE_URL);
     };
+
+    // Insert the compiled study guide into the fully rendered subject page so it
+    // can read the real syllabus units, paper links and badges. Pages that carry
+    // reviewed editorial keep only the editorial block (same rule as the enrich
+    // pass). Kept idempotent for re-generation.
+    function injectSubjectGuide(html, code) {
+        if (/class="kb-subject-editorial"/i.test(html)) return html;
+        const block = renderSubjectGuide(code, html);
+        if (!block) return html;
+        const at = html.indexOf('<section class="kb-syllabus"');
+        if (at === -1) return html;
+        return html.slice(0, at) + block + html.slice(at);
+    }
 
     console.log("Starting site generation with 100% design consistency, SEO & AdSense...");
 
@@ -103,6 +133,10 @@ function generateSite() {
         if (/bachelor|\bb\.?e\b/.test(d)) return 'B.E.';
         if (/master|\bm\.?e\b|m\.tech/.test(d)) return 'M.E.';
         return '';
+    }
+
+    function isCatalogLink(link) {
+        return /^(?:https?:\/\/|asset:)/i.test(String(link || '').trim());
     }
 
     // Default generic placeholder used when no real image exists
@@ -303,7 +337,9 @@ function generateSite() {
                 .replace(/{{CONTENT}}/g, branchContent)
                 .replace(/{{SCRIPTS}}/g, "");
 
-            fs.writeFileSync(branchHomeFilePath, finish(branchRendered));
+            fs.writeFileSync(branchHomeFilePath, finish(branchRendered, {
+                indexable: visibleWordCount(branchRendered) >= MIN_CATALOG_WORDS
+            }));
             console.log(`Generated Branch Homepage: ${branchHomeRel}`);
 
             // Iterate through Semesters
@@ -409,8 +445,18 @@ function generateSite() {
                     }
                 };
 
+                // Be explicit about the programme level so the B.E. and Diploma
+                // semester hubs (which share branch and semester names) never
+                // produce identical <title> tags.
+                const baseSemTitle = sem.seo.title || `GTU ${branchName} ${sem.name} - Books, Syllabus & Papers | Khudkibook`;
+                const semTitle = branchLevel && !baseSemTitle.includes(branchLevel)
+                    ? (/^GTU\s+/.test(baseSemTitle)
+                        ? baseSemTitle.replace(/^GTU\s+/, `GTU ${branchLevel} `)
+                        : `${branchLevel} ${baseSemTitle}`)
+                    : baseSemTitle;
+
                 let semRendered = template
-                    .replace(/{{TITLE}}/g, sem.seo.title || `GTU ${branchName} ${sem.name} - Books, Syllabus & Papers | Khudkibook`)
+                    .replace(/{{TITLE}}/g, semTitle)
                     .replace(/{{KEYWORDS}}/g, sem.seo.keywords || `gtu ${branchName.toLowerCase()}, ${sem.name.toLowerCase()}, gtu diploma books, gtu old papers`)
                     .replace(/{{DESCRIPTION}}/g, sem.seo.description || `Download free study material for GTU ${branchName} ${sem.name}. Books, Notes, Papers, Solutions & More.`)
                     .replace(/{{CANONICAL_URL}}/g, cleanUrl(semUrl, SITE_URL))
@@ -421,7 +467,9 @@ function generateSite() {
                     .replace(/{{CONTENT}}/g, semesterContent)
                     .replace(/{{SCRIPTS}}/g, "");
 
-                fs.writeFileSync(path.join(semDirPath, 'index.html'), finish(semRendered));
+                fs.writeFileSync(path.join(semDirPath, 'index.html'), finish(semRendered, {
+                    indexable: visibleWordCount(semRendered) >= MIN_CATALOG_WORDS
+                }));
                 // Also write homepage.html for complete backward compatibility.
                 // With cleanUrls, `/<branch>/<sem>` is served by index.html, so
                 // homepage.html is reachable only at `/<branch>/<sem>/homepage`
@@ -478,9 +526,25 @@ function generateSite() {
                 const engBooks = allMaterials.filter(m => (m.type || '').toLowerCase() === 'book' && !isGujMat(m) && !isSyllabusRef(m));
                 const gujBooks = allMaterials.filter(m => (m.type || '').toLowerCase() === 'book' && isGujMat(m));
                 const papers = allMaterials.filter(m => (m.type || '').toLowerCase() === 'paper' || (m.label || '').match(/^(?:SU|WE|\d{4}|Summer|Winter)/i));
+                const solutionKey = (m) => {
+                    const link = String(m.link || '');
+                    const match = link.match(/\/papers\/([^/?#]+)\/([a-z0-9-]+)\.(?:pdf|html)/i);
+                    return match ? `/papers/${match[1]}/${match[2]}`.toLowerCase() : link.split('?')[0];
+                };
+                const solutionVersion = (m) => Number((String(m.link || '').match(/[?&]v=(\d+)/) || [])[1] || 0);
+                const dedupeSolutions = (list) => {
+                    const byKey = new Map();
+                    for (const m of list) {
+                        const key = solutionKey(m);
+                        const prev = byKey.get(key);
+                        if (!prev || solutionVersion(m) >= solutionVersion(prev)) byKey.set(key, m);
+                    }
+                    return [...byKey.values()];
+                };
+                const solutions = dedupeSolutions(allMaterials.filter(m => (m.type || '').toLowerCase() === 'solution' || m.solution === true));
                 const syllabusList = allMaterials.filter(m => (m.type || '').toLowerCase() === 'syllabus' || isSyllabusRef(m));
                 const syllabusMat = syllabusList.find(m => (m.type || '').toLowerCase() === 'syllabus') || syllabusList[0] || null;
-                const otherMats = allMaterials.filter(m => !engBooks.includes(m) && !gujBooks.includes(m) && !papers.includes(m) && !syllabusList.includes(m));
+                const otherMats = allMaterials.filter(m => !engBooks.includes(m) && !gujBooks.includes(m) && !papers.includes(m) && !solutions.includes(m) && !syllabusList.includes(m));
 
                     // Reusable empty-state HTML shown inside modals with no material
                     const modalEmptyState = (label) => `
@@ -493,17 +557,23 @@ function generateSite() {
                             </a>
                         </div>`;
 
-                    function modalRow(m) {
+                    function solutionLink(link) {
+                        const m = String(link || '').match(/\/papers\/([^/]+)\/([a-z0-9-]+)\.pdf/i);
+                        return m ? `/papers/${m[1]}/${m[2]}.html` : String(link || '');
+                    }
+                    function modalRow(m, solution = false) {
+                        const href = solution ? solutionLink(m.link) : m.link;
+                        const icon = solution ? 'fa-file-check' : 'fa-file-pdf';
                         return `
-                                    <a href="${m.link}" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-pdf" style="margin-right: 8px;"></i> ${m.label || 'Material'}</a>
+                                    <a href="${href}" target="_blank" rel="noopener noreferrer"><i class="fas ${icon}" style="margin-right: 8px;"></i> ${m.label || 'Material'}</a>
                                 `;
                     }
                     // Deduplicate materials by link while preserving order.
                     function dedupeByLink(list) {
-                        return [...new Map(list.map(m => [m.link, m])).values()];
+                        return [...new Map(list.filter(m => isCatalogLink(m.link)).map(m => [m.link, m])).values()];
                     }
-                    function modalLinks(list) {
-                        return dedupeByLink(list).map(modalRow).join('');
+                    function modalLinks(list, solution = false) {
+                        return dedupeByLink(list).map(m => modalRow(m, solution)).join('');
                     }
                     // Put the complete textbook first, then chapters in order.
                     function orderBooks(list) {
@@ -571,6 +641,20 @@ function generateSite() {
                         </div>
                     `;
 
+                    // Paper-solution modal: separate from Books and Papers.
+                    const solutionsModalHTML = solutions.length > 0 ? `
+                        <div class="m741852" id="modal-solutions">
+                            <div class="mc7913">
+                                <span class="mc718293">&times;</span>
+                                <h3><i class="fas fa-file-check" style="margin-right: 8px;"></i> Paper Solutions</h3>
+                                <div class="yr-body">
+                                    ${modalLinks(solutions, true)}
+                                </div>
+                                <p style="margin-top:12px;"><a href="/paper-solutions" style="color:var(--accent);">Browse all paper solutions →</a></p>
+                            </div>
+                        </div>
+                    ` : '';
+
                     // More study material modal (all materials shown, no year filter)
                     const otherModalHTML = otherMats.length > 0 ? `
                         <div class="m741852" id="modal-other">
@@ -606,6 +690,10 @@ function generateSite() {
                         buttonsHTML += `<button class="mdbtn" data-modal-id="modal-papers"><i class="fas fa-file-alt"></i> Paper (Soon)</button>`;
                     }
 
+                    if (solutions.length > 0) {
+                        buttonsHTML += `<button class="mdbtn" data-modal-id="modal-solutions"><i class="fas fa-file-check"></i> Paper Solution</button>`;
+                    }
+
                     if (otherMats.length > 0) {
                         buttonsHTML += `<button class="mdbtn" data-modal-id="modal-other"><i class="fas fa-folder-open"></i> Materials</button>`;
                     }
@@ -637,8 +725,9 @@ function generateSite() {
                                 </div>
                                 ${engModalHTML}
                                 ${gujModalHTML}
-                                ${papersModalHTML}
-                                ${otherModalHTML}
+                                 ${papersModalHTML}
+                                 ${solutionsModalHTML}
+                                 ${otherModalHTML}
 
                                 ${renderSubjectEditorial(sub.code, { name: sub.name })}
                                 ${renderSyllabusSection(sub.code, { branch: branchDisplay, semester: sem.name, effFrom: sub.effFrom })}
@@ -739,15 +828,35 @@ function generateSite() {
                             <!-- Student contributions via app only -->
                         `);
 
-                    fs.writeFileSync(path.join(semDirPath, `${subFile}.html`), finish(subRendered));
+                    subRendered = injectSubjectGuide(subRendered, sub.code);
+
+                    const slugFile = path.join(semDirPath, `${subFile}.html`);
+                    const slugRel = path.relative(PUBLIC_DIR, slugFile).split(path.sep).join('/');
+                    const canonicalEntry = sub.code ? subjectCanonicals[sub.code] : null;
+                    const mappedPrimary = canonicalEntry ? canonicalEntry.primary : null;
+                    const slugIsDuplicate = !!canonicalEntry && canonicalEntry.primaryPage !== slugRel;
+
+                    fs.writeFileSync(slugFile, finish(subRendered, {
+                        indexable: !slugIsDuplicate,
+                        canonicalUrl: slugIsDuplicate ? mappedPrimary : null
+                    }));
                     // Also write code.html if slug is different from code.
                     // GTU lists the same subject under several code schemes
                     // (4xxxxx, legacy 3xxxxx, C4xxxxx, DI0xxxxxx paper code), so
                     // this file is usually one of several byte-identical copies
-                    // of the slug page above. The canonical on all of them is the
-                    // slug URL, so only the slug page may be indexable.
+                    // of the slug page above. It always canonicalises to the one
+                    // indexable page chosen by scripts/dedupe_subjects.js.
                     if (sub.code && sub.code !== subFile) {
-                        fs.writeFileSync(path.join(semDirPath, `${sub.code}.html`), finish(subRendered, { indexable: false }));
+                        // Usually the code twin is a duplicate of the slug page,
+                        // but dedupe_subjects.js may have chosen the numeric twin
+                        // as the one indexable copy for this code. Honour that so
+                        // a rebuild never leaves a code with no indexable page.
+                        const codeRel = path.relative(PUBLIC_DIR, path.join(semDirPath, `${sub.code}.html`)).split(path.sep).join('/');
+                        const codeIsPrimary = !!canonicalEntry && canonicalEntry.primaryPage === codeRel;
+                        fs.writeFileSync(path.join(semDirPath, `${sub.code}.html`), finish(subRendered, {
+                            indexable: codeIsPrimary,
+                            canonicalUrl: mappedPrimary || null
+                        }));
                     }
                     console.log(`Generated Subject: /${unv.id}/${branch.id}/${sem.id}/${subFile}.html`);
                 });
@@ -757,6 +866,7 @@ function generateSite() {
 
     // --- 3. Generate main.json for App Compatibility ---
     const mainJsonData = {};
+    const appSolutions = {};
     db.universities.forEach(unv => {
         const branches = getBranchList(unv);
         branches.forEach(branch => {
@@ -766,31 +876,49 @@ function generateSite() {
             (branch.semesters || []).forEach(sem => {
                 (sem.subjects || []).forEach(sub => {
                     const materials = sub.materials || [];
-                    const booksLink = materials
-                        .filter(m => {
-                            if ((m.type || '').toLowerCase() !== 'book') return false;
-                            if ((m.label || '').toLowerCase().includes('gujarati') || m.language === 'gujarati') return false;
-                            const lbl = (m.label || '').toLowerCase();
-                            const link = (m.link || '').toLowerCase();
-                            return !(/syllabus/.test(lbl) || /syallbus/.test(link) || link.includes('/syllabus/'));
-                        })
-                        .map(m => m.link);
-                    const gujBooksLink = materials
-                        .filter(m => (m.type || '').toLowerCase() === 'book' && ((m.label || '').toLowerCase().includes('gujarati') || m.language === 'gujarati'))
-                        .map(m => m.link);
+                    const bookMaterials = materials.filter(m => {
+                        if ((m.type || '').toLowerCase() !== 'book') return false;
+                        if (!isCatalogLink(m.link)) return false;
+                        if ((m.label || '').toLowerCase().includes('gujarati') || m.language === 'gujarati') return false;
+                        const lbl = (m.label || '').toLowerCase();
+                        const link = (m.link || '').toLowerCase();
+                        return !(/syllabus/.test(lbl) || /syallbus/.test(link) || link.includes('/syllabus/'));
+                    });
+                    const gujBookMaterials = materials.filter(m =>
+                        (m.type || '').toLowerCase() === 'book' &&
+                        isCatalogLink(m.link) &&
+                        ((m.label || '').toLowerCase().includes('gujarati') || m.language === 'gujarati'));
+                    const booksLink = bookMaterials.map(m => m.link);
+                    const booksLinkLabels = bookMaterials.map(m => m.label || '');
+                    const gujBooksLink = gujBookMaterials.map(m => m.link);
+                    const gujBooksLinkLabels = gujBookMaterials.map(m => m.label || '');
                     const bookPapers = [];
                     materials
-                        .filter(m => (m.type || '').toLowerCase() === 'paper')
+                        .filter(m => (m.type || '').toLowerCase() === 'paper' && isCatalogLink(m.link))
                         .forEach(m => {
                             bookPapers.push(m.link, m.label || 'Paper');
                         });
-                    const syllabusMat = materials.find(m => (m.type || '').toLowerCase() === 'syllabus');
+                    const solutionLinks = [];
+                    const seenSolutions = new Set();
+                    materials
+                        .filter(m => (m.type || '').toLowerCase() === 'solution' || m.solution === true)
+                        .forEach(m => {
+                            const link = String(m.link || '');
+                            const dedupeKey = link.split('?')[0];
+                            if (!link || seenSolutions.has(dedupeKey)) return;
+                            if (!/^(?:asset:|https?:\/\/)/i.test(link)) return;
+                            seenSolutions.add(dedupeKey);
+                            solutionLinks.push(link, m.label || 'Solved Paper');
+                        });
+                    const syllabusMat = materials.find(m => (m.type || '').toLowerCase() === 'syllabus' && isCatalogLink(m.link));
                     const syllabusLink = syllabusMat ? syllabusMat.link : '#';
 
                     const prefix = branch.urlPrefix ? `/${branch.urlPrefix}` : '';
                     const bookUrl = sub.slug ? 
                         `${prefix}/${branch.id}/${sem.id}/${sub.slug}.html` : 
                         `${prefix}/${branch.id}/${sem.id}/${sub.code}.html`;
+
+                    if (solutionLinks.length) appSolutions[bookUrl] = solutionLinks;
 
                     mainJsonData[branch.id].push({
                         bookName: sub.name,
@@ -800,7 +928,9 @@ function generateSite() {
                         sem: sem.id,
                         bookLink: bookUrl,
                         booksLink: booksLink,
+                        booksLinkLabels: booksLinkLabels,
                         GujbooksLink: gujBooksLink,
+                        GujbooksLinkLabels: gujBooksLinkLabels,
                         bookPapers: bookPapers,
                         syllabus: syllabusLink
                     });
@@ -811,6 +941,9 @@ function generateSite() {
     
     // Add a 'home' section for top featured books
     mainJsonData['home'] = mainJsonData['it'] ? mainJsonData['it'].slice(0, 8) : [];
+
+    fs.writeFileSync(path.join(ROOT_DIR, 'data', 'app_solutions.json'), JSON.stringify(appSolutions, null, 2));
+    console.log(`Wrote data/app_solutions.json (${Object.keys(appSolutions).length} app-only solution placement(s))`);
 
     fs.writeFileSync(path.join(PUBLIC_DIR, 'main.json'), JSON.stringify(mainJsonData, null, 2));
     console.log("Generated main.json successfully with valid links!");
@@ -903,7 +1036,10 @@ function generateSite() {
         const landingPath = dom.urlPrefix ? path.join(PUBLIC_DIR, dom.urlPrefix, `${dom.id}homepage.html`) : path.join(PUBLIC_DIR, `${dom.id}homepage.html`);
         const landingRel = landingPath.replace(PUBLIC_DIR, '');
         const landingUrl = `${SITE_URL}${landingRel}`;
-        const title = `GTU ${dom.name} - All Branches, Semesters & Study Material | Khudkibook`;
+        // Some source domain names carry a stray " test" suffix; never show that
+        // to readers or put it in metadata.
+        const domName = String(dom.name || '').replace(/\s*\btest\b\s*/gi, ' ').replace(/\s+/g, ' ').trim();
+        const title = `GTU ${domName} - All Branches, Semesters & Study Material | Khudkibook`;
         const headPrefix = dom.urlPrefix === 'BE' ? 'Bachelor of Engineering (BE)' : dom.urlPrefix === 'ME' ? 'Master of Engineering (ME)' : 'GTU Diploma';
 
         const branchCards = dom.branches.map(b => `
@@ -937,11 +1073,11 @@ function generateSite() {
 
         const page = template
             .replace(/{{TITLE}}/g, title)
-            .replace(/{{KEYWORDS}}/g, `gtu ${dom.name.toLowerCase()}, gtu ${dom.urlPrefix.toLowerCase()} branches, gtu engineering books, gtu syllabus, gtu papers`)
-            .replace(/{{DESCRIPTION}}/g, `Browse all ${dom.name} branches at Khudkibook. Free GTU textbooks, syllabus curricula, and previous year solved question papers for every branch & semester.`)
+            .replace(/{{KEYWORDS}}/g, `gtu ${domName.toLowerCase()}, gtu ${dom.urlPrefix.toLowerCase()} branches, gtu engineering books, gtu syllabus, gtu papers`)
+            .replace(/{{DESCRIPTION}}/g, `Browse all ${domName} branches at Khudkibook. Free GTU textbooks, syllabus curricula, and previous year solved question papers for every branch & semester.`)
             .replace(/{{CANONICAL_URL}}/g, cleanUrl(landingUrl, SITE_URL))
             .replace(/{{OG_IMAGE}}/g, DEFAULT_COVER)
-            .replace(/{{SCHEMA_JSON}}/g, `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", "name": "Khudkibook", "description": `GTU ${dom.name} study material`, "url": SITE_URL })}</script><script type="application/ld+json">${JSON.stringify(landingBreadcrumbJson)}</script>`)
+            .replace(/{{SCHEMA_JSON}}/g, `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", "name": "Khudkibook", "description": `GTU ${domName} study material`, "url": SITE_URL })}</script><script type="application/ld+json">${JSON.stringify(landingBreadcrumbJson)}</script>`)
             .replace(/{{PAGE_HEADER}}/g, headPrefix)
             .replace(/{{BREADCRUMBS}}/g, `<a class="nvi751" href="/index.html"><i class="fas fa-home"></i> Home</a><span class="nvsep729"> / </span><span id="atnvli953">${headPrefix}</span>`)
             .replace(/{{CONTENT}}/g, content)
@@ -978,6 +1114,36 @@ function generateSite() {
             });
         });
     });
+    searchIndex.push({
+      name: 'GTU Paper Solutions',
+      code: '',
+      branch: 'Paper Solutions',
+      sem: 'Solved previous year papers',
+      url: '/paper-solutions',
+      color: '#CD5D33'
+    });
+    const papersRoot = path.join(ROOT_DIR, 'data', 'ai_papers');
+    try {
+      for (const code of fs.readdirSync(papersRoot)) {
+        const codeDir = path.join(papersRoot, code);
+        if (!fs.statSync(codeDir).isDirectory()) continue;
+        for (const paperId of fs.readdirSync(codeDir)) {
+          const sidecarPath = path.join(codeDir, paperId, 'paper.json');
+          if (!fs.existsSync(sidecarPath)) continue;
+          const sidecar = JSON.parse(fs.readFileSync(sidecarPath, 'utf-8'));
+          searchIndex.push({
+            name: `${sidecar.subject || code} — ${sidecar.label || paperId} (Solved)`,
+            code: code,
+            branch: 'Paper Solutions',
+            sem: sidecar.year || '',
+            url: `/papers/${code}/${paperId}`,
+            color: '#CD5D33'
+          });
+        }
+      }
+    } catch (e) {
+      console.warn('Could not index paper solutions for site search:', e.message);
+    }
     fs.writeFileSync(path.join(PUBLIC_DIR, 'search-index.json'), JSON.stringify(searchIndex));
     console.log(`Generated search-index.json with ${searchIndex.length} entries for site search!`);
 

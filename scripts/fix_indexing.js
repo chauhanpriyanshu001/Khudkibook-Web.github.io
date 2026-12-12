@@ -10,7 +10,10 @@
  * in place:
  *
  *   1. canonical / og:url / twitter:url  -> the clean, non-redirecting URL
- *   2. robots meta                      -> noindex, follow on empty stubs
+ *   2. robots meta                      -> index the enriched catalog hubs that
+ *                                          clear the word floor; keep thin
+ *                                          shells and unreviewed subject pages
+ *                                          noindex, follow
  *   3. same-site links                  -> clean form, dropping a 301 per link
  *
  * Safe to re-run: every rewrite is idempotent, and a file whose content does not
@@ -21,10 +24,21 @@
 
 const fs = require('fs');
 const path = require('path');
-const { cleanUrl, cleanInternalLinks, isThinPlaceholder, isLowValueSubjectPage, DEFAULT_SITE_URL } = require('./lib/seo');
+const { cleanUrl, cleanInternalLinks, isThinPlaceholder, isLowValueSubjectPage, isSubjectPage, visibleWordCount, DEFAULT_SITE_URL } = require('./lib/seo');
 
 const ROOT_DIR = process.env.KB_ROOT || path.join(__dirname, '..');
 const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
+const CANONICAL_MAP_FILE = path.join(ROOT_DIR, 'data', 'subject_canonicals.json');
+
+// One canonical primary per GTU course code, written by dedupe_subjects.js.
+// Used to point legacy subject copies (and pages that never got a canonical)
+// at the page that is already the chosen indexable version for that code.
+let canonicalMap = {};
+try {
+    canonicalMap = JSON.parse(fs.readFileSync(CANONICAL_MAP_FILE, 'utf8')).codes || {};
+} catch (_) {
+    canonicalMap = {};
+}
 
 const DRY = process.argv.includes('--dry');
 const VERBOSE = process.argv.includes('--verbose');
@@ -46,6 +60,12 @@ function walk(dir, out = []) {
 const ROBOTS_DEFAULT = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 const ROBOTS_THIN = 'noindex, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
+// A branch / semester hub must carry at least this much visible copy before it
+// is treated as a search landing page. The enriched hubs sit around 300-700
+// words; the empty generated shells fall well below this, so the floor keeps the
+// shells noindex without a path allowlist that would rot.
+const MIN_INDEX_WORDS = 300;
+
 const reCanonical = /(<link\s+rel=["']canonical["']\s+href=["'])([^"']+)(["'])/i;
 const reOgUrl = /(<meta\s+property=["']og:url["']\s+content=["'])([^"']+)(["'])/i;
 const reTwitterUrl = /(<meta\s+name=["']twitter:url["']\s+content=["'])([^"']+)(["'])/i;
@@ -53,7 +73,7 @@ const reRobots = /(<meta\s+name=["']robots["']\s+content=["'])([^"']+)(["'])/i;
 
 const stats = {
     files: 0, changed: 0, canonicalFixed: 0, urlsFixed: 0,
-    linksFixed: 0, noindexed: 0, skippedNoindex: 0
+    linksFixed: 0, indexed: 0, noindexed: 0, skippedNoindex: 0
 };
 
 for (const file of walk(PUBLIC_DIR)) {
@@ -76,45 +96,88 @@ for (const file of walk(PUBLIC_DIR)) {
         }
     } else {
         // A page with no canonical at all lets the .html and slashless forms be
-        // indexed as separate URLs. Derive one from the file's own path.
+        // indexed as separate URLs. Point it at the best equivalent, in order:
+        //   1. the deduped primary for its GTU course code,
+        //   2. the current tree when this is a legacy `diploma/` copy,
+        //   3. its own clean URL.
+        // 404/error pages are left bare: they are noindex and must not claim a
+        // canonical.
         const rel = path.relative(PUBLIC_DIR, file).split(path.sep).join('/');
-        const derived = cleanUrl(`/${rel}`, DEFAULT_SITE_URL);
-        const link = `    <link rel="canonical" href="${derived}" />\n`;
-        const headClose = after.match(/<meta name="generator"[^>]*\/>/i);
-        if (headClose) {
-            after = after.replace(headClose[0], `${headClose[0]}\n${link.trim()}`);
-            stats.canonicalFixed++;
-            touched = true;
-            if (VERBOSE) console.log(`  + canonical ${derived}`);
+        if (!/(?:^|\/)404\.html$/i.test(rel)) {
+            let derived = null;
+            const code = (after.match(/"courseCode"\s*:\s*"([^"]*)"/) || [])[1];
+            if (code && canonicalMap[code] && canonicalMap[code].primary) {
+                derived = canonicalMap[code].primary;
+            } else if (rel.startsWith('diploma/')) {
+                const stripped = rel.slice('diploma/'.length);
+                const abs = path.join(PUBLIC_DIR, stripped);
+                const exists = fs.existsSync(abs)
+                    || fs.existsSync(`${abs}.html`)
+                    || fs.existsSync(path.join(abs, 'index.html'));
+                if (exists) derived = cleanUrl(`/${stripped}`, DEFAULT_SITE_URL);
+            }
+            if (!derived) derived = cleanUrl(`/${rel}`, DEFAULT_SITE_URL);
+
+            const link = `  <link rel="canonical" href="${derived}" />`;
+            const anchor = after.match(/<meta\s+charset=[^>]*>/i) || after.match(/<head[^>]*>/i);
+            if (anchor) {
+                after = after.replace(anchor[0], `${anchor[0]}\n${link}`);
+                stats.canonicalFixed++;
+                touched = true;
+                if (VERBOSE) console.log(`  + canonical ${derived} (${rel})`);
+            }
         }
     }
 
-    // 2. Empty stubs opt out of the index but stay crawlable, so the PDFs they
-    //    link remain discoverable.
-    //
-    //    Only a *self-canonical* stub qualifies. A code-named twin is by
-    //    definition a duplicate of some other page, and it may be a stale copy:
-    //    the subject-code file can still hold real material that the slug-named
-    //    canonical it points at has since lost. Noindexing that twin would
-    //    withdraw the canonical from the index over content the canonical does
-    //    not actually serve.
-    const isSelfCanonical = cm
-        ? cleanUrl(cm[2], DEFAULT_SITE_URL) === cleanUrl(`/${path.relative(PUBLIC_DIR, file).split(path.sep).join('/')}`, DEFAULT_SITE_URL)
-        : true;
+    // 2. Indexing gate.
+    //    Branch landings and semester hubs become search landing pages once they
+    //    carry the per-page editorial copy (MIN_INDEX_WORDS) and a canonical;
+    //    empty generated shells stay noindex. Subject pages are re-evaluated from
+    //    their current content (editorial, or a compiled guide over papers +
+    //    syllabus) so adding a guide to a committed page can index it without a
+    //    full regenerate. Everything else keeps whatever directive it has, so
+    //    deliberately noindexed utility/orphan pages are never resurrected.
+    //    This pass never deletes or redirects.
+    const rel = path.relative(PUBLIC_DIR, file).split(path.sep).join('/');
+    const isBranchLanding = /(?:^|\/)[^/]*homepage\.html$/i.test(rel);
+    const isSemesterIndex = /(?:^|\/)sem\d+\/(?:index|homepage)\.html$/i.test(rel);
+    const isCatalogIndex = isBranchLanding || isSemesterIndex;
+    const hasCanonical = reCanonical.test(after);
+    const words = visibleWordCount(after);
+
+    // An alias/twin page whose canonical names another URL must never be
+    // indexable, however good its body is -- that would recreate the duplicate
+    // URLs this pass exists to remove.
+    const selfUrl = cleanUrl(`/${rel}`, DEFAULT_SITE_URL);
+    const canonicalHref = (reCanonical.exec(after) || [])[2];
+    const isSelfCanonical = !!canonicalHref && cleanUrl(canonicalHref, DEFAULT_SITE_URL) === selfUrl;
+
+    const catalogIsIndexable = isCatalogIndex && hasCanonical && isSelfCanonical && words >= MIN_INDEX_WORDS
+        && !isThinPlaceholder(after) && !isLowValueSubjectPage(after);
+    const subjectIsIndexable = isSubjectPage(after) && isSelfCanonical
+        && !isThinPlaceholder(after) && !isLowValueSubjectPage(after);
+
     const rm = reRobots.exec(after);
     const current = rm ? rm[2] : null;
-    if (current && /noindex/i.test(current)) {
+
+    let target = current;
+    if (isCatalogIndex) {
+        target = catalogIsIndexable ? ROBOTS_DEFAULT : ROBOTS_THIN;
+    } else if (isSubjectPage(after)) {
+        target = subjectIsIndexable ? ROBOTS_DEFAULT : ROBOTS_THIN;
+    }
+
+    if (current !== null && target !== current) {
+        after = after.replace(reRobots, `$1${target}$3`);
+        touched = true;
+        if (target === ROBOTS_DEFAULT) {
+            stats.indexed++;
+            if (VERBOSE) console.log(`  ^ index ${rel} (${words} words)`);
+        } else {
+            stats.noindexed++;
+        }
+    } else if (current !== null && target === ROBOTS_THIN) {
         stats.skippedNoindex++;
-    } else if (isSelfCanonical && (isThinPlaceholder(after) || isLowValueSubjectPage(after))) {
-        // A subject page whose body is only the scraped syllabus and download
-        // links adds no unique value to the index, even when it has papers. Only
-        // a real textbook or reviewed editorial copy clears this gate.
-        after = after.replace(reRobots, `$1${ROBOTS_THIN}$3`);
-        stats.noindexed++;
-        touched = true;
-    } else if (current && current !== ROBOTS_DEFAULT) {
-        after = after.replace(reRobots, `$1${ROBOTS_DEFAULT}$3`);
-        touched = true;
     }
 
     // 3. Same-site links. Anchors, assets and external hosts are untouched.
@@ -135,6 +198,7 @@ for (const file of walk(PUBLIC_DIR)) {
 console.log(`${DRY ? '[dry] ' : ''}scanned ${stats.files} pages`);
 console.log(`  rewrote        ${stats.changed}`);
 console.log(`  canonical/url  ${stats.canonicalFixed}`);
+console.log(`  index enabled  ${stats.indexed}`);
 console.log(`  noindex added  ${stats.noindexed}`);
 console.log(`  links cleaned  ${stats.linksFixed}`);
 console.log(`  already noindex ${stats.skippedNoindex}`);

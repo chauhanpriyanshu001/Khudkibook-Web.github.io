@@ -158,12 +158,14 @@ async function main() {
         assert.ok(rss.includes('</rss>'));
         assert.ok(rss.includes('fixture-9001.pdf'));
     });
-    ok('sitemap contains the post', () => {
+    ok('sitemap excludes the noindex post', () => {
         const sm = fs.readFileSync(P('public/sitemap.xml'), 'utf8');
-        // Firebase serves with cleanUrls, so the `.html` form 301s and must never
-        // be submitted. gen_sitemap.js writes the slashless form.
-        assert.ok(sm.includes('<loc>https://khudkibook.in/blog/gtu-recheck-result-summer-2026</loc>'));
+        // Generated GTU posts are deliberately noindexed, so gen_sitemap.js must
+        // not submit them. The `.html` form would 301 under Firebase cleanUrls.
+        assert.ok(!sm.includes('/blog/gtu-recheck-result-summer-2026'));
         assert.ok(!sm.includes('/blog/gtu-recheck-result-summer-2026.html'));
+        const html = fs.readFileSync(postFile, 'utf8');
+        assert.match(html, /<meta\s+name=["']robots["']\s+content=["'][^"']*noindex/i);
     });
 
     const firstDate = posts1[0].date;

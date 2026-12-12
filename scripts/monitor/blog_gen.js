@@ -404,9 +404,9 @@ ${coverageTable(group.coverage)}
     },
 
     admission: (group) => {
-        const ay = group.academicYearLabel || 'the current admission year';
+        const ay = group.academicYearLabel ? ` for A.Y. ${esc(group.academicYearLabel)}` : '';
         return `          <p>
-            GTU has published an <strong>admission update for A.Y. ${esc(ay)}</strong>. Admission is the phase where
+            GTU has published an <strong>admission update${ay}</strong>. Admission is the phase where
             missing a notification costs you a full seat, so this page is worth reading line by line even if you think
             your admission is already confirmed.
           </p>
@@ -547,7 +547,9 @@ function titleFor(group) {
         case 'exam-schedule':
             return `GTU ${sess || 'Current'} Exam Dates & Schedule: Complete Programme-wise List`;
         case 'academic-calendar':
-            return `GTU Academic Calendar A.Y. ${group.academicYearLabel || ''}: Tentative Exam Dates & Key Deadlines`.replace(/\s+/g, ' ');
+            return group.academicYearLabel
+                ? `GTU Academic Calendar A.Y. ${group.academicYearLabel}: Tentative Exam Dates & Key Deadlines`
+                : 'GTU Academic Calendar: Tentative Exam Dates & Key Deadlines';
         case 'syllabus': {
             const lead = group.members[0] || {};
             const f = lead.facts || {};
@@ -556,7 +558,9 @@ function titleFor(group) {
             return `GTU Syllabus Update ${sem}: What Changed For ${who} & What You Should Do`.replace(/\s+/g, ' ');
         }
         case 'admission':
-            return `GTU Admission Update A.Y. ${group.academicYearLabel || ''}: Complete Guide For Students`.replace(/\s+/g, ' ');
+            return group.academicYearLabel
+                ? `GTU Admission Update A.Y. ${group.academicYearLabel}: Complete Guide For Students`
+                : 'GTU Admission Update: Complete Guide For Students';
         case 'fee':
             return `GTU Fee Update: Revised Fees, Payment Method & Deadlines`;
         case 'calendar-holiday':
@@ -580,11 +584,15 @@ function excerptFor(group, title) {
         case 'exam-schedule':
             return `The GTU ${sess} exam schedule is out. Find the paper dates for ${progs.join(', ')}${group.coverage.length > 3 ? ' and more' : ''}, plus how to plan your revision around them.`;
         case 'academic-calendar':
-            return `The GTU academic calendar for A.Y. ${group.academicYearLabel || 'the current year'} is published with tentative exam dates. Here is how to read it and plan your term.`;
+            return group.academicYearLabel
+                ? `The GTU academic calendar for A.Y. ${group.academicYearLabel} is published with tentative exam dates. Here is how to read it and plan your term.`
+                : 'The GTU academic calendar is published with tentative exam dates. Check the official notice for the applicable academic year and plan your term.';
         case 'syllabus':
             return `GTU has revised the syllabus for ${progs[0] || 'a GTU programme'}. What changed, when it applies, and how to update your preparation before the next exam.`;
         case 'admission':
-            return `GTU admission update for A.Y. ${group.academicYearLabel || 'the current year'}: the process, key dates, and the mistakes that cost students a seat.`;
+            return group.academicYearLabel
+                ? `GTU admission update for A.Y. ${group.academicYearLabel}: the process, key dates, and the mistakes that cost students a seat.`
+                : 'GTU published an admission update. Check the official notice for eligibility, key dates, and the steps to follow.';
         case 'fee':
             return `GTU has revised fees. Here is what changed, how to pay through the official gateway, and the deadlines to watch.`;
         case 'calendar-holiday':
@@ -686,7 +694,7 @@ function renderArticle(group) {
     <title>${esc(title)}</title>
 
     <!-- SEO Meta Tags -->
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="robots" content="noindex, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="keywords" content="${esc(keywords)}" />
     <meta name="description" content="${esc(description)}" />
     <meta name="author" content="Chauhan Priyanshu" />
@@ -814,7 +822,7 @@ ${body}
     <footer id="footer"></footer>
 
     <!-- Scripts -->
-    <script type="text/javascript" src="/ru444ts.js?v=2.1"></script>
+    <script type="text/javascript" src="/ru444ts.js?v=3.1"></script>
   </body>
 </html>
 `

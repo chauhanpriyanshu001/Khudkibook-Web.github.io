@@ -571,7 +571,7 @@ async function runOnce(opts = {}) {
         // A stale sitemap is not worth failing the whole run over, but it must
         // not vanish silently either — CI only sees stdout.
         log(`[watch] sitemap regen failed: ${e.message}`);
-        result.warnings = (result.warnings || []).push(`sitemap regen failed: ${e.message}`);
+        result.warnings = (result.warnings || []).concat(`sitemap regen failed: ${e.message}`);
     }
 
     // ---- 7. State ----------------------------------------------------------

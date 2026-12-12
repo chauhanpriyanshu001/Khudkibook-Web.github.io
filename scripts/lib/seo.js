@@ -109,9 +109,9 @@ const NO_PAPERS = />\s*Papers?\s*\(Soon\)\s*</i;
  * The syllabus breakdown used to be treated as enough to index on. It is not:
  * the volume of duplicated, externally-sourced pages is itself the finding, and
  * keeping them indexed is what produced the recurring "low value content"
- * verdict. Pages that DO carry a textbook or past papers keep indexing and are
- * the ones the site should be judged on. See scripts/fix_indexing.js for the
- * pass that applies this across the committed tree.
+ * verdict. A textbook or paper link remains useful to visitors but does not
+ * by itself make a mass-produced page original. See scripts/fix_indexing.js for
+ * the non-destructive pass that keeps unreviewed pages out of search.
  *
  * Indexing and monetizing ask the same question here, so they stay in step:
  * `pageHasPublishableContent()` in public/ad-injector.js suppresses ad units on
@@ -132,6 +132,9 @@ function isThinPlaceholder(html) {
 // indexing pass, the sitemap and the ad guard all agree on what counts as
 // "original value on this page".
 const SUBJECT_EDITORIAL = /class="kb-subject-editorial"/;
+const SUBJECT_GUIDE = /class="kb-subject-guide"/;
+const SUBJECT_UNIT = /class="kb-unit"/g;
+const MIN_PARSED_UNITS = 3;
 
 /**
  * True when a subject page has a real textbook attached (not a "Book (Soon)"
@@ -153,6 +156,18 @@ function hasOriginalEditorial(html) {
     return !!html && SUBJECT_EDITORIAL.test(html);
 }
 
+// A subject page carrying the compiled study guide (scripts/lib/subject_guide.js)
+// built from the official syllabus units and the paper links on the page.
+function hasSubjectGuide(html) {
+    return !!html && SUBJECT_GUIDE.test(html);
+}
+
+// Number of parsed, per-subject syllabus units rendered on the page.
+function parsedUnitCount(html) {
+    if (!html) return 0;
+    return (html.match(SUBJECT_UNIT) || []).length;
+}
+
 function isSubjectPage(html) {
     return !!html && SUBJECT_PAGE.test(html);
 }
@@ -160,20 +175,27 @@ function isSubjectPage(html) {
 /**
  * The content-quality gate used for indexing, the sitemap and ads.
  *
- * A generated subject page is low value when its body is only the scraped GTU
- * syllabus plus download links. That is the "scaled content" shape AdSense
- * flags: thousands of near-identical pages, each adding nothing a reader could
- * not get from the PDF. A page clears the gate when it either carries a real
- * textbook or has reviewed editorial copy written for that subject.
+ * A subject page passes this gate when it carries independent, subject-specific
+ * value:
  *
- * Deliberately stricter than `isThinPlaceholder()` (which only catches pages
- * with neither book nor papers). `isThinPlaceholder()` still drives the
- * stub-to-redirect pass because redirecting a page that has papers would break
- * a reader's download; this gate only decides indexing, sitemap and ads.
+ *   1. reviewed editorial copy written for the code, or
+ *   2. a compiled study guide over at least 3 parsed syllabus units AND real
+ *      previous-year paper links.
+ *
+ * A guide built from papers alone (no parsed syllabus) is not enough, and a
+ * syllabus-only page is not enough. Requiring both keeps the indexable set to
+ * pages a reader can actually study from instead of thousands of near-identical
+ * stubs. Resources remain available on every page; this gate only decides
+ * indexing, sitemap inclusion and ad placement.
+ *
+ * `isThinPlaceholder()` still identifies empty stubs for the separate
+ * stub-to-redirect pass. This gate never removes a page or its resource links.
  */
 function isLowValueSubjectPage(html) {
     if (!html || !SUBJECT_PAGE.test(html)) return false;
-    return !hasOriginalEditorial(html) && !hasRealBook(html);
+    if (hasOriginalEditorial(html)) return false;
+    if (hasRealPapers(html) && hasSubjectGuide(html) && parsedUnitCount(html) >= MIN_PARSED_UNITS) return false;
+    return true;
 }
 
 /**
@@ -222,6 +244,8 @@ module.exports = {
     hasRealBook,
     hasRealPapers,
     hasOriginalEditorial,
+    hasSubjectGuide,
+    parsedUnitCount,
     visibleWordCount,
     DEFAULT_SITE_URL
 };

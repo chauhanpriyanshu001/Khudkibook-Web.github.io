@@ -7,10 +7,11 @@
  * same course code in many folders -- `3700001` alone appeared 120 times. Search
  * engines and the AdSense reviewer see those as scaled, near-duplicate pages.
  *
- * This pass groups the *indexable* subject pages by `courseCode`, picks one
- * primary URL per code, then marks every other copy `noindex, follow` and points
- * its canonical at the primary. Pages that are already noindex (the GTU-code
- * twin of a slug page) are left alone. The primary stays indexable only if the
+ * This pass groups every subject page by `courseCode`, picks one primary URL per
+ * code, then marks every other copy `noindex, follow` and points its canonical
+ * at the primary. Grouping *all* copies (not just the currently indexable ones)
+ * keeps the map complete, so a later rebuild cannot turn a previously-thin copy
+ * into a new indexable duplicate. The primary stays indexable only if the
  * separate quality gate (scripts/fix_indexing.js) decides it is not low value.
  *
  * The map is written to data/subject_canonicals.json so a reviewer (or the next
@@ -27,6 +28,7 @@ const {
     isSubjectPage,
     hasRealBook,
     hasOriginalEditorial,
+    isLowValueSubjectPage,
     DEFAULT_SITE_URL
 } = require('./lib/seo');
 
@@ -76,6 +78,9 @@ function isSlugFile(relPosix) {
 
 function score(page) {
     let s = 0;
+    // Prefer a copy that already clears the indexing gate so the chosen
+    // canonical is the one that can actually be indexed.
+    if (page.publishable) s += 5000;
     if (page.editorial) s += 10000;
     if (page.realBook) s += 1000;
     if (isSlugFile(page.rel)) s += 100;
@@ -99,13 +104,18 @@ for (const file of walk(PUBLIC_DIR)) {
         noindex: /noindex/i.test(robots),
         canonical: attr(html, CANONICAL_RE),
         realBook: hasRealBook(html),
-        editorial: hasOriginalEditorial(html)
+        editorial: hasOriginalEditorial(html),
+        publishable: !isLowValueSubjectPage(html)
     });
 }
 
+// Group EVERY subject copy by course code, including the ones currently
+// noindex. Those are often copies that lacked original content at the last
+// pass; a later generate/enrich can give them a study guide, so the map must
+// already name the primary or a rebuild would make them indexable duplicates.
 const groups = new Map();
 for (const page of pages) {
-    if (page.noindex || !page.code) continue;
+    if (!page.code) continue;
     if (!groups.has(page.code)) groups.set(page.code, []);
     groups.get(page.code).push(page);
 }

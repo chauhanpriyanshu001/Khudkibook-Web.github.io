@@ -1,7 +1,8 @@
 /**
  * Regenerates public/sitemap.xml from the generated HTML files.
  * Uses each page's canonical URL so slug duplicates and aliases are
- * automatically collapsed, and skips noindex pages (login, signup, 404, etc.).
+ * automatically collapsed, and skips noindex pages (including unreviewed
+ * subject pages and catalog directory pages).
  *
  * Usage: node scripts/gen_sitemap.js
  */
@@ -73,7 +74,8 @@ function w3cDate(ms) {
 function priorityFor(loc, isRoot) {
     const pathOnly = loc.replace(SITE_URL, '');
     if (isRoot || loc === SITE_URL + '/') return '1.0';
-    if (/^\/(syllabus|papers|ddcet)$/.test(pathOnly)) return '0.9';
+    if (/^\/(syllabus|papers|paper-solutions|ddcet)$/.test(pathOnly)) return '0.9';
+    if (/^\/papers\/[^/]+\/[^/]+$/.test(pathOnly)) return '0.8';
     // The live GTU notices page is the site's news surface and is rewritten
     // whenever GTU publishes a circular, so it deserves to be recrawled often.
     if (/^\/gtu-notices$/.test(pathOnly)) return '0.9';

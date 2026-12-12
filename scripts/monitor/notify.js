@@ -99,8 +99,8 @@ function firestore() {
   }
 }
 
-async function enqueue(events) {
-  const { db, reason } = firestore();
+async function enqueue(events, injectedDb) {
+  const { db, reason } = injectedDb ? { db: injectedDb, reason: '' } : firestore();
   if (!db) {
     console.warn(`[notify] skipped: ${reason}`);
     return { queued: 0, skipped: events.length, total: events.length };

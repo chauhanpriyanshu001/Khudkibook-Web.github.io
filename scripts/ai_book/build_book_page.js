@@ -78,14 +78,12 @@ function sanitizeMermaid(src) {
   return repairSource(src);
 }
 
-// Ad slot shell (AdSense injects when the push script runs)
-function adSlot(extraClass) {
-  return `<div class="ad-slot-wrapper no-print ${extraClass || ''}">
-      <span class="ad-label">Advertisement</span>
-      <div class="ad-container ad-container--auto">
-        <ins class="adsbygoogle" style="display:block;" data-ad-client="ca-pub-4211827566541334" data-ad-slot="4067607591" data-ad-format="auto" data-full-width-responsive="true"></ins>
-      </div>
-    </div>`;
+// AI-generated book units are kept out of the index and must not be monetised
+// until a human has reviewed them, so the reader page ships no ad shell at all.
+// Ad placement belongs to ad-injector.js, which enforces the same noindex/AI
+// gate for every page.
+function adSlot() {
+  return '';
 }
 
 // ------------------------------------------------------------------
@@ -527,9 +525,9 @@ function buildPage({ code, unitInfo, contentHtml, toc, title, description, stats
   </div>
   <div class="kb-toast no-print" id="kb-toast">Protected by KhudKibook – please purchase the original.</div>
 
-  <script type="text/javascript" src="/ru444ts.js?v=2.1" defer></script>
+  <script type="text/javascript" src="/ru444ts.js?v=3.1" defer></script>
   <script type="text/javascript" src="/select.js?v=2.1" defer></script>
-  <script type="text/javascript" src="/ad-injector.js?v=2.1" defer></script>
+  <script type="text/javascript" src="/ad-injector.js?v=2.2" defer></script>
   <script>
   (function () {
     var art = document.querySelector('.kb-article');

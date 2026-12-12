@@ -590,9 +590,9 @@ ${u.content}
   </div>
   <div class="kb-toast no-print" id="kb-toast">Protected by KhudKibook – please purchase the original.</div>
 
-  <script type="text/javascript" src="/ru444ts.js?v=2.1" defer></script>
+  <script type="text/javascript" src="/ru444ts.js?v=3.1" defer></script>
   <script type="text/javascript" src="/select.js?v=2.1" defer></script>
-  <script type="text/javascript" src="/ad-injector.js?v=2.1" defer></script>
+  <script type="text/javascript" src="/ad-injector.js?v=2.2" defer></script>
   ${mermaidScript}
   <script>${readerScript}</script>
 </body>

@@ -4,15 +4,19 @@
     "local": {
       "host": "http://localhost:11434",
       "model": "qwen2.5:7b",
+      "paperModel": "qwen2.5:3b",
+      "paperMaxTokens": 900,
       "guModel": "aya-expanse:8b",
       "retryBrokenDiagrams": true
     },
     "race": {
-      "host": "",
+      "host": "http://127.0.0.1:11435",
       "model": "qwen2.5:14b",
       "guModel": "aya-expanse:8b",
-      "retryBrokenDiagrams": true
+      "retryBrokenDiagrams": true,
+      "paperModel": "qwen2.5:14b",
+      "paperMaxTokens": 900
     },
-    "note": "Set ai.race.host to your Race Engineering pod, e.g. http://<pod-ip>:11434. backend is the global default ('local' or 'race')."
+    "note": "Paper solutions use backend.paperModel + paperMaxTokens. Admin defaults are local/qwen2.5:3b/900 for simple, mark-based answers with all OR alternatives. backend is the global default ('local' or 'race')."
   }
 }

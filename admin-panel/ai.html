@@ -46,6 +46,7 @@
         .status.running { color: var(--accent); border: 1px solid var(--accent); }
         .status.done { color: var(--success); border: 1px solid var(--success); }
         .status.error { color: var(--danger); border: 1px solid var(--danger); }
+        .status.published { color: #4ade80; border: 1px solid #4ade80; background: rgba(74,222,128,.08); }
         .status.cancelled, .status.interrupted { color: var(--text-muted); border: 1px solid var(--border); }
 
         .pbar { height: 7px; background: rgba(255,255,255,.08); border-radius: 999px; overflow: hidden; min-width: 130px; position: relative; }
@@ -123,6 +124,37 @@
         .backend-switch button.on { background: var(--accent); color: #14100a; box-shadow: 0 2px 8px rgba(255,157,0,.35); }
         .backend-hint { font-size: .72rem; color: var(--text-muted); opacity: .85; }
         .backend-host { font-size: .7rem; color: var(--text-muted); max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .config-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+        .config-grid label { display: flex; flex-direction: column; gap: 5px; font-size: .72rem; color: var(--text-muted); font-weight: 600; }
+        .config-grid input { background: rgba(255,255,255,.06); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 9px 12px; font-size: .82rem; }
+        .config-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+        .config-actions .primary-x { background: var(--accent); color: #14100a; border-color: var(--accent); font-weight: 700; }
+        .config-status { font-size: .76rem; color: var(--text-muted); }
+        .paper-id { font-family: 'SF Mono', Menlo, Consolas, monospace; font-size: .68rem; color: var(--text-muted); }
+        .paper-name { font-weight: 600; }
+        .paper-name a { color: var(--text); text-decoration: none; }
+        .paper-name a:hover { color: var(--accent); }
+
+        /* ------- tabs ------- */
+        .tab-bar { display:flex; gap:8px; flex-wrap:wrap; margin: 0 0 18px; padding: 6px; background: rgba(255,255,255,.03); border:1px solid var(--border); border-radius: 14px; }
+        .tab-btn { border:1px solid transparent; background:transparent; color:var(--text-muted); font-size:.82rem; font-weight:700; padding:10px 14px; border-radius:10px; cursor:pointer; display:inline-flex; align-items:center; gap:8px; transition:all .15s; }
+        .tab-btn:hover { color:var(--text); background:rgba(255,255,255,.04); }
+        .tab-btn.active { color:#14100a; background:var(--accent); box-shadow:0 2px 10px rgba(255,157,0,.35); }
+        .tab-btn .tab-count { font-size:.68rem; padding:2px 7px; border-radius:999px; background:rgba(0,0,0,.12); color:inherit; }
+        .tab-btn:not(.active) .tab-count { background:rgba(255,255,255,.08); color:var(--text-muted); }
+
+        .req-login { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:14px; }
+        .req-login input { min-width:210px; }
+        .req-table { width:100%; border-collapse:collapse; font-size:.8rem; }
+        .req-table th { text-align:left; color:var(--text-muted); font-size:.68rem; text-transform:uppercase; padding:8px 10px; border-bottom:1px solid var(--border); letter-spacing:.05em; }
+        .req-table td { padding:10px; border-bottom:1px solid rgba(255,255,255,.05); vertical-align:top; }
+        .req-table tr:hover td { background:rgba(255,255,255,.02); }
+        .req-table .req-note { color:var(--text-muted); font-size:.75rem; display:block; margin-top:4px; }
+        .req-code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--accent); }
+        .req-status-pill { font-size:.66rem; font-weight:700; padding:3px 9px; border-radius:999px; background:rgba(255,255,255,.07); color:var(--text-muted); }
+        .req-status-pill.done { background:rgba(34,197,94,.16); color:var(--success); }
+        .tab-panel { display:none; }
+        .tab-panel.active { display:block; }
     </style>
 </head>
 <body>
@@ -147,59 +179,281 @@
             </div>
         </header>
 
-        <!-- Job Summary -->
-        <div class="ai-summary" id="summary-cards"></div>
-
-        <!-- Jobs -->
-        <div class="ai-card">
-            <h2><i class="fas fa-tasks"></i> Jobs <span class="sub" id="jobs-count"></span></h2>
-            <div class="job-filter-bar">
-                <div class="chip-row" id="job-filters"></div>
-                <button class="btn-x clear-finished-btn" onclick="clearFinished()"><i class="fas fa-broom"></i> Clear finished</button>
-            </div>
-            <div id="jobs-wrap"></div>
+        <div class="tab-bar" id="ai-tabs">
+            <button class="tab-btn active" data-tab="jobs" onclick="switchTab('jobs', this)"><i class="fas fa-tasks"></i> Jobs <span class="tab-count" id="tab-jobs-count">0</span></button>
+            <button class="tab-btn" data-tab="catalog" onclick="switchTab('catalog', this)"><i class="fas fa-book-open"></i> Subject Catalog</button>
+            <button class="tab-btn" data-tab="papers" onclick="switchTab('papers', this)"><i class="fas fa-file-check"></i> Paper Solutions</button>
+            <button class="tab-btn" data-tab="requests" onclick="switchTab('requests', this)"><i class="fas fa-inbox"></i> Requests <span class="tab-count" id="tab-requests-count">0</span></button>
+            <button class="tab-btn" data-tab="lab" onclick="switchTab('lab', this)"><i class="fas fa-flask"></i> PDF Textbook Lab</button>
+            <button class="tab-btn" data-tab="settings" onclick="switchTab('settings', this)"><i class="fas fa-sliders-h"></i> Settings</button>
         </div>
 
-        <!-- Catalog -->
-        <div class="ai-card">
-            <h2><i class="fas fa-book-open"></i> Subject Catalog <span class="sub" id="catalog-count"></span></h2>
-            <div class="cover-chips" id="cover-chips"></div>
-            <div class="control-bar">
-                <input type="text" id="q" placeholder="Search code or subject name…" />
-                <select id="filter">
-                    <option value="all">All subjects</option>
-                    <option value="core">Core (real/syllabus/ai)</option>
-                    <option value="missing">Missing AI book</option>
-                    <option value="diploma">Diploma (numeric)</option>
-                    <option value="degree">Degree (BE / ME)</option>
-                </select>
-                <select id="badge">
-                    <option value="">Any badges</option>
-                    <option value="ai">Has AI units</option>
-                    <option value="full">Full Book ✓</option>
-                    <option value="syllabus">Syllabus PDF</option>
-                    <option value="real">Real Book</option>
-                    <option value="papers">Has question papers</option>
-                </select>
-                <button class="btn secondary-btn" onclick="reloadCatalog()"><i class="fas fa-sync-alt"></i> Refresh</button>
-                <span class="muted" style="font-size:.75rem;">Only 1 generation job runs at a time — the rest queue.</span>
+        <div class="tab-panel active" data-tab-panel="jobs">
+            <div class="ai-summary" id="summary-cards"></div>
+            <div class="ai-card">
+                <h2><i class="fas fa-tasks"></i> Jobs <span class="sub" id="jobs-count"></span></h2>
+                <div class="job-filter-bar">
+                    <div class="chip-row" id="job-filters"></div>
+                    <button class="btn-x clear-finished-btn" onclick="clearFinished()"><i class="fas fa-broom"></i> Clear finished</button>
+                </div>
+                <div id="jobs-wrap"></div>
             </div>
-            <div class="catalog-meta" id="catalog-meta"></div>
-            <div id="catalog-wrap"></div>
+        </div>
+
+        <div class="tab-panel" data-tab-panel="catalog">
+            <div class="ai-card">
+                <h2><i class="fas fa-book-open"></i> Subject Catalog <span class="sub" id="catalog-count"></span></h2>
+                <div class="cover-chips" id="cover-chips"></div>
+                <div class="control-bar">
+                    <input type="text" id="q" placeholder="Search code or subject name…" />
+                    <select id="filter">
+                        <option value="all">All subjects</option>
+                        <option value="core">Core (real/syllabus/ai)</option>
+                        <option value="missing">Missing AI book</option>
+                        <option value="diploma">Diploma (numeric)</option>
+                        <option value="degree">Degree (BE / ME)</option>
+                    </select>
+                    <select id="badge">
+                        <option value="">Any badges</option>
+                        <option value="ai">Has AI units</option>
+                        <option value="full">Full Book ✓</option>
+                        <option value="syllabus">Syllabus PDF</option>
+                        <option value="real">Real Book</option>
+                        <option value="papers">Has question papers</option>
+                        <option value="solutions">Has AI solutions</option>
+                    </select>
+                    <button class="btn secondary-btn" onclick="reloadCatalog()"><i class="fas fa-sync-alt"></i> Refresh</button>
+                    <span class="muted" style="font-size:.75rem;">Only 1 generation job runs at a time — the rest queue.</span>
+                </div>
+                <div class="catalog-meta" id="catalog-meta"></div>
+                <div id="catalog-wrap"></div>
+            </div>
+        </div>
+
+        <div class="tab-panel" data-tab-panel="papers">
+            <div class="ai-card">
+                <h2><i class="fas fa-file-check"></i> Paper Solutions <span class="sub" id="active-paper-subject">real GTU papers → solved PDF + app download</span></h2>
+                <div class="control-bar">
+                    <input type="text" id="paper-code" placeholder="Subject code, e.g. 3316301" />
+                    <button class="btn secondary-btn" onclick="loadPapers()"><i class="fas fa-magnifying-glass"></i> Load papers</button>
+                    <button class="btn secondary-btn" onclick="enqueueMissingPapers(ACTIVE_PAPER_CODE || $('paper-code').value.trim(), this)"><i class="fas fa-layer-group"></i> Generate missing</button>
+                    <span class="muted" style="font-size:.75rem;">One click downloads the real paper, uses syllabus context, solves by marks, builds the PDF and syncs the app catalog.</span>
+                </div>
+                <div id="papers-wrap"><div class="empty">Enter a subject code to see its GTU question papers.</div></div>
+            </div>
+        </div>
+
+        <div class="tab-panel" data-tab-panel="requests">
+            <div class="ai-card">
+                <h2><i class="fas fa-inbox"></i> Student Requests <span class="sub" id="requests-count">papers students asked for next</span></h2>
+                <div class="req-login" id="req-login">
+                    <input type="email" id="req-admin-email" placeholder="Admin email" autocomplete="username" />
+                    <input type="password" id="req-admin-pass" placeholder="Password" autocomplete="current-password" />
+                    <button class="btn secondary-btn" onclick="requestAdminLogin()"><i class="fas fa-sign-in-alt"></i> Sign in</button>
+                    <button class="btn secondary-btn" onclick="firebase.auth().signOut()"><i class="fas fa-sign-out-alt"></i> Sign out</button>
+                    <button class="btn secondary-btn" onclick="loadRequests()"><i class="fas fa-rotate"></i> Refresh</button>
+                    <span class="muted" style="font-size:.75rem;" id="req-auth-state">Signed out</span>
+                </div>
+                <div id="requests-wrap"><div class="empty">Sign in with an admin account to see student paper requests.</div></div>
+            </div>
+        </div>
+
+        <div class="tab-panel" data-tab-panel="lab">
+            <div class="ai-card" id="textbook-lab-card">
+                <h2><i class="fas fa-flask"></i> PDF Textbook Lab <span class="sub">Upload reference PDF/chapter → syllabus-aware textbook → approve &amp; publish to site + app</span></h2>
+                <div class="control-bar" style="align-items:flex-end;">
+                    <label style="font-size:.75rem;color:var(--text-muted);display:flex;flex-direction:column;gap:4px;">Mode
+                        <select id="lab-mode" style="width:150px;">
+                            <option value="full-book">Full Book</option>
+                            <option value="chapter">Single Chapter</option>
+                        </select>
+                    </label>
+                    <label style="font-size:.75rem;color:var(--text-muted);display:flex;flex-direction:column;gap:4px;">PDF (max 250 MB)
+                        <input type="file" id="lab-pdf" accept="application/pdf" style="max-width:240px;">
+                    </label>
+                    <label style="font-size:.75rem;color:var(--text-muted);display:flex;flex-direction:column;gap:4px;">Subject code
+                        <input type="text" id="lab-code" placeholder="e.g. 4360302" style="width:130px;">
+                    </label>
+                    <button class="btn-x" onclick="fetchLabSyllabus(this)"><i class="fas fa-download"></i> Fetch Syllabus</button>
+                    <label style="font-size:.75rem;color:var(--text-muted);display:flex;flex-direction:column;gap:4px;">Title
+                        <input type="text" id="lab-title" placeholder="Book/chapter title" style="width:220px;">
+                    </label>
+                    <label style="font-size:.75rem;color:var(--text-muted);display:flex;flex-direction:column;gap:4px;">Chapter/Unit
+                        <input type="text" id="lab-chapter" placeholder="For chapter mode" style="width:170px;">
+                    </label>
+                    <label style="font-size:.75rem;color:var(--text-muted);display:flex;flex-direction:column;gap:4px;">Language
+                        <input type="text" id="lab-lang" value="Simple English" style="width:130px;">
+                    </label>
+                    <label style="font-size:.75rem;color:var(--text-muted);display:flex;flex-direction:column;gap:4px;">Max sections
+                        <input type="number" id="lab-max" min="0" max="80" value="0" style="width:90px;">
+                    </label>
+                    <button class="btn secondary-btn" onclick="startTextbookLab(this)"><i class="fas fa-wand-magic-sparkles"></i> Generate Textbook</button>
+                    <button class="btn-x" onclick="loadTextbookLabJobs()"><i class="fas fa-sync-alt"></i> Refresh</button>
+                </div>
+                <div id="lab-syllabus-status" class="muted" style="font-size:.72rem;margin-bottom:10px;">Fetch syllabus first for subject-code mode. Generation is staged as a draft; review it, then use Approve &amp; Publish to put it live on the website and in the app catalog. Use licensed/reference PDFs only.</div>
+                <div id="lab-wrap"><div class="empty">No PDF lab jobs yet.</div></div>
+            </div>
+        </div>
+
+        <div class="tab-panel" data-tab-panel="settings">
+            <div class="ai-card">
+                <h2><i class="fas fa-file-check"></i> Paper Solution Quality <span class="sub">used by every new paper-solution job</span></h2>
+                <div class="config-grid">
+                    <label>Local Ollama host
+                        <input type="text" id="local-host" placeholder="http://localhost:11434" />
+                    </label>
+                    <label>Local book model
+                        <input type="text" id="local-model" placeholder="qwen2.5:7b" />
+                    </label>
+                    <label>Local paper solution model
+                        <input type="text" id="local-paper-model" placeholder="qwen2.5:3b" />
+                    </label>
+                    <label>Paper max tokens
+                        <input type="number" id="paper-max-tokens" min="256" max="4096" step="1" value="900" />
+                    </label>
+                </div>
+                <p class="backend-hint" style="margin-top:10px;">Default quality profile: simple English, mark-sized points, all OR alternatives solved. Prompt <code>paper-solution-v4-2026-11-28-simple-english-or</code>.</p>
+                <div class="config-actions">
+                    <button class="btn primary-x" onclick="saveAiConfig()"><i class="fas fa-save"></i> Save quality settings</button>
+                    <span class="config-status" id="config-status">Paper jobs use the active backend's paper model and the shared max-token cap.</span>
+                </div>
+            </div>
+            <div class="ai-card">
+                <h2><i class="fas fa-cloud"></i> GPU Connection <span class="sub">Race RTX 3090 / Ollama endpoint</span></h2>
+                <div class="config-grid">
+                    <label>Ollama host
+                        <input type="text" id="race-host" placeholder="http://127.0.0.1:11434 (SSH tunnel)" />
+                    </label>
+                    <label>Book model
+                        <input type="text" id="race-model" placeholder="qwen2.5:14b" />
+                    </label>
+                    <label>Paper solution model
+                        <input type="text" id="race-paper-model" placeholder="qwen2.5:14b" />
+                    </label>
+                    <label>Gujarati model
+                        <input type="text" id="race-gu-model" placeholder="aya-expanse:8b" />
+                    </label>
+                </div>
+                <div class="config-actions">
+                    <button class="btn secondary-btn" onclick="testAiConfig()"><i class="fas fa-plug"></i> Test connection</button>
+                    <span class="config-status">Use an SSH tunnel: ssh -N -L 11434:127.0.0.1:11434 &lt;race-ssh-command&gt;</span>
+                </div>
+            </div>
         </div>
     </div>
 
     <div class="toast" id="toast"></div>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/7.14.1-0/firebase-app.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/7.14.1-0/firebase-auth.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/7.14.1-0/firebase-firestore.js"></script>
     <script>
     const $ = id => document.getElementById(id);
+    function esc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
     let CATALOG = [];
+    let PAPERS = [];
+    let PAPER_CODE = '';
+    let ACTIVE_PAPER_CODE = '';
+    let ACTIVE_PAPER_NAME = '';
+    let PAPER_JOB_SIGNATURE = '';
     let JOBS = [];
     let COVERAGE = { total: 0, placements: 0, withAI: 0, guUnits: 0, full: 0, missing: 0, guCodes: 0 };
     let pollTimer = null;
     let focusedJob = null;      // job currently streaming logs via SSE
     let focusedSource = null;
     let jobFilter = 'all';
+    let activeTab = localStorage.getItem('ai_active_tab') || 'jobs';
+
+    function switchTab(name, btn) {
+        activeTab = name;
+        localStorage.setItem('ai_active_tab', name);
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.dataset.tabPanel === name));
+        if (name === 'requests' && typeof firebase !== 'undefined' && firebase.auth().currentUser) loadRequests();
+        if (btn) btn.blur();
+    }
+
+    const REQUEST_FB_CONFIG = {
+        apiKey: "AIzaSyCOtzUhhTUVpFcieuCNWJ1F6IG4uyM5D8I",
+        authDomain: "khudkibook-7c412.firebaseapp.com",
+        projectId: "khudkibook-7c412",
+        storageBucket: "khudkibook-7c412.firebasestorage.app",
+        messagingSenderId: "545584931269",
+        appId: "1:545584931269:web:bce2eda6f613007ae82bac",
+        measurementId: "G-W3YGP01PX3"
+    };
+
+    function initRequestAdmin() {
+        if (typeof firebase === 'undefined') {
+            $('req-auth-state').textContent = 'Firebase unavailable';
+            return;
+        }
+        if (!firebase.apps.length) firebase.initializeApp(REQUEST_FB_CONFIG);
+        firebase.auth().onAuthStateChanged(function (user) {
+            $('req-auth-state').textContent = user ? 'Signed in as ' + (user.email || user.uid) : 'Signed out';
+            if (user) loadRequests();
+            else $('requests-wrap').innerHTML = '<div class="empty">Sign in with an admin account to see student paper requests.</div>';
+        });
+    }
+
+    async function requestAdminLogin() {
+        try {
+            await firebase.auth().signInWithEmailAndPassword($('req-admin-email').value.trim(), $('req-admin-pass').value);
+            $('req-admin-pass').value = '';
+        } catch (e) {
+            $('req-auth-state').textContent = e.message || 'Login failed';
+        }
+    }
+
+    function requestDate(value) {
+        if (!value) return '—';
+        const d = value.toDate ? value.toDate() : new Date(value);
+        return isNaN(d.getTime()) ? '—' : d.toLocaleString();
+    }
+
+    async function loadRequests() {
+        const wrap = $('requests-wrap');
+        if (typeof firebase === 'undefined' || !firebase.auth().currentUser) return;
+        wrap.innerHTML = '<div class="empty">Loading requests…</div>';
+        try {
+            const snap = await firebase.firestore().collection('solutionRequests').orderBy('createdAt', 'desc').limit(200).get();
+            const rows = snap.docs.map(doc => {
+                const r = doc.data();
+                const done = r.status === 'done';
+                return `<tr>
+                    <td><strong>${esc(r.subject)}</strong><span class="req-note">${esc(r.branch || '')}${r.branch && r.sem ? ' · ' : ''}${esc(r.sem || '')}</span><span class="req-note"><button class="btn-x" onclick="openRequestedPapers('${esc(r.code)}')">Open papers</button></span></td>
+                    <td><span class="req-code">${esc(r.code)}</span></td>
+                    <td>${esc(r.year || 'Any year')}</td>
+                    <td>${esc(r.email || '—')}${r.message ? `<span class="req-note">${esc(r.message)}</span>` : ''}</td>
+                    <td>${requestDate(r.createdAt)}</td>
+                    <td><span class="req-status-pill ${done ? 'done' : ''}">${esc(r.status || 'new')}</span><span class="req-note"><button class="btn-x" onclick="setRequestStatus('${doc.id}', '${done ? 'new' : 'done'}')">${done ? 'Reopen' : 'Mark done'}</button></span></td>
+                </tr>`;
+            }).join('');
+            $('tab-requests-count').textContent = String(snap.size);
+            $('requests-count').textContent = `${snap.size} request${snap.size === 1 ? '' : 's'} · newest first`;
+            wrap.innerHTML = rows ? `<table class="req-table"><thead><tr><th>Subject / branch · semester</th><th>Code</th><th>Year</th><th>Student</th><th>Requested</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table>`
+                : '<div class="empty">No paper requests yet.</div>';
+        } catch (e) {
+            wrap.innerHTML = `<div class="empty">Could not load requests: ${esc(e.message || e)}</div>`;
+        }
+    }
+
+    async function setRequestStatus(id, status) {
+        try {
+            await firebase.firestore().collection('solutionRequests').doc(id).update({ status: status });
+            await loadRequests();
+        } catch (e) {
+            $('req-auth-state').textContent = e.message || 'Update failed';
+        }
+    }
+
+    function openRequestedPapers(code) {
+        switchTab('papers');
+        $('paper-code').value = code;
+        loadPapers();
+    }
     let logAnchor = null;       // holds last rendered log text so re-renders don't reset SSE buffer
     let BACKEND = 'local';      // active generation backend (local | race)
     let AI_CONFIG = null;
@@ -209,6 +463,16 @@
         try {
             const d = await api('/api/ai/config');
             AI_CONFIG = d.config || { ai: {} };
+            const local = (AI_CONFIG.ai && AI_CONFIG.ai.local) || {};
+            const race = (AI_CONFIG.ai && AI_CONFIG.ai.race) || {};
+            $('local-host').value = local.host || 'http://localhost:11434';
+            $('local-model').value = local.model || 'qwen2.5:7b';
+            $('local-paper-model').value = local.paperModel || 'qwen2.5:3b';
+            $('paper-max-tokens').value = local.paperMaxTokens || race.paperMaxTokens || 900;
+            $('race-host').value = race.host || '';
+            $('race-model').value = race.model || 'qwen2.5:14b';
+            $('race-paper-model').value = race.paperModel || 'qwen2.5:14b';
+            $('race-gu-model').value = race.guModel || 'aya-expanse:8b';
             setBackend((AI_CONFIG.ai && AI_CONFIG.ai.backend) || 'local', false);
         } catch (_) { /* no config endpoint — default to local */ }
     }
@@ -222,7 +486,10 @@
         const cfg = ai[BACKEND] || {};
         const host = cfg.host || (BACKEND === 'race' ? '(not set — add pod URL in server-config.json)' : 'localhost:11434');
         const model = cfg.model || 'qwen2.5:7b';
-        $('backend-host').textContent = BACKEND === 'race' ? `Race GPU · ${host} · ${model}` : `Local · ${host} · ${model}`;
+        const paperModel = cfg.paperModel || (BACKEND === 'local' ? 'qwen2.5:3b' : '');
+        const maxTokens = $('paper-max-tokens') ? ($('paper-max-tokens').value || '900') : '900';
+        const paperNote = paperModel ? ` · paper: ${paperModel} · max ${maxTokens}t` : '';
+        $('backend-host').textContent = (BACKEND === 'race' ? `Race GPU · ${host} · ${model}` : `Local · ${host} · ${model}`) + paperNote;
         if (save) persistBackend(BACKEND);
     }
 
@@ -234,6 +501,50 @@
                 body: JSON.stringify({ ai: { backend: b } })
             });
         } catch (e) { toast('Backend save failed: ' + e.message); }
+    }
+
+    async function saveAiConfig() {
+        const status = $('config-status');
+        const maxTokens = Math.max(256, Math.min(4096, parseInt($('paper-max-tokens').value, 10) || 900));
+        try {
+            const d = await api('/api/ai/config', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ ai: {
+                    backend: BACKEND,
+                    local: {
+                        host: $('local-host').value.trim() || 'http://localhost:11434',
+                        model: $('local-model').value.trim() || 'qwen2.5:7b',
+                        paperModel: $('local-paper-model').value.trim() || 'qwen2.5:3b',
+                        paperMaxTokens: maxTokens,
+                        guModel: (AI_CONFIG.ai.local && AI_CONFIG.ai.local.guModel) || 'aya-expanse:8b'
+                    },
+                    race: {
+                        host: $('race-host').value.trim(),
+                        model: $('race-model').value.trim() || 'qwen2.5:14b',
+                        paperModel: $('race-paper-model').value.trim() || 'qwen2.5:14b',
+                        paperMaxTokens: maxTokens,
+                        guModel: $('race-gu-model').value.trim() || 'aya-expanse:8b'
+                    }
+                } })
+            });
+            AI_CONFIG = d.config || AI_CONFIG;
+            $('paper-max-tokens').value = maxTokens;
+            setBackend(BACKEND, false);
+            status.textContent = `Saved. New paper jobs: ${BACKEND} · ${BACKEND === 'local' ? $('local-paper-model').value.trim() : $('race-paper-model').value.trim()} · max ${maxTokens} tokens.`;
+            toast('AI settings saved');
+        } catch (e) { status.textContent = 'Save failed: ' + e.message; toast(e.message); }
+    }
+
+    async function testAiConfig() {
+        const status = $('config-status');
+        status.textContent = 'Testing ' + BACKEND + ' Ollama endpoint…';
+        try {
+            const d = await api('/api/ai/config/test?backend=' + encodeURIComponent(BACKEND));
+            const models = (d.models || []).slice(0, 6).join(', ') || 'no models pulled';
+            status.textContent = 'Connected: ' + d.host + ' · models: ' + models;
+            toast('Ollama reachable');
+        } catch (e) { status.textContent = e.message; toast(e.message); }
     }
 
     $('backend-switch').addEventListener('click', (e) => {
@@ -288,13 +599,15 @@
         JOBS = data.jobs || [];
         window.__aiRunning = data.running || null;
         $('jobs-count').textContent = '(' + JOBS.length + ')';
+        const tabJobs = $('tab-jobs-count');
+        if (tabJobs) tabJobs.textContent = JOBS.filter(j => ['queued','running'].includes(j.status)).length || JOBS.length;
         renderSummary();
         renderJobFilters();
         renderJobs();
     }
 
     function statusPill(s) {
-        const ico = s === 'running' ? 'fa-spin fa-circle-notch' : s === 'done' ? 'fa-check' : s === 'error' ? 'fa-exclamation' : s === 'queued' ? 'fa-clock' : 'fa-stop';
+        const ico = s === 'running' ? 'fa-spin fa-circle-notch' : s === 'done' ? 'fa-check' : s === 'published' ? 'fa-badge-check' : s === 'error' ? 'fa-exclamation' : s === 'queued' ? 'fa-clock' : 'fa-stop';
         return `<span class="status ${s}"><i class="fas ${ico}"></i>${s}</span>`;
     }
 
@@ -320,7 +633,7 @@
             <th>ID</th><th>Type</th><th>Code</th><th>Unit</th><th>Backend</th><th>Status</th><th>Progress</th><th>Step</th><th>Created</th><th>Actions</th>
         </tr></thead><tbody>`;
         for (const j of list) {
-            const units = (j.units || []).join(', ') || 'all';
+            const units = j.type === 'papersolution' ? (j.paper || '—') : ((j.units || []).join(', ') || 'all');
             const isRunning = j.status === 'running';
             const pct = isRunning ? guardPct(j.stepCount ? Math.round((j.stepIndex / j.stepCount) * 100) : 0) : guardPct(j.progress);
             const isCurrent = j.id === aiRunningId();
@@ -389,7 +702,7 @@
             if (!el) { return; }
             if (p.snapshot && p.logs) {
                 // Full snapshot replaces the buffer (source of truth).
-                el.textContent = p.logs.join('\n') + (p.status === 'running' && (canStream(jobId)) ? '\nstreaming…' : '');
+                el.textContent = p.logs.slice(-300).join('\n') + (p.status === 'running' && (canStream(jobId)) ? '\nstreaming…' : '');
                 el.scrollTop = el.scrollHeight;
                 return;
             }
@@ -397,7 +710,8 @@
                 const marker = 'streaming…';
                 let base = el.textContent || '';
                 if (base.endsWith(marker)) base = base.slice(0, -marker.length);
-                el.textContent = base + ''.concat(...p.logs.map(l => l + '\n'));
+                const lines = base.split('\n').concat(p.logs).slice(-300);
+                el.textContent = lines.join('\n') + '\n' + marker;
                 el.scrollTop = el.scrollHeight;
             }
         };
@@ -536,7 +850,8 @@
             badges.push(s.realBook
                 ? '<span class="badge on">Real Book</span>'
                 : (s.hasSyllabus ? '<span class="badge">Syllabus PDF</span>' : '<span class="badge">No Real Book</span>'));
-            if (s.hasPapers) badges.push('<span class="badge">Papers</span>');
+            if (s.hasPapers) badges.push(`<span class="badge">${s.paperCount || ''} Papers</span>`);
+            if (s.hasSolutions) badges.push(`<span class="badge gu">${s.solutionCount || ''} Solved</span>`);
             if (s.unitsKnown) badges.push(`<span class="badge ai">${s.unitCount} units</span>`);
             if (s.aiFull) badges.push('<span class="badge ai">Full Book ✓</span>');
             const q = s.quality || {};
@@ -561,6 +876,7 @@
                 <td class="actions">
                     ${sel}
                     ${genBtns}
+                    ${s.paperCount ? `<button title="Open the paper generator for this subject" onclick="focusPapers('${s.code}', '${s.name}')"><i class="fas fa-file-check"></i> Solve Papers</button><button title="Queue every not-yet-solved paper for this subject" onclick="enqueueMissingPapers('${s.code}', this)"><i class="fas fa-layer-group"></i> Generate missing</button>` : ''}
                 </td>
             </tr>`;
         }
@@ -621,6 +937,229 @@
         } catch (e) { toast(e.message); } finally { btn.disabled = false; }
     }
 
+    // ---------------- Paper solutions ----------------
+    function activePaperJob(code, paperId) {
+        return JOBS.find(j => j.type === 'papersolution' && j.code === code && (!paperId || j.paper === paperId) && /^(queued|running)$/.test(j.status));
+    }
+
+    function focusPapers(code, name = '') {
+        ACTIVE_PAPER_CODE = code;
+        ACTIVE_PAPER_NAME = name || (CATALOG.find(s => s.code === code) || {}).name || '';
+        $('paper-code').value = code;
+        $('paper-code').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        loadPapers(code);
+    }
+
+    async function loadPapers(code = ACTIVE_PAPER_CODE || $('paper-code').value.trim()) {
+        if (!code) { toast('Enter a subject code first'); return; }
+        ACTIVE_PAPER_CODE = code;
+        PAPER_CODE = code;
+        $('paper-code').value = code;
+        $('active-paper-subject').textContent = ACTIVE_PAPER_NAME
+            ? `${ACTIVE_PAPER_NAME} · ${code}`
+            : `${code} · solved PDF + app download`;
+        const w = $('papers-wrap');
+        w.innerHTML = '<div class="empty">Loading papers…</div>';
+        try {
+            const d = await api('/api/ai/papers/' + encodeURIComponent(code));
+            PAPERS = d.papers || [];
+            renderPapers();
+        } catch (e) { w.innerHTML = `<div class="empty">Paper list error: ${e.message}</div>`; }
+    }
+
+    function paperStatus(p) {
+        const job = activePaperJob(PAPER_CODE, p.id);
+        if (job) {
+            const pct = Math.round(Number(job.progress || 0) * 100);
+            return `<span class="badge ai"><i class="fas fa-spinner fa-spin"></i> ${job.stepLabel || job.status}${pct ? ' ' + pct + '%' : ''}</span>`;
+        }
+        if (p.reviewed) return '<span class="badge gu"><i class="fas fa-badge-check"></i> Verified & published</span>';
+        if (p.solved) return '<span class="badge gu"><i class="fas fa-check"></i> Generated</span>';
+        if (p.queued) return '<span class="badge">Partial · regenerate</span>';
+        return '<span class="badge">Not generated</span>';
+    }
+
+    function renderPapers() {
+        const w = $('papers-wrap');
+        if (!PAPERS.length) { w.innerHTML = '<div class="empty">No previous-year papers found for this code.</div>'; return; }
+        let html = `<table class="catalog-table"><thead><tr><th>Paper</th><th>Year</th><th>Questions</th><th>Status</th><th>Actions</th></tr></thead><tbody>`;
+        for (const p of PAPERS) {
+            const code = PAPER_CODE;
+            const solutionUrl = `/papers/${encodeURIComponent(code)}/${encodeURIComponent(p.id)}.pdf`;
+            const job = activePaperJob(code, p.id);
+            html += `<tr>
+                <td class="paper-name"><a href="${p.link}" target="_blank" rel="noopener">${p.label}</a><div class="paper-id" title="${p.id}">Original GTU PDF</div></td>
+                <td>${p.year || '—'}</td>
+                <td class="muted">${p.questions || '—'}</td>
+                <td>${paperStatus(p)}</td>
+                <td class="actions">
+                    <button class="btn-full" ${job ? 'disabled' : ''} onclick="enqueuePaper('${p.id}', this)" title="Download, solve, build the PDF and sync the app"><i class="fas fa-wand-magic-sparkles"></i> ${job ? 'Working…' : (p.solved ? 'Regenerate' : 'Generate')}</button>
+                    ${p.solved ? `<button onclick="togglePaperReview('${p.id}', ${p.reviewed ? 'false' : 'true'}, this)" title="Show or hide the verified badge"><i class="fas fa-badge-check"></i> ${p.reviewed ? 'Unverify' : 'Mark verified'}</button>` : ''}
+                    ${p.solved ? `<a class="btn" href="${solutionUrl}" target="_blank" rel="noopener"><i class="fas fa-eye"></i> View PDF</a>` : ''}
+                </td>
+            </tr>`;
+        }
+        html += '</tbody></table>';
+        w.innerHTML = html;
+    }
+
+    async function enqueuePaper(paperId, btn) {
+        const code = ACTIVE_PAPER_CODE || PAPER_CODE;
+        const p = PAPERS.find(x => x.id === paperId) || {};
+        if (activePaperJob(code, paperId)) { toast('This paper already has an active job'); return; }
+        btn.disabled = true;
+        try {
+            await api('/api/ai/jobs', {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ type: 'papersolution', code, paper: paperId, link: p.link, label: p.label, year: p.year, regen: !!p.solved, backend: BACKEND })
+            });
+            toast('Paper job queued: ' + (p.label || paperId));
+            await Promise.all([loadJobs(), loadPapers(code)]);
+        } catch (e) { toast(e.message); } finally { btn.disabled = false; }
+    }
+
+    async function enqueueMissingPapers(code, btn) {
+        if (!code) { toast('Choose a subject first'); return; }
+        await loadPapers(code);
+        const missing = PAPERS.filter(p => !p.solved && !activePaperJob(code, p.id));
+        if (!missing.length) { toast('No missing papers for ' + code); return; }
+        if (!confirm(`Generate ${missing.length} paper solution(s) for ${code}?`)) return;
+        btn.disabled = true;
+        try {
+            for (const p of missing) {
+                await api('/api/ai/jobs', {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ type: 'papersolution', code, paper: p.id, link: p.link, label: p.label, year: p.year, regen: false, backend: BACKEND })
+                });
+            }
+            toast(`Queued ${missing.length} paper job(s)`);
+            await Promise.all([loadJobs(), loadPapers(code)]);
+        } catch (e) { toast(e.message); } finally { btn.disabled = false; }
+    }
+
+    async function togglePaperReview(paperId, reviewed, btn) {
+        const code = ACTIVE_PAPER_CODE || PAPER_CODE;
+        btn.disabled = true;
+        btn.textContent = reviewed ? 'Publishing…' : 'Updating…';
+        try {
+            await api('/api/ai/papers/' + encodeURIComponent(code) + '/review', {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ paper: paperId, reviewed, reviewedBy: 'KHUDKIBOOK' })
+            });
+            toast(reviewed ? 'Verified badge enabled and app synced' : 'Verified badge removed');
+            await loadPapers(code);
+        } catch (e) { toast(e.message); } finally { btn.disabled = false; renderPapers(); }
+    }
+
+    // ---------------- PDF Textbook Lab ----------------
+    let LAB_JOBS = [];
+    let labPoll = null;
+
+    async function fetchLabSyllabus(btn) {
+        const code = $('lab-code').value.trim();
+        if (!code) { toast('Enter subject code'); return; }
+        btn.disabled = true;
+        $('lab-syllabus-status').textContent = 'Fetching/parsing syllabus...';
+        try {
+            const d = await api('/api/ai/textbook-lab/syllabus', {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ code, force: false })
+            });
+            const s = d.syllabus || {};
+            $('lab-title').value = $('lab-title').value || s.subject || '';
+            $('lab-syllabus-status').innerHTML = `Syllabus ready: <strong>${esc(s.subject||code)}</strong> • ${esc(code)} • ${(s.units||[]).length} units${s.syllabusUrl ? ` • <a href="${esc(s.syllabusUrl)}" target="_blank" style="color:var(--accent)">source</a>` : ''}`;
+            toast('Syllabus loaded');
+        } catch (e) { $('lab-syllabus-status').textContent = 'Syllabus error: ' + e.message; toast(e.message); }
+        finally { btn.disabled = false; }
+    }
+
+    async function startTextbookLab(btn) {
+        const file = $('lab-pdf').files[0];
+        if (!file) { toast('Select a PDF first'); return; }
+        const fd = new FormData();
+        fd.append('pdf', file);
+        fd.append('mode', $('lab-mode').value);
+        fd.append('code', $('lab-code').value.trim());
+        fd.append('chapter', $('lab-chapter').value.trim());
+        fd.append('title', $('lab-title').value.trim() || file.name.replace(/\.pdf$/i,''));
+        fd.append('language', $('lab-lang').value.trim() || 'Simple English');
+        fd.append('maxSections', $('lab-max').value || '0');
+        btn.disabled = true;
+        try {
+            const r = await fetch('/api/ai/textbook-lab/jobs', { method: 'POST', body: fd });
+            const d = await r.json();
+            if (!r.ok) throw new Error(d.message || d.error || r.statusText);
+            toast('PDF lab job started');
+            $('lab-pdf').value = '';
+            await loadTextbookLabJobs();
+            startLabPolling();
+        } catch (e) { toast(e.message); }
+        finally { btn.disabled = false; }
+    }
+
+    async function loadTextbookLabJobs() {
+        try {
+            const d = await api('/api/ai/textbook-lab/jobs');
+            LAB_JOBS = d.jobs || [];
+            renderLabJobs();
+            if (LAB_JOBS.some(j => ['queued','running'].includes(j.status))) startLabPolling();
+        } catch (e) { $('lab-wrap').innerHTML = `<div class="empty">Lab error: ${esc(e.message)}</div>`; }
+    }
+
+    function startLabPolling() {
+        if (labPoll) return;
+        labPoll = setInterval(async () => {
+            await loadTextbookLabJobs();
+            if (!LAB_JOBS.some(j => ['queued','running'].includes(j.status))) { clearInterval(labPoll); labPoll = null; }
+        }, 3000);
+    }
+
+    async function publishTextbookLabJob(id, btn) {
+        if (!confirm('Approve and publish this textbook to the website and app catalog?')) return;
+        const old = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Publishing…';
+        try {
+            await api('/api/ai/textbook-lab/jobs/' + encodeURIComponent(id) + '/publish', {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ approved: true, approvedBy: 'KHUDKIBOOK' })
+            });
+            toast('Approved & published to site and app');
+            await loadTextbookLabJobs();
+        } catch (e) { toast(e.message); }
+        finally { btn.disabled = false; btn.innerHTML = old; }
+    }
+
+    function renderLabJobs() {
+        const w = $('lab-wrap');
+        if (!LAB_JOBS.length) { w.innerHTML = '<div class="empty">No PDF lab jobs yet.</div>'; return; }
+        let html = `<table class="job-table"><thead><tr><th>Job</th><th>Title</th><th>Status</th><th>Progress</th><th>Step</th><th>Output</th><th>Actions</th></tr></thead><tbody>`;
+        for (const j of LAB_JOBS) {
+            const pct = Math.max(0, Math.min(100, Number(j.progress)||0));
+            const staged = ['done','published'].includes(j.status);
+            const draft = staged ? `<a href="/api/ai/textbook-lab/jobs/${esc(j.id)}/draft.html" target="_blank" class="btn secondary-btn" style="padding:4px 10px;font-size:.72rem;text-decoration:none;">Review draft</a>` : `<span class="muted">—</span>`;
+            let action = `<span class="muted">—</span>`;
+            if (j.published) {
+                action = `<a href="${esc(j.publicUrl || '#')}" target="_blank" class="btn secondary-btn" style="padding:4px 10px;font-size:.72rem;text-decoration:none;"><i class="fas fa-external-link-alt"></i> View published</a>`;
+            } else if (staged) {
+                action = j.code
+                    ? `<button class="btn" onclick="publishTextbookLabJob('${esc(j.id)}', this)"><i class="fas fa-badge-check"></i> Approve &amp; Publish</button>`
+                    : `<span class="metric" style="color:var(--danger);">Subject code required</span>`;
+            }
+            html += `<tr>
+                <td class="muted">${esc(j.id)}</td>
+                <td><div class="subj">${esc(j.title||'Untitled')}</div><div class="metric">${esc(j.mode||'full-book')} ${j.code?`• ${esc(j.code)}`:''} ${j.chapter?`• ${esc(j.chapter)}`:''}${j.words?` • ${j.words} words`:''}<br>${esc(j.originalName||'')}</div></td>
+                <td>${statusPill(j.status||'queued')}</td>
+                <td><div class="pbar ${j.status==='running'?'running':''}"><div style="width:${pct}%"></div></div> <span class="metric">${pct}%</span>${j.error?`<div class="metric" style="color:var(--danger);">${esc(j.error)}</div>`:''}</td>
+                <td class="metric">${esc(j.step||'')}</td>
+                <td>${draft}</td>
+                <td>${action}</td>
+            </tr>`;
+        }
+        html += '</tbody></table>';
+        w.innerHTML = html;
+    }
+
     // debounce search & filters
     let qTimer = null;
     $('q').addEventListener('input', () => { clearTimeout(qTimer); qTimer = setTimeout(reloadCatalog, 350); });
@@ -635,6 +1174,17 @@
             const prevCount = JOBS.length;
             JOBS = d.jobs || [];
             $('jobs-count').textContent = '(' + JOBS.length + ')';
+            const tabJobs = $('tab-jobs-count');
+            if (tabJobs) tabJobs.textContent = JOBS.filter(j => ['queued','running'].includes(j.status)).length || JOBS.length;
+            if (ACTIVE_PAPER_CODE) {
+                const finished = JOBS
+                    .filter(j => j.type === 'papersolution' && j.code === ACTIVE_PAPER_CODE && /^(done|failed)$/.test(j.status))
+                    .map(j => `${j.id}:${j.status}`).sort().join('|');
+                if (finished && finished !== PAPER_JOB_SIGNATURE && !activePaperJob(ACTIVE_PAPER_CODE)) {
+                    PAPER_JOB_SIGNATURE = finished;
+                    loadPapers(ACTIVE_PAPER_CODE);
+                }
+            }
             renderSummary();
             renderJobFilters();
             // Full re-render only when the list changed (log preserved via prevLog);
@@ -677,11 +1227,14 @@
     // autoreconnect SSE after re-render (silent)
     window.__aiRunning = null;
     (async function init() {
+        switchTab(activeTab);
+        initRequestAdmin();
         await loadAiConfig();   // sets BACKEND + AI_CONFIG before anything uses them
         ollamaStatus();
         loadJobs();
         reloadCatalog();
         loadCoverage();
+        loadTextbookLabJobs();
         setInterval(() => ollamaStatus(), 25000); // periodic status ping for the active backend
     })();
     </script>

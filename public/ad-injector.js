@@ -26,6 +26,10 @@
     // is that such pages need manual review before they carry ads, so they are
     // excluded too. Flip to false once each one has been read and signed off.
     guardAiGenerated: true,
+    // Non-subject pages (homepage, blog, notices, utility screens) also need a
+    // minimum amount of visible text before an ad may run. This keeps ads off
+    // near-empty screens such as login, rewards and short policy stubs.
+    minContentWords: 300,
     slots: {
       // 1. Top High-Viewability Leaderboard (Desktop / Tablet only)
       topLeaderboard: {
@@ -186,12 +190,12 @@
    *     worth showing an advertiser either. This also covers 404s and the stale
    *     artifacts swept by scripts/noindex_orphans.js, which no structural check
    *     here would otherwise recognise.
-   *  2. A generated subject page needs real value on the page itself: either a
-   *     textbook attached or reviewed editorial copy (`.kb-subject-editorial`).
-   *     Question papers alone do not count -- nearly every subject has them, and
-   *     serving ads on thousands of syllabus-only pages is the low-value shape
-   *     AdSense flags. This mirrors `isLowValueSubjectPage()` in
-   *     scripts/lib/seo.js, which drives indexing and the sitemap.
+   *  2. A generated subject page needs either reviewed editorial copy
+   *     (`.kb-subject-editorial`) or a compiled study guide (`.kb-subject-guide`)
+   *     over at least 3 parsed syllabus units plus real paper links. Book and
+   *     paper links alone do not qualify a mass-produced page for ads. This
+   *     mirrors `isLowValueSubjectPage()` in scripts/lib/seo.js, which drives
+   *     indexing and the sitemap.
    *  3. Self-declared AI study material is held back until reviewed.
    *
    * Rules 1 and 2 must move together with the build so a page can never be
@@ -200,30 +204,31 @@
   function pageHasPublishableContent() {
     var robotsMeta = document.querySelector('meta[name="robots"]');
     if (robotsMeta && /noindex/i.test(robotsMeta.getAttribute('content') || '')) return false;
+    if (AD_CONFIG.guardAiGenerated && /AI-generated study material/i.test(document.title || '')) return false;
 
     // `base.html` renders <main id="main-content">; some pages still on disk
     // predate that and carry a bare <main>, so fall back to the tag name.
     var main = document.getElementById('main-content') || document.querySelector('main');
     // Not a generated subject page (homepage, blog post, notices, search).
-    // Those carry their own content; nothing here to judge.
-    if (!main || !main.querySelector('.materials-section')) return true;
+    // Those carry their own content, but still require enough visible prose to
+    // justify an ad unit so near-empty utility screens stay ad-free.
+    if (!main || !main.querySelector('.materials-section')) {
+      var visible = ((main || document.body).innerText || '').replace(/\s+/g, ' ').trim();
+      var words = visible ? visible.split(' ').length : 0;
+      return words >= AD_CONFIG.minContentWords;
+    }
 
     // Reviewed editorial copy written for this subject.
     if (main.querySelector('.kb-subject-editorial')) return true;
 
-    // A real textbook attached (not the "Book (Soon)" empty state).
-    var hasBook = false;
-    var buttons = main.querySelectorAll('.materials-section .mdbtn');
-    for (var i = 0; i < buttons.length; i++) {
-      var label = buttons[i].textContent || '';
-      if (/book/i.test(label) && !/\(Soon\)/i.test(label)) hasBook = true;
-    }
-    if (!hasBook) return false;
+    // Data-derived value: the same tier used by isLowValueSubjectPage().
+    var hasGuide = !!main.querySelector('.kb-subject-guide');
+    var units = main.querySelectorAll('.kb-unit').length;
+    var paperSoon = /Papers?\s*\(Soon\)/i.test(main.textContent || '');
+    if (hasGuide && units >= 3 && !paperSoon) return true;
 
-    if (AD_CONFIG.guardAiGenerated && /AI-generated study material/i.test(document.title || '')) {
-      return false;
-    }
-    return true;
+    // No ad unit on a catalog subject page that failed the content gate.
+    return false;
   }
 
   /**

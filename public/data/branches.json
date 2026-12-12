@@ -170,7 +170,7 @@
             {
               "id": "sem6",
               "name": "Semester 6",
-              "subjectCount": 15
+              "subjectCount": 9
             }
           ]
         },
@@ -1090,7 +1090,7 @@
             {
               "id": "sem6",
               "name": "Semester 6",
-              "subjectCount": 13
+              "subjectCount": 5
             }
           ]
         },
@@ -6347,7 +6347,7 @@
                 {
                   "id": "sem6",
                   "name": "Semester 6",
-                  "subjectCount": 15
+                  "subjectCount": 9
                 }
               ]
             },
@@ -7267,7 +7267,7 @@
                 {
                   "id": "sem6",
                   "name": "Semester 6",
-                  "subjectCount": 13
+                  "subjectCount": 5
                 }
               ]
             },

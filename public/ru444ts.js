@@ -69,14 +69,13 @@
 
 // Firebase Configuration (Loaded On-Demand for Feedback)
 const firebaseConfig = {
-    apiKey: "AIzaSyBvc-vfv2EkbdFa-Wh6ieckvrLooMPYY3w",
-    authDomain: "khudkibook.firebaseapp.com",
-    databaseURL: "https://khudkibook-default-rtdb.firebaseio.com",
-    projectId: "khudkibook",
-    storageBucket: "khudkibook.appspot.com",
-    messagingSenderId: "245535789373",
-    appId: "1:245535789373:web:3977252363ca0bc10a3554",
-    measurementId: "G-XRLK80TM3J"
+    apiKey: "AIzaSyCOtzUhhTUVpFcieuCNWJ1F6IG4uyM5D8I",
+    authDomain: "khudkibook-7c412.firebaseapp.com",
+    projectId: "khudkibook-7c412",
+    storageBucket: "khudkibook-7c412.firebasestorage.app",
+    messagingSenderId: "545584931269",
+    appId: "1:545584931269:web:bce2eda6f613007ae82bac",
+    measurementId: "G-W3YGP01PX3"
 };
 
 function loadScript(src) {
@@ -250,7 +249,8 @@ const modernNavbarHTML = `
         </li>
 
         <li><a href="/BE/behomepage.html" class="nav-item-link"><i class="fas fa-university"></i> Degree (BE)</a></li>
-        <li><a href="/ddcet.html" class="nav-item-link"><i class="fas fa-book-reader"></i> DDCET</a></li>
+        <li><a href="/paper-solutions" class="nav-item-link"><i class="fas fa-file-check"></i> Paper Solutions</a></li>
+        <li><a href="/gtu-calculator" class="nav-item-link"><i class="fas fa-calculator"></i> GTU Calculator</a></li>
         <li><a href="/gtu-notices.html" class="nav-item-link"><i class="fas fa-bullhorn"></i> GTU Notices</a></li>
         <li><a href="/blog/" class="nav-item-link"><i class="fas fa-pen-nib"></i> Blog</a></li>
         <li><a href="/contribute" class="nav-item-link"><i class="fas fa-hands-helping"></i> Contribute</a></li>
@@ -279,7 +279,8 @@ const modernNavbarHTML = `
     <div class="drawer-content">
         <a href="/" class="drawer-link"><i class="fas fa-home"></i> Home</a>
         <a href="/BE/behomepage.html" class="drawer-link"><i class="fas fa-university"></i> Degree (BE)</a>
-        <a href="/ddcet.html" class="drawer-link"><i class="fas fa-book-reader"></i> DDCET Preparation</a>
+        <a href="/paper-solutions" class="drawer-link"><i class="fas fa-file-check"></i> Paper Solutions</a>
+        <a href="/gtu-calculator" class="drawer-link"><i class="fas fa-calculator"></i> GTU Calculator</a>
         <a href="/gtu-notices.html" class="drawer-link"><i class="fas fa-bullhorn"></i> GTU Notices</a>
         <a href="/blog/" class="drawer-link"><i class="fas fa-pen-nib"></i> Blog</a>
         <a href="/rewards" class="drawer-link"><i class="fas fa-gift"></i> Rewards</a>
@@ -373,6 +374,8 @@ const modernFooterHTML = `
         <h3 class="fotthead"><i class="fas fa-compass" style="color:#a5b4fc; margin-right:8px;"></i> QUICK LINKS</h3>
         <div class="col">
             <a href="/about.html"><i class="fas fa-info-circle"></i> About Us</a>
+            <a href="/paper-solutions"><i class="fas fa-file-check"></i> Paper Solutions</a>
+            <a href="/gtu-calculator"><i class="fas fa-calculator"></i> GTU Calculator</a>
             <a href="/gtu-notices.html"><i class="fas fa-bullhorn"></i> GTU Notices</a>
             <a href="/blog/"><i class="fas fa-pen-nib"></i> Blog</a>
             <a href="/contact.html"><i class="fas fa-envelope"></i> Contact Us</a>

@@ -15,5 +15,6 @@ Disallow: /branches.json
 Disallow: /main.json
 Disallow: /*_backup.json$
 Disallow: /*.json$
+Allow: /blog/posts.json
 
 Sitemap: https://khudkibook.in/sitemap.xml

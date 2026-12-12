@@ -571,6 +571,12 @@ body.drawer-open {
     .nav-right-actions {
         gap: 6px;
     }
+    .navwrap:has(.site-search-wrap.expanded) .nav-right-actions {
+        display: none;
+    }
+    .navwrap:has(.site-search-wrap.expanded) .brand-link {
+        flex-shrink: 0;
+    }
 }
 
 /* Full desktop bar: hide decorative link icons — labels only, to fit the
@@ -1873,18 +1879,13 @@ footer#footer {
     }
 }
 
-/* Expanded: full-width search bar overlaying the nav row (any width) */
+/* Expanded: search grows in place so the brand/logo stays visible */
 .site-search-wrap.expanded {
-        position: absolute;
-        left: 12px;
-        right: 12px;
-        top: 50%;
-        transform: translateY(-50%);
         max-width: none;
         min-width: 0;
         width: auto;
         flex: 1 1 auto;
-        margin: 0;
+        margin: 0 4px;
         z-index: 1300;
     }
     .site-search-wrap.expanded .site-search {

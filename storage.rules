@@ -1,8 +1,9 @@
 rules_version = '2';
 
-// KhudkiBook Cloud Storage rules — contribution PDF uploads.
-// Requires Blaze plan (Storage on Firebase requires billing since Feb 2026).
-// Deploy: firebase deploy --only storage
+// The file store of the contribution system.
+//
+// Every upload is tagged with `uid` and `status`. Pending files are private to
+// their owner and moderators; only `approved` files are public.
 service firebase.storage {
   match /b/{bucket}/o {
 
@@ -16,30 +17,69 @@ service firebase.storage {
 
     function isAdmin() {
       return isSignedIn()
-        && firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid));
+        && (
+          firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid))
+          || (firestore.exists(/databases/(default)/documents/users/$(request.auth.uid))
+            && firestore.get(/databases/(default)/documents/users/$(request.auth.uid))
+                 .data.get('isAdmin', false) == true)
+        );
+    }
+
+    function requestHasMetadata() {
+      return request.resource.keys().hasAny(['metadata'])
+        && request.resource.metadata != null;
+    }
+
+    function resourceHasMetadata() {
+      return resource != null
+        && resource.keys().hasAny(['metadata'])
+        && resource.metadata != null;
+    }
+
+    function isValidUpload() {
+      return request.resource.size <= 20 * 1024 * 1024
+        && (request.resource.contentType == null
+          || request.resource.contentType == 'application/pdf'
+          || request.resource.contentType == 'application/octet-stream');
+    }
+
+    function isApprovedFile() {
+      return resourceHasMetadata()
+        && resource.metadata.get('status', '') == 'approved';
+    }
+
+    function ownerKeepsPending() {
+      return requestHasMetadata()
+        && request.resource.metadata.get('uid', '') == request.auth.uid
+        && request.resource.metadata.get('status', '') == 'pending';
+    }
+
+    function adminMetadataValid() {
+      return requestHasMetadata()
+        && request.resource.metadata.get('uid', '') == uid
+        && (request.resource.metadata.get('status', '') == 'pending'
+          || request.resource.metadata.get('status', '') == 'approved'
+          || request.resource.metadata.get('status', '') == 'rejected');
     }
 
     match /contributions/{uid}/{fileName} {
-      // Approved files are public; owner sees own pending file; admin sees all.
-      allow read: if (resource.metadata.status == 'approved')
-        || isAdmin()
-        || (isSignedIn() && resource.metadata.uid == request.auth.uid);
+      allow read: if isApprovedFile()
+        || (isSignedIn() && request.auth.uid == uid)
+        || (isSignedIn() && isAdmin());
 
-      // Verified users may upload a PDF (≤20 MB) into their own folder only.
-      allow create: if isVerified()
+      allow create: if isSignedIn()
         && request.auth.uid == uid
-        && request.resource.metadata.uid == request.auth.uid
-        && request.resource.metadata.status == 'pending'
-        && request.resource.contentType == 'application/pdf'
-        && request.resource.size <= 20 * 1024 * 1024
-        && fileName.matches('^[A-Za-z0-9][A-Za-z0-9._-]{0,120}\\.pdf$');
+        && isValidUpload()
+        && requestHasMetadata()
+        && request.resource.metadata.get('uid', '') == request.auth.uid
+        && request.resource.metadata.get('status', '') == 'pending';
 
-      // Only admin flips metadata (status pending → approved on approval).
-      allow update: if isAdmin();
+      allow update: if isValidUpload()
+        && ((isSignedIn() && request.auth.uid == uid && ownerKeepsPending())
+          || (isSignedIn() && isAdmin() && adminMetadataValid()));
 
-      // Owner may delete own file (withdraw submission); admin may purge.
-      allow delete: if isAdmin()
-        || (isSignedIn() && resource.metadata.uid == request.auth.uid);
+      allow delete: if (isSignedIn() && request.auth.uid == uid)
+        || (isSignedIn() && isAdmin());
     }
   }
 }

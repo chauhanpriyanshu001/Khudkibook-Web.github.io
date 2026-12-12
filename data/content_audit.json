@@ -1,0 +1,50 @@
+{
+  "generatedAt": "2026-12-05T04:01:01.768Z",
+  "totals": {
+    "htmlFiles": 37229,
+    "indexable": 4903,
+    "noindex": 32326,
+    "sitemapUrls": 4709
+  },
+  "indexableByType": {
+    "subject": 3396,
+    "semester-index": 980,
+    "branch-landing": 196,
+    "other": 306,
+    "blog": 25
+  },
+  "subjects": {
+    "indexable": 3396,
+    "lowValue": 0,
+    "withRealBook": 77,
+    "withEditorial": 24,
+    "distinctCodes": 3396,
+    "duplicateGroups": 0,
+    "duplicatePages": 0
+  },
+  "thinNonSubject": [
+    {
+      "path": "contact.html",
+      "type": "other",
+      "words": 298
+    },
+    {
+      "path": "disclaimer.html",
+      "type": "other",
+      "words": 281
+    },
+    {
+      "path": "dmca.html",
+      "type": "other",
+      "words": 295
+    },
+    {
+      "path": "rewards.html",
+      "type": "other",
+      "words": 233
+    }
+  ],
+  "junk": [],
+  "topDuplicateGroups": [],
+  "topLowValueSubjects": []
+}

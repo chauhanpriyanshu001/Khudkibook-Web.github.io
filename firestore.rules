@@ -1,9 +1,11 @@
 rules_version = '2';
 
-// KhudkiBook security rules — Student Contribution System (see docs/CONTRIBUTIONS-PLAN.md)
-// Deploy: firebase deploy --only firestore:rules
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    // -------------------------------------------------------------------------
+    // Helpers
+    // -------------------------------------------------------------------------
 
     function isSignedIn() {
       return request.auth != null;
@@ -13,134 +15,445 @@ service cloud.firestore {
       return isSignedIn() && request.auth.token.email_verified == true;
     }
 
-    function isAdmin() {
-      return isSignedIn()
-        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
     }
 
-    // ---- Admins (existence of doc = admin; seeded manually in console) ----
+    function rewardData(rewardId) {
+      return get(/databases/$(database)/documents/rewards/$(rewardId)).data;
+    }
+
+    // A moderator is either a document in `admins` (web admin panel) or a
+    // profile with `isAdmin: true` (mobile app). Supporting both keeps the two
+    // clients on the same project.
+    function isAdmin() {
+      return isSignedIn()
+        && (
+          exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+          || (exists(/databases/$(database)/documents/users/$(request.auth.uid))
+            && get(/databases/$(database)/documents/users/$(request.auth.uid))
+                 .data.get('isAdmin', false) == true)
+        );
+    }
+
+    function isChatBanned() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid))
+             .data.get('chatBannedUntil', request.time) > request.time;
+    }
+
+    // The spam words the app masks before sending. The server refuses them
+    // outright, so a patched client cannot slip them through.
+    // Keep in sync with ChatService._bannedWords.
+    function isCleanText(value) {
+      return !value.matches('(?is).*(?:^|[^\\pL\\pN])(?:f[\\W_]*u?[\\W_]*c[\\W_]*k|b[\\W_]*i?[\\W_]*t[\\W_]*c[\\W_]*h|c[\\W_]*u?[\\W_]*n[\\W_]*t|b[\\W_]*o?[\\W_]*s[\\W_]*d[\\W_]*i|m[\\W_]*a?[\\W_]*d[\\W_]*a?[\\W_]*r[\\W_]*c[\\W_]*h[\\W_]*o?[\\W_]*d|idiot|stupid|fool|dumb|moron|loser|jerk|trash|garbage|rubbish|nonsense|pathetic|shut up|hate you|scam|spam|hack|cheat|whatsapp|telegram|free money|click here|buy followers|bakwas|bekaar|pagal|budha|chhotu|ganda|dimagi|jalebi|kamiya|बकवास|बेकार|पागल|मूर्ख|छोटू|गंदा|बेवकूफ|कमीना|hudku|bakay|chokdi|mutu|બકવાસ|બેકાર|પાગલ|છોટું|ગંદુ|મૂર્ખ|fuck|motherfucker|bullshit|bitch|cunt|slut|whore|bastard|dickhead|asshole|douchebag|retarded|rape|kill yourself|kill you|die already|porn|nude|madarchod|behenchod|bhosdi|bsdk|chutiya|randi|harami|kutiya|lauda|saala|kamina|chod|माँदरचोद|बहनचोद|भोसड़ी|चूतिया|रांडी|हरामी|कुतिया|लौड़ा|साला|सालो|सेक्स|पोर्न|bhosdi che|gandu|lodu|laudo|ભોસડી|ભોસડી છે|ચૂતિયા|રાંડી|હરામી|કુતિયા|લૌડુ|સાળો|સેક્સ|પોર્ન)(?:$|[^\\pL\\pN]).*');
+    }
+
+    function changedKeys() {
+      return request.resource.data.diff(resource.data).affectedKeys();
+    }
+
+    function onlyChanged(allowed) {
+      return changedKeys().hasOnly(allowed);
+    }
+
+    function allowedReactionKeys() {
+      return ['like', 'love', 'help'];
+    }
+
+    function reactionMapAfter() {
+      return request.resource.data.get('reactions', {});
+    }
+
+    function reactionMapBefore() {
+      return resource.data.get('reactions', {});
+    }
+
+    function reactionSame(key) {
+      return reactionMapAfter().get(key, []).toSet()
+        == reactionMapBefore().get(key, []).toSet();
+    }
+
+    function reactionUnchangedExcept(key) {
+      return (key == 'like' || reactionSame('like'))
+        && (key == 'love' || reactionSame('love'))
+        && (key == 'help' || reactionSame('help'));
+    }
+
+    function reactionAdded(key) {
+      return reactionMapAfter().get(key, []).toSet()
+          .difference(reactionMapBefore().get(key, []).toSet())
+          == [request.auth.uid].toSet()
+        && reactionMapBefore().get(key, []).toSet()
+          .difference(reactionMapAfter().get(key, []).toSet()).size() == 0
+        && reactionUnchangedExcept(key);
+    }
+
+    function reactionRemoved(key) {
+      return reactionMapBefore().get(key, []).toSet()
+          .difference(reactionMapAfter().get(key, []).toSet())
+          == [request.auth.uid].toSet()
+        && reactionMapAfter().get(key, []).toSet()
+          .difference(reactionMapBefore().get(key, []).toSet()).size() == 0
+        && reactionUnchangedExcept(key);
+    }
+
+    function reactionChangeValid() {
+      return reactionMapAfter().keys().hasOnly(allowedReactionKeys())
+        && reactionMapBefore().keys().hasOnly(allowedReactionKeys())
+        && (
+          reactionAdded('like') || reactionRemoved('like')
+          || reactionAdded('love') || reactionRemoved('love')
+          || reactionAdded('help') || reactionRemoved('help')
+        );
+    }
+
+    function isShortText(value, max) {
+      return value is string && value.size() > 0 && value.size() <= max;
+    }
+
+    // -------------------------------------------------------------------------
+    // Admins (web admin panel)
+    // -------------------------------------------------------------------------
+
     match /admins/{uid} {
       allow read: if isAdmin();
       allow write: if false;
     }
 
-    // ---- Users ----
-    match /users/{uid} {
-      allow read: if isAdmin() || (isSignedIn() && request.auth.uid == uid);
-      allow create: if isVerified()
-        && request.auth.uid == uid
-        && request.resource.data.email is string;
-      // Students may only edit profile-ish fields; points/badges/counters are admin-only.
+    // -------------------------------------------------------------------------
+    // Students
+    // -------------------------------------------------------------------------
+
+    match /users/{userId} {
+      allow read: if isAdmin() || isOwner(userId);
+
+      // Registration happens before the verification mail is opened, so the
+      // app creates its own profile while the address is still unverified.
+      allow create: if isOwner(userId)
+        && request.resource.data.get('isAdmin', false) == false
+        && request.resource.data.email is string
+        && request.resource.data.keys().hasOnly(
+          ['username', 'email', 'university', 'course', 'branch', 'branchSlug',
+           'semester', 'datetime', 'isAdmin'])
+        && request.resource.data.get('points', 0) == 0
+        && request.resource.data.get('contributionsCount', 0) == 0
+        && request.resource.data.get('badges', []).size() == 0;
+
+      // A student edits their academic profile. Points may only go down (that
+      // is how a reward is paid for); the moderator fields are off limits.
       allow update: if isAdmin()
-        || (isSignedIn()
-            && request.auth.uid == uid
-            && request.resource.data.diff(resource.data).affectedKeys()
-                 .hasOnly(['displayName', 'college', 'username', 'university', 'course',
-                           'courseName', 'branch', 'branchName', 'semester', 'semesterName',
-                           'homepage']));
+        || (isOwner(userId)
+          && !changedKeys().hasAny(
+            ['isAdmin', 'chatBannedUntil', 'badges', 'contributionsCount'])
+          && (
+            onlyChanged(
+              ['displayName', 'college', 'username', 'university', 'course',
+               'courseName', 'branch', 'branchName', 'branchSlug', 'semester',
+               'semesterName', 'homepage', 'datetime', 'fcmTokens',
+               'notificationEnabled'])
+            || (onlyChanged(['points'])
+              && request.resource.data.get('points', 0)
+                   <= resource.data.get('points', 0))
+          ));
+
       allow delete: if isAdmin();
     }
 
-    // ---- Personal library (saved subjects) — mirrors the local library ----
     match /users/{uid}/bookmarks/{code} {
-      allow read: if isAdmin() || (isSignedIn() && request.auth.uid == uid);
-      allow create, update: if isVerified()
-        && request.auth.uid == uid
+      allow read: if isAdmin() || isOwner(uid);
+      allow create, update: if isOwner(uid)
         && request.resource.data.code is string;
-      allow delete: if isAdmin() || (isSignedIn() && request.auth.uid == uid);
+      allow delete: if isAdmin() || isOwner(uid);
     }
 
-    // ---- Dashboard state mirror (feed preferences, study progress) ----
-    // Private per student: `feed` holds the feed mix + interests, `study`
-    // holds the planner checklist. Only the owner can read or write it.
     match /users/{uid}/state/{key} {
-      allow read: if isAdmin() || (isSignedIn() && request.auth.uid == uid);
-      allow create, update: if isVerified()
-        && request.auth.uid == uid
-        && key in ['feed', 'study'];
-      allow delete: if isAdmin() || (isSignedIn() && request.auth.uid == uid);
+      allow read: if isAdmin() || isOwner(uid);
+      allow create, update: if isOwner(uid) && key in ['feed', 'study'];
+      allow delete: if isAdmin() || isOwner(uid);
     }
 
-    // ---- Contributions (student submissions, admin-moderated) ----
-    match /contributions/{id} {
-      allow read: if isAdmin()
-        || (isSignedIn() && resource.data.uid == request.auth.uid)
-        || resource.data.status == 'approved';
+    // -------------------------------------------------------------------------
+    // Library
+    // -------------------------------------------------------------------------
 
-      allow create: if isVerified()
-        && request.resource.data.uid == request.auth.uid
-        && request.resource.data.status == 'pending'
-        && request.resource.data.title is string
-        && request.resource.data.title.size() > 0
-        && request.resource.data.title.size() <= 200
-        && request.resource.data.type in ['notes', 'practical', 'paper-solution', 'pyq']
-        && request.resource.data.subjectCode is string
-        && request.resource.data.subjectCode.size() > 0
-        && request.resource.data.branchId is string
-        && request.resource.data.sem is string
-        && request.resource.data.domain in ['diploma', 'be', 'me']
-        && request.resource.data.filePath is string
-        && request.resource.data.createdAt is int;
-
-      // Owner may fix details only while pending; status transitions are admin-only.
-      allow update: if isAdmin()
-        || (isSignedIn()
-            && resource.data.uid == request.auth.uid
-            && resource.data.status == 'pending'
-            && request.resource.data.diff(resource.data).affectedKeys()
-                 .hasOnly(['title', 'description', 'academicYear', 'subjectName', 'branchId', 'sem', 'domain', 'college']));
-
-      // Owner may withdraw a pending submission; admin may remove any.
-      allow delete: if isAdmin()
-        || (isSignedIn()
-            && resource.data.uid == request.auth.uid
-            && resource.data.status == 'pending');
-    }
-
-    // ---- Points ledger (append-only) ----
-    match /pointTransactions/{id} {
-      allow read: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
-      allow create: if isAdmin();
-      allow update, delete: if false;
-    }
-
-    // ---- Rewards catalog (public read) ----
-    match /rewards/{id} {
+    match /materials/{materialId} {
       allow read: if true;
       allow write: if isAdmin();
     }
 
-    // ---- Redemptions ----
-    match /redemptions/{id} {
-      allow read: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
+    // -------------------------------------------------------------------------
+    // Community chat
+    // -------------------------------------------------------------------------
+
+    match /chat_rooms/{roomId} {
+      allow read: if true;
+
+      allow create: if isSignedIn()
+        && request.resource.data.keys().hasOnly(
+          ['name', 'kind', 'branch', 'branchSlug', 'semester',
+           'lastMessage', 'lastMessageBy', 'lastTimestamp', 'messageCount']);
+
+      allow update: if (isSignedIn()
+            && onlyChanged(
+              ['lastMessage', 'lastMessageBy', 'lastTimestamp', 'messageCount']))
+        || isAdmin();
+
+      allow delete: if isAdmin();
+
+      match /messages/{messageId} {
+        allow read: if true;
+
+        allow create: if isSignedIn()
+          && !isChatBanned()
+          && request.resource.data.userId == request.auth.uid
+          && isShortText(request.resource.data.text, 1000)
+          && isShortText(request.resource.data.username, 60)
+          && isCleanText(request.resource.data.text)
+          && request.resource.data.get('isDeleted', false) == false;
+
+        allow update: if isSignedIn()
+          && (
+            reactionChangeValid()
+            || onlyChanged(['replyCount'])
+            || (resource.data.userId == request.auth.uid
+              && request.resource.data.get('isDeleted', false) == true
+              && onlyChanged(['isDeleted', 'deletedBy']))
+            || (resource.data.userId == request.auth.uid
+              && !isChatBanned()
+              && isShortText(request.resource.data.text, 1000)
+              && isCleanText(request.resource.data.text)
+              && onlyChanged(['text']))
+          )
+          || isAdmin();
+
+        allow delete: if isAdmin()
+          || (isSignedIn() && resource.data.userId == request.auth.uid);
+
+        match /replies/{replyId} {
+          allow read: if true;
+
+          allow create: if isSignedIn()
+            && !isChatBanned()
+            && request.resource.data.userId == request.auth.uid
+            && isShortText(request.resource.data.text, 1000)
+            && isShortText(request.resource.data.username, 60)
+            && isCleanText(request.resource.data.text)
+            && request.resource.data.get('isDeleted', false) == false;
+
+          allow update: if isSignedIn()
+            && (
+              (resource.data.userId == request.auth.uid
+                && request.resource.data.get('isDeleted', false) == true
+                && onlyChanged(['isDeleted', 'deletedBy']))
+              || onlyChanged(['reactions'])
+            )
+            || isAdmin();
+
+          allow delete: if isAdmin()
+            || (isSignedIn() && resource.data.userId == request.auth.uid);
+        }
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // Reports
+    // -------------------------------------------------------------------------
+
+    match /reports/{reportId} {
+      allow create: if isSignedIn()
+        && request.resource.data.reporterId == request.auth.uid;
+
+      allow read, update, delete: if isAdmin();
+    }
+
+    // -------------------------------------------------------------------------
+    // Feedback
+    // -------------------------------------------------------------------------
+
+    match /feedback/{feedbackId} {
+      allow create: if isShortText(request.resource.data.message, 2000);
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /feedbacks/{feedbackId} {
+      allow create: if request.resource.data.keys()
+        .hasOnly(['email', 'feedback', 'timestamp']);
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /solutionRequests/{requestId} {
+      allow create: if request.resource.data.keys()
+        .hasOnly(['branch', 'sem', 'subject', 'code', 'year', 'email', 'message', 'status', 'createdAt'])
+        && isShortText(request.resource.data.branch, 120)
+        && isShortText(request.resource.data.sem, 60)
+        && isShortText(request.resource.data.subject, 120)
+        && request.resource.data.subject.size() > 1
+        && isShortText(request.resource.data.code, 20)
+        && request.resource.data.code.size() > 1
+        && request.resource.data.year is string
+        && request.resource.data.year.size() <= 20
+        && (!('email' in request.resource.data)
+          || (request.resource.data.email is string
+            && request.resource.data.email.size() <= 160))
+        && request.resource.data.message is string
+        && request.resource.data.message.size() <= 1000
+        && request.resource.data.status == 'new'
+        && request.resource.data.createdAt is timestamp;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // -------------------------------------------------------------------------
+    // Contributions
+    // -------------------------------------------------------------------------
+
+    match /contributions/{contributionId} {
+      allow read: if isAdmin()
+        || (isSignedIn() && resource.data.uid == request.auth.uid)
+        || resource.data.status == 'approved';
+
+      // The app sends `submittedAt` and `sem`; the web panel sends `createdAt`,
+      // `branchId` and `domain`. Both shapes are accepted.
+      allow create: if isSignedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && isShortText(request.resource.data.title, 200)
+        && request.resource.data.type in
+             ['notes', 'practical', 'paper-solution', 'pyq']
+        && isShortText(request.resource.data.subjectCode, 120)
+        && (request.resource.data.filePath is string
+          || request.resource.data.storagePath is string)
+        && (!('fileSize' in request.resource.data)
+          || (request.resource.data.fileSize is int
+            && request.resource.data.fileSize <= 20 * 1024 * 1024))
+        && (
+          (isVerified()
+            && request.resource.data.branchId is string
+            && request.resource.data.domain in ['diploma', 'be', 'me']
+            && request.resource.data.createdAt is int)
+          || (request.resource.data.sem is string
+            && request.resource.data.get('submittedAt', null) != null)
+        );
+
+      // The owner may fix details while the upload is still waiting. Status
+      // transitions belong to a moderator.
+      allow update: if isAdmin()
+        || (isSignedIn()
+          && resource.data.uid == request.auth.uid
+          && resource.data.status == 'pending'
+          && onlyChanged(
+            ['title', 'description', 'academicYear', 'year', 'subjectName',
+             'branchId', 'branch', 'sem', 'domain', 'college', 'fileName',
+             'fileSize', 'downloadUrl', 'filePath', 'storagePath', 'type']));
+
+      allow delete: if isAdmin()
+        || (isSignedIn()
+          && resource.data.uid == request.auth.uid
+          && resource.data.status == 'pending');
+    }
+
+    // -------------------------------------------------------------------------
+    // Points ledger (append-only)
+    // -------------------------------------------------------------------------
+
+    match /pointTransactions/{transactionId} {
+      allow read: if isAdmin()
+        || (isSignedIn() && resource.data.uid == request.auth.uid);
+
+      allow create: if isAdmin()
+        || (isSignedIn()
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.type == 'redeemed'
+          && request.resource.data.amount is int
+          && request.resource.data.amount < 0);
+
+      allow update, delete: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Rewards
+    // -------------------------------------------------------------------------
+
+    match /rewards/{rewardId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Web admin panel requests.
+    match /redemptions/{requestId} {
+      allow read: if isAdmin()
+        || (isSignedIn() && resource.data.uid == request.auth.uid);
+
       allow create: if isVerified()
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.status == 'requested';
-      // Owner may cancel while still requested; admin fulfills/rejects.
+
       allow update: if isAdmin()
         || (isSignedIn()
-            && resource.data.uid == request.auth.uid
-            && resource.data.status == 'requested'
-            && request.resource.data.status == 'cancelled'
-            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']));
+          && resource.data.uid == request.auth.uid
+          && resource.data.status == 'requested'
+          && request.resource.data.status == 'cancelled'
+          && onlyChanged(['status']));
+
       allow delete: if isAdmin();
     }
 
-    // ---- Existing forms: lock down to create-only ----
-    match /contacts/{id} {
+    // Mobile app reward requests.
+    match /redemptionRequests/{requestId} {
+      allow read: if isAdmin()
+        || (isSignedIn() && resource.data.uid == request.auth.uid);
+
+      allow create: if isSignedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'requested'
+        && request.resource.data.rewardId is string
+        && request.resource.data.rewardTitle is string
+        && request.resource.data.cost is int
+        && request.resource.data.cost >= 0
+        && request.resource.data.get('stockReserved', false) is bool
+        && exists(/databases/$(database)/documents/rewards/$(request.resource.data.rewardId))
+        && rewardData(request.resource.data.rewardId).get('active', false) == true
+        && rewardData(request.resource.data.rewardId).get('stock', 0) >= 0
+        && request.resource.data.cost == rewardData(request.resource.data.rewardId).get('cost', -1)
+        && request.resource.data.rewardTitle == rewardData(request.resource.data.rewardId).get('title', '')
+        && get(/databases/$(database)/documents/users/$(request.auth.uid))
+             .data.get('points', 0) >= request.resource.data.cost;
+
+      allow update: if isAdmin();
+
+      allow delete: if isAdmin()
+        || (isSignedIn()
+          && resource.data.uid == request.auth.uid
+          && resource.data.status == 'requested');
+    }
+
+    // -------------------------------------------------------------------------
+    // Existing web forms
+    // -------------------------------------------------------------------------
+
+    match /contacts/{contactId} {
       allow create: if request.resource.data.keys()
         .hasOnly(['name', 'email', 'subject', 'message', 'timestamp']);
       allow read, update, delete: if isAdmin();
     }
 
-    match /feedbacks/{id} {
-      allow create: if request.resource.data.keys().hasOnly(['email', 'feedback', 'timestamp']);
-      allow read, update, delete: if isAdmin();
+    // -------------------------------------------------------------------------
+    // Automatic clean-up
+    // -------------------------------------------------------------------------
+
+    match /moderation_log/{logId} {
+      allow read: if isAdmin();
+      allow write: if false;
     }
 
-    // Legacy dead collection — sealed
-    match /feedback/{id} {
-      allow read, write: if isAdmin();
+    match /notification_events/{eventId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
 }

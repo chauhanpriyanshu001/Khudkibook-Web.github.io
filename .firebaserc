@@ -1,15 +1,12 @@
 {
   "projects": {
-    "default": "khudkibook"
+    "default": "khudkibook-7c412"
   },
   "targets": {
-    "khudkibook": {
+    "khudkibook-7c412": {
       "hosting": {
-        "redirect": [
-          "khudkibook"
-        ],
         "main": [
-          "khudkibook-main"
+          "khudkibook-7c412-main"
         ]
       }
     }

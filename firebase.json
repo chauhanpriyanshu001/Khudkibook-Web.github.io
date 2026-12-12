@@ -8,17 +8,6 @@
   },
   "hosting": [
     {
-      "target": "redirect",
-      "public": "public-redirect",
-      "redirects": [
-        {
-          "regex": "^/(()|[^g].*|g[^o].*|go[^o].*|goo[^g].*|goog[^l].*|googl[^e].*|google([^0-9a-zA-Z].*))$",
-          "destination": "https://khudkibook.in/:1",
-          "type": 301
-        }
-      ]
-    },
-    {
       "target": "main",
       "public": "public",
       "ignore": [
@@ -111,6 +100,15 @@
           { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
           { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
           { "key": "X-XSS-Protection", "value": "1; mode=block" }
+        ]
+      },
+      {
+        "source": "papers/**/*.pdf",
+        "headers": [
+          { "key": "Content-Type", "value": "application/pdf" },
+          { "key": "Cache-Control", "value": "public, max-age=86400" },
+          { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+          { "key": "X-Content-Type-Options", "value": "nosniff" }
         ]
       },
       {

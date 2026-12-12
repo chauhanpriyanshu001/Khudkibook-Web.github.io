@@ -1,43 +1,43 @@
 [
   {
-    "name": "PHD",
-    "count": 151
+    "name": "Exam",
+    "count": 173
   },
   {
-    "name": "Exam",
-    "count": 138
+    "name": "PHD",
+    "count": 161
   },
   {
     "name": "Circular",
-    "count": 81
+    "count": 98
   },
   {
     "name": "Tender",
-    "count": 32
+    "count": 39
   },
   {
     "name": "Academic",
-    "count": 12
-  },
-  {
-    "name": "Recruitment",
-    "count": 8
+    "count": 16
   },
   {
     "name": "Affiliation",
-    "count": 7
+    "count": 10
+  },
+  {
+    "name": "Recruitment",
+    "count": 9
   },
   {
     "name": "Convocation",
+    "count": 6
+  },
+  {
+    "name": "Potential Funding Resources",
     "count": 4
   },
   {
     "name": "College Activity",
-    "count": 3
-  },
-  {
-    "name": "Potential Funding Resources",
-    "count": 3
+    "count": 4
   },
   {
     "name": "UFM",
@@ -46,6 +46,10 @@
   {
     "name": "Institute Transfer",
     "count": 2
+  },
+  {
+    "name": "Academic Calendar",
+    "count": 1
   },
   {
     "name": "Industry-Led Minor / Hons. Programs",

@@ -135,10 +135,21 @@
       79499,
       79509,
       79506,
-      79524
+      79524,
+      79610,
+      79600,
+      79596,
+      79578,
+      79569,
+      79565,
+      79564,
+      79563,
+      79562,
+      79557,
+      79547
     ],
     "firstSeen": "2026-09-27T04:22:49.877Z",
-    "lastPublished": "2026-11-21T12:46:10.209Z"
+    "lastPublished": "2026-12-12T16:31:28.987Z"
   },
   "term-extension:winter-2026": {
     "key": "term-extension:winter-2026",
@@ -182,10 +193,11 @@
       79448,
       79446,
       79498,
-      79497
+      79497,
+      79595
     ],
     "firstSeen": "2026-09-27T04:22:49.878Z",
-    "lastPublished": "2026-11-18T11:46:15.580Z"
+    "lastPublished": "2026-12-12T16:31:28.989Z"
   },
   "term-extension:unspecified": {
     "key": "term-extension:unspecified",
@@ -248,5 +260,29 @@
     ],
     "firstSeen": "2026-11-19T08:16:16.313Z",
     "lastPublished": "2026-11-19T08:16:16.313Z"
+  },
+  "result:winter-2026:recheck": {
+    "key": "result:winter-2026:recheck",
+    "type": "result",
+    "slug": "gtu-recheck-result-winter-2026",
+    "title": "GTU Winter 2026 Recheck Result: How To Check Scorecard & Re-Check",
+    "noticeIds": [
+      79602,
+      79539
+    ],
+    "firstSeen": "2026-12-12T16:31:28.984Z",
+    "lastPublished": "2026-12-12T16:31:28.984Z"
+  },
+  "academic-calendar:2026-2027": {
+    "key": "academic-calendar:2026-2027",
+    "type": "academic-calendar",
+    "slug": "gtu-academic-calendar-2026-2027",
+    "title": "GTU Academic Calendar A.Y. 2026-2027: Tentative Exam Dates & Key Deadlines",
+    "noticeIds": [
+      79584,
+      79583
+    ],
+    "firstSeen": "2026-12-12T16:31:28.985Z",
+    "lastPublished": "2026-12-12T16:31:28.985Z"
   }
 }

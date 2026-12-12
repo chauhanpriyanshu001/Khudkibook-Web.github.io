@@ -68,3 +68,7 @@ unpublic/img
 
 # GTU monitor per-run telemetry (timestamps/counters) — never committed, keeps idle polls diff-free
 data/gtu_monitor_status.json
+
+# OS cruft
+.DS_Store
+**/.DS_Store

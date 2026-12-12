@@ -115,14 +115,16 @@ jobs:
       - name: Deploy to Firebase Hosting
         if: steps.commit.outputs.changed == 'true' || inputs.force_deploy == true
         env:
-          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: |
-          if [ -z "$FIREBASE_TOKEN" ]; then
-            echo "::warning::FIREBASE_TOKEN secret is not set. The update is committed but not deployed."
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then
+            echo "::warning::FIREBASE_SERVICE_ACCOUNT secret is not set. The update is committed but not deployed."
             exit 0
           fi
+          echo "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/firebase-sa.json"
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/firebase-sa.json"
           npm install --no-save --no-audit --no-fund firebase-tools@13
-          npx firebase deploy --only hosting:main --project khudkibook --non-interactive
+          npx firebase deploy --only hosting:main --project khudkibook-7c412 --non-interactive
 
       - name: Queue app notifications for new GTU posts
         if: steps.watch.outputs.PUBLISHED != '0' && (steps.commit.outputs.changed == 'true' || inputs.force_deploy == true)

@@ -3,6 +3,8 @@
 Status: **IN PROGRESS**
 Phases: 1–4. Each phase is marked DONE in this document and in the working todo list as it completes.
 
+> Related: `AI-PAPER-SOLUTION-SYSTEM.md` documents the AI model-solution pipeline for real GTU question papers (`papersolution` jobs), which reuses this system's job queue, Ollama/OpenCode backend, Markdown/Mermaid post-processing, reader formatting and site_db patch pattern.
+
 ---
 
 ## 0. Goal

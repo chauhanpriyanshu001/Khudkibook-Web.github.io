@@ -72,3 +72,18 @@ data/gtu_monitor_status.json
 # OS cruft
 .DS_Store
 **/.DS_Store
+
+# Generated / in-progress AI content — kept locally, not versioned
+# (already-tracked files stay tracked; this only stops new ones being added)
+data/ai_papers/
+data/ai_books_lab/
+data/ai_books/
+public/papers/
+public/books/4311601/
+data/subject_canonicals_all.json
+
+# Temporary / local files
+*.tmp
+*.bak
+*.orig
+*.rej

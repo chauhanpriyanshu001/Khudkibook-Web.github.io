@@ -1,5 +1,45 @@
 [
   {
+    "id": 79625,
+    "title": "Public Viva-Voce of Hetal Vasantray Gaudani (169999913004) on 22/12/2026",
+    "rawTitle": "Public Viva-Voce of Hetal Vasantray Gaudani (169999913004) on 22/12/2026",
+    "date": "2026-12-14",
+    "postedAt": "2026-12-14T12:00:00+05:30",
+    "category": "Circular",
+    "categoryId": 1,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-hetal-gaudani-41ee7d6442.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-hetal-gaudani-41ee7d6442.pdf",
+        "name": "Public Viva-Voce of Hetal Vasantray Gaudani (169999913004) on 22/12/2026"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/0-abstract-of-the-thesis-169999913004-5c431e00f4.pdf",
+        "name": "Abstract"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false,
+      "eventDate": "2026-12-22"
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:79625",
+      "label": "Circular",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
     "id": 79624,
     "title": "Research Week-2026 schedule for Computer/IT Engineering discipline",
     "rawTitle": "Research Week-2026 schedule for Computer/IT Engineering discipline",

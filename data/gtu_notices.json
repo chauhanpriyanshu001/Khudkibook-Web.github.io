@@ -1,5 +1,40 @@
 [
   {
+    "id": 79624,
+    "title": "Research Week-2026 schedule for Computer/IT Engineering discipline",
+    "rawTitle": "Research Week-2026 schedule for Computer/IT Engineering discipline",
+    "date": "2026-12-14",
+    "postedAt": "2026-12-14T12:00:00+05:30",
+    "category": "Circular",
+    "categoryId": 1,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/computer-it-engineering-071fdfee67.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/computer-it-engineering-071fdfee67.pdf",
+        "name": "Research Week-2026 schedule for Computer/IT Engineering discipline"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:79624",
+      "label": "Circular",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
     "id": 79622,
     "title": "Guidelines for Final Thesis Submission for M. Pharm Semester 4(Reg/Rem) (Winter-2026)",
     "rawTitle": "Guidelines for Final Thesis Submission for M.Pharm Semester-4(Reg/Rem) (Winter-2026)",

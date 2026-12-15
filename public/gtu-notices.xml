@@ -6,7 +6,15 @@
     <atom:link href="https://khudkibook.in/gtu-notices.xml" rel="self" type="application/rss+xml" />
     <description>Official Gujarat Technological University circulars, results, exam forms and syllabus updates — monitored from the GTU feed and published within minutes. GTU records no clock time on its circulars, so the timestamp on each item is the date GTU announced it, not the moment Khudkibook checked.</description>
     <language>en-in</language>
-    <lastBuildDate>Mon, 14 Dec 2026 06:30:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 06:30:00 GMT</lastBuildDate>
+    <item>
+      <title>GeM Bid (No. GEM/2026/B/8388837) for Procurement of Spherical Bearings for GTU Motorsports.</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79626</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79626</guid>
+      <pubDate>Tue, 15 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Tender</category>
+      <description>GeM Bid (No. GEM/2026/B/8388837) for Procurement of Spherical Bearings for GTU Motorsports. — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/gem-bidding-10298415-955005c928.pdf</description>
+    </item>
     <item>
       <title>Public Viva-Voce of Hetal Vasantray Gaudani (169999913004) on 22/12/2026</title>
       <link>https://khudkibook.in/gtu-notices.html#n79625</link>
@@ -798,14 +806,6 @@
       <pubDate>Thu, 19 Nov 2026 06:30:00 GMT</pubDate>
       <category>Circular</category>
       <description>Public Viva-Voce of Patel Nidhi Arvindkumar (199999913550) on 07/12/2026 — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-nidhi-patel-d9a19fae2a.pdf</description>
-    </item>
-    <item>
-      <title>Public Viva-Voce of Lanjewar Mangesh Khushal (209999911007) on 05/12/2026</title>
-      <link>https://khudkibook.in/gtu-notices.html#n79515</link>
-      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79515</guid>
-      <pubDate>Thu, 19 Nov 2026 06:30:00 GMT</pubDate>
-      <category>Circular</category>
-      <description>Public Viva-Voce of Lanjewar Mangesh Khushal (209999911007) on 05/12/2026 — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-mangesh-lanjewar-b549013324.pdf</description>
     </item>
   </channel>
 </rss>

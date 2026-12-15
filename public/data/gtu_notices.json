@@ -1,5 +1,22 @@
 [
   {
+    "id": 79626,
+    "title": "GeM Bid (No. GEM/2026/B/8388837) for Procurement of Spherical Bearings for GTU Motorsports.",
+    "date": "2026-12-15",
+    "postedAt": "2026-12-15T12:00:00+05:30",
+    "category": "Tender",
+    "topic": "noise",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/gem-bidding-10298415-955005c928.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/gem-bidding-10298415-955005c928.pdf",
+        "name": "GeM Bid (No. GEM/2026/B/8388837) for Procurement of Spherical Bearings for GTU Motorsports."
+      }
+    ],
+    "important": false,
+    "post": null
+  },
+  {
     "id": 79625,
     "title": "Public Viva-Voce of Hetal Vasantray Gaudani (169999913004) on 22/12/2026",
     "date": "2026-12-14",
@@ -7403,22 +7420,5 @@
     ],
     "important": false,
     "post": null
-  },
-  {
-    "id": 49214,
-    "title": "INSTRUCTIONS FOR FILLING THE EXAM FORMS OF WINTER-2026 B. PHARM Sem 5 (REGULAR)",
-    "date": "2026-09-24",
-    "postedAt": "2026-09-24T12:00:00+05:30",
-    "category": "Circular",
-    "topic": "exam-form",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/bp-sem-5-reg-ef-w26-sem-5-c3acdc1650.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/bp-sem-5-reg-ef-w26-sem-5-c3acdc1650.pdf",
-        "name": "BP SEM 5 REG-EF-W26-SEM - 5.pdf"
-      }
-    ],
-    "important": true,
-    "post": "/blog/gtu-winter-2026-exam-form-instructions.html"
   }
 ]

@@ -1,5 +1,40 @@
 [
   {
+    "id": 79630,
+    "title": "Advertisement of Walk-in Interview Course Cordinator-GTU Swami Vivekanand IAS Study Centre",
+    "rawTitle": "Advertisement of Walk-in Interview Course Cordinator-GTU Swami Vivekanand IAS Study Centre",
+    "date": "2026-12-15",
+    "postedAt": "2026-12-15T12:00:00+05:30",
+    "category": "Circular",
+    "categoryId": 1,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/advertisement-of-walk-in-interview-course-cordinator-gtu-swa-4f6e5532be.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/advertisement-of-walk-in-interview-course-cordinator-gtu-swa-4f6e5532be.pdf",
+        "name": "Advertisement of Walk-in Interview Course Cordinator-GTU Swami Vivekanand IAS Study Centre"
+      }
+    ],
+    "important": true,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:79630",
+      "label": "Circular",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
     "id": 79629,
     "title": "PhD Notification No. 329/2026 for Agrawal Pinal Shailesh (199999903501)",
     "rawTitle": "PhD Notification No. 329/2026 for Agrawal Pinal Shailesh (199999903501)",

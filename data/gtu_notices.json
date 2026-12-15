@@ -1,5 +1,50 @@
 [
   {
+    "id": 79629,
+    "title": "PhD Notification No. 329/2026 for Agrawal Pinal Shailesh (199999903501)",
+    "rawTitle": "PhD Notification No. 329/2026 for Agrawal Pinal Shailesh (199999903501)",
+    "date": "2026-12-15",
+    "postedAt": "2026-12-15T12:00:00+05:30",
+    "category": "Circular",
+    "categoryId": 1,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-pinal-agrawal-d8c188a720.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-pinal-agrawal-d8c188a720.pdf",
+        "name": "PhD Notification No. 329/2026 for Agrawal Pinal Shailesh (199999903501)"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/thesis-pinal-636b57054c.pdf",
+        "name": "Thesis-pinal.pdf"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/synopsis-pinal-agrawal-1-9373795d9f.pdf",
+        "name": "Synopsis"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "program": "PhD",
+      "programShort": "PhD",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:79629",
+      "label": "Circular",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
     "id": 79626,
     "title": "GeM Bid (No. GEM/2026/B/8388837) for Procurement of Spherical Bearings for GTU Motorsports.",
     "rawTitle": "GeM Bid (No. GEM/2026/B/8388837) for Procurement of Spherical Bearings for GTU Motorsports.",

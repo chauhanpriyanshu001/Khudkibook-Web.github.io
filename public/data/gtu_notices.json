@@ -1,5 +1,30 @@
 [
   {
+    "id": 79629,
+    "title": "PhD Notification No. 329/2026 for Agrawal Pinal Shailesh (199999903501)",
+    "date": "2026-12-15",
+    "postedAt": "2026-12-15T12:00:00+05:30",
+    "category": "Circular",
+    "topic": "other",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-pinal-agrawal-d8c188a720.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-pinal-agrawal-d8c188a720.pdf",
+        "name": "PhD Notification No. 329/2026 for Agrawal Pinal Shailesh (199999903501)"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/thesis-pinal-636b57054c.pdf",
+        "name": "Thesis-pinal.pdf"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/synopsis-pinal-agrawal-1-9373795d9f.pdf",
+        "name": "Synopsis"
+      }
+    ],
+    "important": false,
+    "post": null
+  },
+  {
     "id": 79626,
     "title": "GeM Bid (No. GEM/2026/B/8388837) for Procurement of Spherical Bearings for GTU Motorsports.",
     "date": "2026-12-15",
@@ -7399,23 +7424,6 @@
       {
         "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Prajakta%20Kulkarni_OS_464045.pdf",
         "name": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Prajakta%20Kulkarni_OS_464045.pdf"
-      }
-    ],
-    "important": false,
-    "post": null
-  },
-  {
-    "id": 49215,
-    "title": "Corrigendum Public Viva-Voce of Sarika Sanjay Kanojia (189999914015)",
-    "date": "2026-09-24",
-    "postedAt": "2026-09-24T12:00:00+05:30",
-    "category": "PHD",
-    "topic": "noise",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Corrigendum%20Public%20Viva%20Voce%20Notice-%20Sarika%20kanojia_555598.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Corrigendum%20Public%20Viva%20Voce%20Notice-%20Sarika%20kanojia_555598.pdf",
-        "name": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Corrigendum%20Public%20Viva%20Voce%20Notice-%20Sarika%20kanojia_555598.pdf"
       }
     ],
     "important": false,

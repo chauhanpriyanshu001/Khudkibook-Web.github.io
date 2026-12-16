@@ -1,5 +1,26 @@
 [
   {
+    "id": 79633,
+    "title": "Public Viva-Voce of Pandya Purvang Hemantkumar (179999912014) on 30/12/2026",
+    "date": "2026-12-16",
+    "postedAt": "2026-12-16T12:00:00+05:30",
+    "category": "Circular",
+    "topic": "other",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-purvang-pandya-18180c5613.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-purvang-pandya-18180c5613.pdf",
+        "name": "Public Viva-Voce of Pandya Purvang Hemantkumar (179999912014) on 30/12/2026"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/0-abstract-of-the-thesis-purvang-pandya-revised-3dd5571ca0.pdf",
+        "name": "Abstract"
+      }
+    ],
+    "important": false,
+    "post": null
+  },
+  {
     "id": 79631,
     "title": "GUIDELINES AND INSTRUCTIONS REGARDING ONLINE MARKS ENTRY FOR MCA, BCA, MCA INTEGRATED AND M. SC (IT) INTEGRATED WINTER-2026 EXAMINATION",
     "date": "2026-12-16",
@@ -560,6 +581,27 @@
       {
         "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/patel-kishan-jayantibhai-os-04b0d1327d.pdf",
         "name": "Pre-Submission Seminar of Patel Kishan Jayantibhai (Enrollment No.: 239999919010; Mechanical Engineering Discipline)"
+      }
+    ],
+    "important": false,
+    "post": null
+  },
+  {
+    "id": 79634,
+    "title": "Innovation Internship Model for BE 8th Sem as 12 week Internship",
+    "date": "2026-12-08",
+    "postedAt": "2026-12-08T12:00:00+05:30",
+    "category": "Circular",
+    "topic": "other",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/circular-twelve-week-internship-for-degree-students-8e5b0f3fd0.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/circular-twelve-week-internship-for-degree-students-8e5b0f3fd0.pdf",
+        "name": "Innovation Internship Model for BE 8th Sem as 12 week Internship"
+      },
+      {
+        "url": "https://forms.gle/ygTCTbrrqrVJDb7Z7",
+        "name": "Registration Link : https://forms.gle/ygTCTbrrqrVJDb7Z7"
       }
     ],
     "important": false,
@@ -7390,43 +7432,5 @@
     ],
     "important": false,
     "post": "/blog/gtu-winter-2026-exam-form-instructions.html"
-  },
-  {
-    "id": 49220,
-    "title": "Extension of Date to Apply for the Tenure-Based Post of Director-GTU-School of Pharmacy | Advertisement No: 04/2026",
-    "date": "2026-09-24",
-    "postedAt": "2026-09-24T12:00:00+05:30",
-    "category": "Recruitment",
-    "topic": "noise",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Advertisement%20No.%2004.2026_478894.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Advertisement%20No.%2004.2026_478894.pdf",
-        "name": "Advertisement No: 04/2026"
-      }
-    ],
-    "important": false,
-    "post": null
-  },
-  {
-    "id": 49219,
-    "title": "Public Viva-Voce of Nimavat Sagar Vinodray (179999912013) on 07/10/2026",
-    "date": "2026-09-24",
-    "postedAt": "2026-09-24T12:00:00+05:30",
-    "category": "PHD",
-    "topic": "noise",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Public%20Viva%20Voce%20Notice-%20Sagar%20Nimavat_908858.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Public%20Viva%20Voce%20Notice-%20Sagar%20Nimavat_908858.pdf",
-        "name": "Viva-Voce Notice"
-      },
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/0-179999912013_Abstract%20of%20the%20Thesis_575266.pdf",
-        "name": "Abstract"
-      }
-    ],
-    "important": false,
-    "post": null
   }
 ]

@@ -1,5 +1,45 @@
 [
   {
+    "id": 79633,
+    "title": "Public Viva-Voce of Pandya Purvang Hemantkumar (179999912014) on 30/12/2026",
+    "rawTitle": "Public Viva-Voce of Pandya Purvang Hemantkumar (179999912014) on 30/12/2026",
+    "date": "2026-12-16",
+    "postedAt": "2026-12-16T12:00:00+05:30",
+    "category": "Circular",
+    "categoryId": 1,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-purvang-pandya-18180c5613.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-purvang-pandya-18180c5613.pdf",
+        "name": "Public Viva-Voce of Pandya Purvang Hemantkumar (179999912014) on 30/12/2026"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/0-abstract-of-the-thesis-purvang-pandya-revised-3dd5571ca0.pdf",
+        "name": "Abstract"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false,
+      "eventDate": "2026-12-30"
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:79633",
+      "label": "Circular",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
     "id": 79631,
     "title": "GUIDELINES AND INSTRUCTIONS REGARDING ONLINE MARKS ENTRY FOR MCA, BCA, MCA INTEGRATED AND M. SC (IT) INTEGRATED WINTER-2026 EXAMINATION",
     "rawTitle": "GUIDELINES AND INSTRUCTIONS REGARDING ONLINE MARKS ENTRY FOR MCA, BCA, MCA INTEGRATED AND M.SC (IT) INTEGRATED WINTER-2026 EXAMINATION",
@@ -1185,6 +1225,47 @@
       "label": "PHD",
       "newsworthy": false,
       "priority": 0
+    }
+  },
+  {
+    "id": 79634,
+    "title": "Innovation Internship Model for BE 8th Sem as 12 week Internship",
+    "rawTitle": "Innovation Internship Model for BE 8th Sem as 12 week Internship",
+    "date": "2026-12-08",
+    "postedAt": "2026-12-08T12:00:00+05:30",
+    "category": "Circular",
+    "categoryId": 1,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/circular-twelve-week-internship-for-degree-students-8e5b0f3fd0.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/circular-twelve-week-internship-for-degree-students-8e5b0f3fd0.pdf",
+        "name": "Innovation Internship Model for BE 8th Sem as 12 week Internship"
+      },
+      {
+        "url": "https://forms.gle/ygTCTbrrqrVJDb7Z7",
+        "name": "Registration Link : https://forms.gle/ygTCTbrrqrVJDb7Z7"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "program": "Bachelor of Engineering",
+      "programShort": "BE",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:79634",
+      "label": "Circular",
+      "newsworthy": false,
+      "priority": 2
     }
   },
   {

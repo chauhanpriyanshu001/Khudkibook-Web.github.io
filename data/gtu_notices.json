@@ -355,6 +355,45 @@
     }
   },
   {
+    "id": 79632,
+    "title": "Rescheduling of Exams for Students Selected for ROBOFEST 6. 0",
+    "rawTitle": "Rescheduling of Exams for Students Selected for ROBOFEST 6.0",
+    "date": "2026-12-11",
+    "postedAt": "2026-12-11T12:00:00+05:30",
+    "category": "Circular",
+    "categoryId": 1,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/circular-rescheduling-of-winter-2026-theory-and-practical-ex-7df62485e0.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/circular-rescheduling-of-winter-2026-theory-and-practical-ex-7df62485e0.pdf",
+        "name": "Rescheduling of Exams for Students Selected for ROBOFEST 6.0"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/robofest-student-list-format-exam-reschdule-cf0e16aa8d.xlsx",
+        "name": "Robofest_Student List format_Exam_Reschdule"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:79632",
+      "label": "Circular",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
     "id": 79617,
     "title": "Enrollment Process for A. Y. 2026-27: Phase-1 for Bachelor of Pharmacy, Diploma in Pharmacy, Master of Pharmacy, Pharm. D. and Pharm. D (PB)",
     "rawTitle": "Enrollment Process for A.Y. 2026-27: Phase-1 for Bachelor of Pharmacy, Diploma in Pharmacy, Master of Pharmacy, Pharm.D. and Pharm.D (PB)",

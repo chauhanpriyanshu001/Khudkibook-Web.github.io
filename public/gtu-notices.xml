@@ -6,7 +6,15 @@
     <atom:link href="https://khudkibook.in/gtu-notices.xml" rel="self" type="application/rss+xml" />
     <description>Official Gujarat Technological University circulars, results, exam forms and syllabus updates — monitored from the GTU feed and published within minutes. GTU records no clock time on its circulars, so the timestamp on each item is the date GTU announced it, not the moment Khudkibook checked.</description>
     <language>en-in</language>
-    <lastBuildDate>Tue, 15 Dec 2026 06:30:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 06:30:00 GMT</lastBuildDate>
+    <item>
+      <title>GUIDELINES AND INSTRUCTIONS REGARDING ONLINE MARKS ENTRY FOR MCA, BCA, MCA INTEGRATED AND M. SC (IT) INTEGRATED WINTER-2026 EXAMINATION</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79631</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79631</guid>
+      <pubDate>Wed, 16 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Exam</category>
+      <description>GUIDELINES AND INSTRUCTIONS REGARDING ONLINE MARKS ENTRY FOR MCA, BCA, MCA INTEGRATED AND M. SC (IT) INTEGRATED WINTER-2026 EXAMINATION — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/miv-mca-bca-cs-ic-96fe159838.pdf</description>
+    </item>
     <item>
       <title>Advertisement of Walk-in Interview Course Cordinator-GTU Swami Vivekanand IAS Study Centre</title>
       <link>https://khudkibook.in/gtu-notices.html#n79630</link>
@@ -798,14 +806,6 @@
       <pubDate>Fri, 20 Nov 2026 06:30:00 GMT</pubDate>
       <category>PHD</category>
       <description>Research Week-2026 schedule — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/research-week-2026-schedule-for-instrumentation-control-engi-dbd3c0290d.pdf</description>
-    </item>
-    <item>
-      <title>Pre-Submission Seminar of Bhangale Nilesh Madhukar (Enrollment No. : 199999919554; Mechanical Engineering Discipline)</title>
-      <link>https://khudkibook.in/gtu-notices.html#n79518</link>
-      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79518</guid>
-      <pubDate>Fri, 20 Nov 2026 06:30:00 GMT</pubDate>
-      <category>PHD</category>
-      <description>Pre-Submission Seminar of Bhangale Nilesh Madhukar (Enrollment No. : 199999919554; Mechanical Engineering Discipline) — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/bhangle-nilesh-madhukar-os-3c809b61be.pdf</description>
     </item>
   </channel>
 </rss>

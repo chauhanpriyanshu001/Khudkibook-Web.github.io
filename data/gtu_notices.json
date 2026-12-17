@@ -42,6 +42,43 @@
     }
   },
   {
+    "id": 79636,
+    "title": "Institute Offered Minor/Hons. Programs A. Y. 2026-27",
+    "rawTitle": "Institute Offered Minor/Hons. Programs A.Y. 2026-27",
+    "date": "2026-12-17",
+    "postedAt": "2026-12-17T00:00:00+05:30",
+    "category": "Institute Offered Minor / Hons. Programs",
+    "categoryId": 25,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Academic%20Section/Institute%20Offered/Annexure-V.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Academic%20Section/Institute%20Offered/Annexure-V.pdf",
+        "name": "Institute Offered Minor/Hons. Programs A.Y. 2026-27"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "academicYear": "2026-2027",
+      "academicYearSlug": "2026-2027",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:79636",
+      "label": "Institute Offered Minor / Hons. Programs",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
     "id": 79633,
     "title": "Public Viva-Voce of Pandya Purvang Hemantkumar (179999912014) on 30/12/2026",
     "rawTitle": "Public Viva-Voce of Pandya Purvang Hemantkumar (179999912014) on 30/12/2026",

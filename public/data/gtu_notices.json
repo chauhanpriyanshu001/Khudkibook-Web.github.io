@@ -1,5 +1,22 @@
 [
   {
+    "id": 79635,
+    "title": "Guidelines for Final Thesis Submission for Master of Engineering Semester 4 (Regular/Remedial/Term Extension Remedial) Winter-2026.",
+    "date": "2026-12-17",
+    "postedAt": "2026-12-17T12:00:00+05:30",
+    "category": "Exam",
+    "topic": "other",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/img20261217-11315650-5824a04f91.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/img20261217-11315650-5824a04f91.pdf",
+        "name": "Guidelines for Final Thesis Submission for Master of Engineering Semester - 4 (Regular/Remedial/Term Extension Remedial) Winter-2026."
+      }
+    ],
+    "important": false,
+    "post": null
+  },
+  {
     "id": 79633,
     "title": "Public Viva-Voce of Pandya Purvang Hemantkumar (179999912014) on 30/12/2026",
     "date": "2026-12-16",
@@ -7415,22 +7432,5 @@
     ],
     "important": false,
     "post": "/blog/gtu-recheck-result-summer-2026.html"
-  },
-  {
-    "id": 49221,
-    "title": "INSTRUCTIONS FOR FILLING THE EXAM FORMS OF BCA Sem 1 to 4 [REM] WINTER-2026 EXAMINATION",
-    "date": "2026-09-24",
-    "postedAt": "2026-09-24T12:00:00+05:30",
-    "category": "Circular",
-    "topic": "exam-form",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/bca-1-to-4-exam-form-w26-358aa3e024.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/bca-1-to-4-exam-form-w26-358aa3e024.pdf",
-        "name": "BCA 1 to 4 Exam form W26.pdf"
-      }
-    ],
-    "important": false,
-    "post": "/blog/gtu-winter-2026-exam-form-instructions.html"
   }
 ]

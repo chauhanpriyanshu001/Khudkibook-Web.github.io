@@ -1,5 +1,40 @@
 [
   {
+    "id": 79637,
+    "title": "Walk-in Interview for the post of Course Coordinator – GTU Swami Vivekanand IAS Study Centre",
+    "rawTitle": "Walk-in Interview for the post of Course Coordinator – GTU Swami Vivekanand IAS Study Centre",
+    "date": "2026-12-18",
+    "postedAt": "2026-12-18T12:00:00+05:30",
+    "category": "Recruitment",
+    "categoryId": 8,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/advertisement-of-walk-in-interview-course-cordinator-gtu-swa-cbada4423e.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/advertisement-of-walk-in-interview-course-cordinator-gtu-swa-cbada4423e.pdf",
+        "name": "Walk-in Interview for the post of Course Coordinator – GTU Swami Vivekanand IAS Study Centre"
+      }
+    ],
+    "important": true,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "noise",
+      "key": "noise:recruitment",
+      "label": "Recruitment",
+      "newsworthy": false,
+      "priority": 0
+    }
+  },
+  {
     "id": 79635,
     "title": "Guidelines for Final Thesis Submission for Master of Engineering Semester 4 (Regular/Remedial/Term Extension Remedial) Winter-2026.",
     "rawTitle": "Guidelines for Final Thesis Submission for Master of Engineering Semester - 4 (Regular/Remedial/Term Extension Remedial) Winter-2026.",

@@ -6,7 +6,15 @@
     <atom:link href="https://khudkibook.in/gtu-notices.xml" rel="self" type="application/rss+xml" />
     <description>Official Gujarat Technological University circulars, results, exam forms and syllabus updates — monitored from the GTU feed and published within minutes. GTU records no clock time on its circulars, so the timestamp on each item is the date GTU announced it, not the moment Khudkibook checked.</description>
     <language>en-in</language>
-    <lastBuildDate>Thu, 17 Dec 2026 06:30:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 06:30:00 GMT</lastBuildDate>
+    <item>
+      <title>Walk-in Interview for the post of Course Coordinator – GTU Swami Vivekanand IAS Study Centre</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79637</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79637</guid>
+      <pubDate>Fri, 18 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Recruitment</category>
+      <description>Walk-in Interview for the post of Course Coordinator – GTU Swami Vivekanand IAS Study Centre — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/advertisement-of-walk-in-interview-course-cordinator-gtu-swa-cbada4423e.pdf</description>
+    </item>
     <item>
       <title>Guidelines for Final Thesis Submission for Master of Engineering Semester 4 (Regular/Remedial/Term Extension Remedial) Winter-2026.</title>
       <link>https://khudkibook.in/gtu-notices.html#n79635</link>
@@ -798,14 +806,6 @@
       <pubDate>Sat, 21 Nov 2026 06:30:00 GMT</pubDate>
       <category>Tender</category>
       <description>Notice Inviting Quotation (NIQ) (No. AIC-GISC/IT/2026/02) For CCTV, LAN and Wi-Fi Installation, Configuration, Testing and Commissioning Work at AIC-GISC Foundation, GTU Campus, Ahmedabad. — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/cctv-lan-and-wi-fi-installation-configuration-testing-and-co-6cccbcf376.pdf</description>
-    </item>
-    <item>
-      <title>Instructions for filling the Regular Exam Forms of B. Arch (Sem 1), BHMCT(Sem 1), BID (Sem 1), B. voc (Sem 1) Winter-2026 Examination.</title>
-      <link>https://khudkibook.in/gtu-notices.html#n79524</link>
-      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79524</guid>
-      <pubDate>Sat, 21 Nov 2026 06:30:00 GMT</pubDate>
-      <category>Exam</category>
-      <description>Instructions for filling the Regular Exam Forms of B. Arch (Sem 1), BHMCT(Sem 1), BID (Sem 1), B. voc (Sem 1) Winter-2026 Examination. — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261121172331-9b539bb64c.pdf</description>
     </item>
   </channel>
 </rss>

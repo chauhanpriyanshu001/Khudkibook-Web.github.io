@@ -1,5 +1,22 @@
 [
   {
+    "id": 79639,
+    "title": "Lokmanya TechFest 2027 on 01. 02. 2027",
+    "date": "2027-02-01",
+    "postedAt": "2027-02-01T12:00:00+05:30",
+    "category": "College Activity",
+    "topic": "noise",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/lokmanya-college-ac7c066843.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/lokmanya-college-ac7c066843.pdf",
+        "name": "Lokmanya TechFest 2027 on 01.02.2027"
+      }
+    ],
+    "important": false,
+    "post": null
+  },
+  {
     "id": 79638,
     "title": "ONLY FOR NCC REGISTERED STUDENTS Instructions for filling the Regular Exam Forms of NCC Sem 1 for BE Sem – 1/Sem – 3 (For NCC as General Elective Course Students) Winter-2026 Examination",
     "date": "2026-12-18",
@@ -7415,22 +7432,5 @@
     ],
     "important": false,
     "post": null
-  },
-  {
-    "id": 69292,
-    "title": "Instructions for filling the Regular Exam Form of B. Arch (Sem 5, 7 & 9), BHMCT (Sem 3, 5 & 7), BID (Sem 3, 5, & 7) and B. voc (Sem 3 & 5) Winter-2026 Examination",
-    "date": "2026-09-24",
-    "postedAt": "2026-09-24T12:00:00+05:30",
-    "category": "Exam",
-    "topic": "exam-form",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/up-bh-bv-ba-bi-reg-win26-examform-331fae1472.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/up-bh-bv-ba-bi-reg-win26-examform-331fae1472.pdf",
-        "name": "UP_BH_BV_BA_BI_Reg_Win26_Examform.pdf"
-      }
-    ],
-    "important": false,
-    "post": "/blog/gtu-winter-2026-exam-form-instructions.html"
   }
 ]

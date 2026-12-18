@@ -1,5 +1,40 @@
 [
   {
+    "id": 79639,
+    "title": "Lokmanya TechFest 2027 on 01. 02. 2027",
+    "rawTitle": "Lokmanya TechFest 2027 on 01.02.2027",
+    "date": "2027-02-01",
+    "postedAt": "2027-02-01T12:00:00+05:30",
+    "category": "College Activity",
+    "categoryId": 5,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/lokmanya-college-ac7c066843.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/lokmanya-college-ac7c066843.pdf",
+        "name": "Lokmanya TechFest 2027 on 01.02.2027"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "noise",
+      "key": "noise:college activity",
+      "label": "College Activity",
+      "newsworthy": false,
+      "priority": 0
+    }
+  },
+  {
     "id": 79638,
     "title": "ONLY FOR NCC REGISTERED STUDENTS Instructions for filling the Regular Exam Forms of NCC Sem 1 for BE Sem – 1/Sem – 3 (For NCC as General Elective Course Students) Winter-2026 Examination",
     "rawTitle": "ONLY FOR NCC REGISTERED STUDENTS Instructions for filling the Regular Exam Forms of NCC Sem -1 for BE Sem – 1/Sem – 3 (For NCC as General Elective Course Students) Winter-2026 Examination",

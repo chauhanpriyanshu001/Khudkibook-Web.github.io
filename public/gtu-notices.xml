@@ -6,7 +6,15 @@
     <atom:link href="https://khudkibook.in/gtu-notices.xml" rel="self" type="application/rss+xml" />
     <description>Official Gujarat Technological University circulars, results, exam forms and syllabus updates — monitored from the GTU feed and published within minutes. GTU records no clock time on its circulars, so the timestamp on each item is the date GTU announced it, not the moment Khudkibook checked.</description>
     <language>en-in</language>
-    <lastBuildDate>Fri, 18 Dec 2026 06:30:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 01 Feb 2027 06:30:00 GMT</lastBuildDate>
+    <item>
+      <title>Lokmanya TechFest 2027 on 01. 02. 2027</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79639</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79639</guid>
+      <pubDate>Mon, 01 Feb 2027 06:30:00 GMT</pubDate>
+      <category>College Activity</category>
+      <description>Lokmanya TechFest 2027 on 01. 02. 2027 — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/lokmanya-college-ac7c066843.pdf</description>
+    </item>
     <item>
       <title>ONLY FOR NCC REGISTERED STUDENTS Instructions for filling the Regular Exam Forms of NCC Sem 1 for BE Sem – 1/Sem – 3 (For NCC as General Elective Course Students) Winter-2026 Examination</title>
       <link>https://khudkibook.in/gtu-notices.html#n79638</link>
@@ -798,14 +806,6 @@
       <pubDate>Mon, 23 Nov 2026 06:30:00 GMT</pubDate>
       <category>Circular</category>
       <description>Public Viva-Voce of Agrawal Pinal Shailesh (199999903501) on 10/12/2026 — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-pinal-agrawal-c115eda102.pdf</description>
-    </item>
-    <item>
-      <title>PhD Notification No. 313/2026 for Govilkar Srushti Shirish (209999903008)</title>
-      <link>https://khudkibook.in/gtu-notices.html#n79526</link>
-      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79526</guid>
-      <pubDate>Sat, 21 Nov 2026 06:30:00 GMT</pubDate>
-      <category>PHD</category>
-      <description>PhD Notification No. 313/2026 for Govilkar Srushti Shirish (209999903008) — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-srushti-govilkar-2a48aeaabd.pdf</description>
     </item>
   </channel>
 </rss>

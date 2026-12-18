@@ -35,6 +35,86 @@
     }
   },
   {
+    "id": 79644,
+    "title": "Public Viva-Voce Examination of Raykundaliya Niravkumar Chunilal (199999911506) on 01/01/2027",
+    "rawTitle": "Public Viva-Voce Examination of Raykundaliya Niravkumar Chunilal (199999911506) on 01/01/2027",
+    "date": "2026-12-18",
+    "postedAt": "2026-12-18T12:00:00+05:30",
+    "category": "Circular",
+    "categoryId": 1,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-nirav-raykundaliya-4735fabfe2.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-nirav-raykundaliya-4735fabfe2.pdf",
+        "name": "Public Viva-Voce Examination of Raykundaliya Niravkumar Chunilal (199999911506) on 01/01/2027"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/0-abstract-of-the-thesis-1-309e66ce63.pdf",
+        "name": "Abstract"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false,
+      "eventDate": "2027-01-01"
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:79644",
+      "label": "Circular",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
+    "id": 79643,
+    "title": "Public Viva-Voce Examination of Shida Shanti Lakhabhai (219999903010) on 01/01/2027",
+    "rawTitle": "Public Viva-Voce Examination of Shida Shanti Lakhabhai (219999903010) on 01/01/2027",
+    "date": "2026-12-18",
+    "postedAt": "2026-12-18T12:00:00+05:30",
+    "category": "Circular",
+    "categoryId": 1,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-shida-shanti-e540f4e0a1.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-shida-shanti-e540f4e0a1.pdf",
+        "name": "Public Viva-Voce Examination of Shida Shanti Lakhabhai (219999903010) on 01/01/2027"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/0-abstract-shida-shanti-219999903010-1019c61bb1.pdf",
+        "name": "Abstract"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false,
+      "eventDate": "2027-01-01"
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:79643",
+      "label": "Circular",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
     "id": 79641,
     "title": "ONLY FOR NCC REGISTERED STUDENTS Instructions for filling the Regular Exam Forms of Diploma in Engineering (DE) (Sem – 1) (For NCC as General Elective Course Students) Winter-2026 Examination",
     "rawTitle": "ONLY FOR NCC REGISTERED STUDENTS Instructions for filling the Regular Exam Forms of Diploma in Engineering (DE) (Sem – 1) (For NCC as General Elective Course Students) Winter-2026 Examination",

@@ -35,6 +35,48 @@
     }
   },
   {
+    "id": 79641,
+    "title": "ONLY FOR NCC REGISTERED STUDENTS Instructions for filling the Regular Exam Forms of Diploma in Engineering (DE) (Sem – 1) (For NCC as General Elective Course Students) Winter-2026 Examination",
+    "rawTitle": "ONLY FOR NCC REGISTERED STUDENTS Instructions for filling the Regular Exam Forms of Diploma in Engineering (DE) (Sem – 1) (For NCC as General Elective Course Students) Winter-2026 Examination",
+    "date": "2026-12-18",
+    "postedAt": "2026-12-18T12:00:00+05:30",
+    "category": "Exam",
+    "categoryId": 2,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261218190032-76e31a5bb9.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261218190032-76e31a5bb9.pdf",
+        "name": "ONLY FOR NCC REGISTERED STUDENTS Instructions for filling the Regular Exam Forms of Diploma in Engineering (DE) (Sem – 1) (For NCC as General Elective Course Students) Winter-2026 Examination"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "session": "Winter 2026",
+      "sessionSlug": "winter-2026",
+      "sessionYear": "2026",
+      "sessionName": "Winter",
+      "semester": 1,
+      "program": "Diploma in Engineering",
+      "programShort": "DE",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": true,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "exam-form",
+      "key": "exam-form:winter-2026",
+      "label": "Exam form — Winter 2026",
+      "newsworthy": true,
+      "priority": 8
+    }
+  },
+  {
     "id": 79638,
     "title": "ONLY FOR NCC REGISTERED STUDENTS Instructions for filling the Regular Exam Forms of NCC Sem 1 for BE Sem – 1/Sem – 3 (For NCC as General Elective Course Students) Winter-2026 Examination",
     "rawTitle": "ONLY FOR NCC REGISTERED STUDENTS Instructions for filling the Regular Exam Forms of NCC Sem -1 for BE Sem – 1/Sem – 3 (For NCC as General Elective Course Students) Winter-2026 Examination",

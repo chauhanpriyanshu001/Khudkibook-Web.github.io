@@ -1,7 +1,7 @@
 [
   {
     "name": "Exam",
-    "count": 178
+    "count": 181
   },
   {
     "name": "PHD",
@@ -9,15 +9,15 @@
   },
   {
     "name": "Circular",
-    "count": 108
+    "count": 112
   },
   {
     "name": "Tender",
-    "count": 40
+    "count": 41
   },
   {
     "name": "Academic",
-    "count": 16
+    "count": 17
   },
   {
     "name": "Recruitment",
@@ -40,6 +40,10 @@
     "count": 4
   },
   {
+    "name": "Academic Calendar",
+    "count": 2
+  },
+  {
     "name": "UFM",
     "count": 2
   },
@@ -49,10 +53,6 @@
   },
   {
     "name": "Institute Offered Minor / Hons. Programs",
-    "count": 1
-  },
-  {
-    "name": "Academic Calendar",
     "count": 1
   },
   {

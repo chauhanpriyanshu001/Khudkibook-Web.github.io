@@ -1,16 +1,185 @@
 [
   {
-    "id": 79639,
-    "title": "Lokmanya TechFest 2027 on 01. 02. 2027",
-    "date": "2027-02-01",
-    "postedAt": "2027-02-01T12:00:00+05:30",
-    "category": "College Activity",
-    "topic": "noise",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/lokmanya-college-ac7c066843.pdf",
+    "id": 79654,
+    "title": "Notification for Result Declaration of Master of Engineering Sem 4 (Remedial) Winter- 2026 Examination.",
+    "date": "2026-12-19",
+    "postedAt": "2026-12-19T12:00:00+05:30",
+    "category": "Exam",
+    "topic": "result",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/img20261219-16594685-rem-me4-8407335682.pdf",
     "documents": [
       {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/lokmanya-college-ac7c066843.pdf",
-        "name": "Lokmanya TechFest 2027 on 01.02.2027"
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/img20261219-16594685-rem-me4-8407335682.pdf",
+        "name": "Notification for Result Declaration of Master of Engineering Sem-4 (Remedial) Winter- 2026 Examination."
+      }
+    ],
+    "important": false,
+    "post": "/blog/gtu-recheck-result-winter-2026.html"
+  },
+  {
+    "id": 79653,
+    "title": "Notification for Result Declaration of Master of Engineering Sem 4 (Regular) Winter- 2026 Examination.",
+    "date": "2026-12-19",
+    "postedAt": "2026-12-19T12:00:00+05:30",
+    "category": "Exam",
+    "topic": "result",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/img20261219-17023413-reg-me4-0a90ce4988.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/img20261219-17023413-reg-me4-0a90ce4988.pdf",
+        "name": "Notification for Result Declaration of Master of Engineering Sem-4 (Regular) Winter- 2026 Examination."
+      }
+    ],
+    "important": false,
+    "post": "/blog/gtu-result-declaration-winter-2026.html"
+  },
+  {
+    "id": 79652,
+    "title": "Public Viva-Voce of Shah Ankitkumar Pradipkumar (219999921001) on 02/01/2027",
+    "date": "2026-12-19",
+    "postedAt": "2026-12-19T12:00:00+05:30",
+    "category": "Circular",
+    "topic": "other",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-ankit-shah-0996cb3eb6.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-ankit-shah-0996cb3eb6.pdf",
+        "name": "Public Viva-Voce of Shah Ankitkumar Pradipkumar (219999921001) on 02/01/2027"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/0-abstract-of-the-thesis-ankitkumar-shah-5acdfd0e0c.pdf",
+        "name": "Abstract"
+      }
+    ],
+    "important": false,
+    "post": null
+  },
+  {
+    "id": 79651,
+    "title": "Public Viva-Voce of Badheka Kedar Hiteshkumar (219999919001) on 02/01/2027",
+    "date": "2026-12-19",
+    "postedAt": "2026-12-19T12:00:00+05:30",
+    "category": "Circular",
+    "topic": "other",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-kedar-badheka-ae6f9ed4bb.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-kedar-badheka-ae6f9ed4bb.pdf",
+        "name": "Public Viva-Voce of Badheka Kedar Hiteshkumar (219999919001) on 02/01/2027"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/0-abstract-of-the-thesis-219999919001-70bab31481.pdf",
+        "name": "Abstract"
+      }
+    ],
+    "important": false,
+    "post": null
+  },
+  {
+    "id": 79650,
+    "title": "Opportunity of Internship at GTU for BE Final Year Students",
+    "date": "2026-12-19",
+    "postedAt": "2026-12-19T12:00:00+05:30",
+    "category": "Circular",
+    "topic": "other",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/circular-with-process-document-b0e981a97b.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/circular-with-process-document-b0e981a97b.pdf",
+        "name": "Opportunity of Internship at GTU for BE Final Year Students"
+      }
+    ],
+    "important": false,
+    "post": null
+  },
+  {
+    "id": 79649,
+    "title": "Academic Calendar (Bi-Annual Admission) for Semester 3 (January Cycle A. Y. 2026-27)",
+    "date": "2026-12-19",
+    "postedAt": "2026-12-19T12:00:00+05:30",
+    "category": "Academic",
+    "topic": "academic-calendar",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261219161608-77e0dbd445.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261219161608-77e0dbd445.pdf",
+        "name": "Academic Calendar (Bi-Annual Admission) for Semester-3 (January Cycle A.Y. 2026-27)"
+      }
+    ],
+    "important": false,
+    "post": "/blog/gtu-academic-calendar-2026-2027.html"
+  },
+  {
+    "id": 79648,
+    "title": "Academic Calendar with Tentative Examination Dates for A. Y. 2026-27 (Semester 2) for all Programs",
+    "date": "2026-12-19",
+    "postedAt": "2026-12-19T12:00:00+05:30",
+    "category": "Academic Calendar",
+    "topic": "academic-calendar",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261219161539-954b7e5428.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261219161539-954b7e5428.pdf",
+        "name": "Academic Calendar with Tentative Examination Dates for A.Y. 2026-27 (Semester-2) for all Programs"
+      }
+    ],
+    "important": false,
+    "post": "/blog/gtu-academic-calendar-2026-2027.html"
+  },
+  {
+    "id": 79647,
+    "title": "Guidelines and Instructions Regarding Online Marks Entry For PDDC(Sem 1 & 3 (Regular/Remedial) & Sem 2 & 4 (Remedial)), BE Minor (Sem 5 & 7 (Regular/ Remedial) & Sem – 4 & 6 (Remedial)) B. Voc (Sem 1 (Regular/ Remedial) & Sem 2 (Remedial)), B. Arch (Sem 3(Regular/Remedial) & Sem 4 (Remedial)), BHMCT (Sem 1 (Regular/Remedial) & Sem 2 (Remedial)), and BID - Sem 1 (Regular/ Remedial) & Sem 2 (Remedial)) Winter-2026 Examination",
+    "date": "2026-12-19",
+    "postedAt": "2026-12-19T12:00:00+05:30",
+    "category": "Exam",
+    "topic": "other",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261219155841-3bdc8d765f.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261219155841-3bdc8d765f.pdf",
+        "name": "Guidelines and Instructions Regarding Online Marks Entry For PDDC(Sem- 1 & 3 (Regular/Remedial) & Sem- 2 & 4 (Remedial)), BE Minor (Sem 5 & 7 (Regular/ Remedial) & Sem – 4 & 6 (Remedial)) B.Voc (Sem-1 (Regular/ Remedial) & Sem- 2 (Remedial)), B.Arch (Sem-3(Regular/Remedial) & Sem-4 (Remedial)), BHMCT (Sem-1 (Regular/Remedial) & Sem-2 (Remedial)), and BID - Sem- 1 (Regular/ Remedial) & Sem -2 (Remedial)) Winter-2026 Examination"
+      }
+    ],
+    "important": false,
+    "post": null
+  },
+  {
+    "id": 79646,
+    "title": "PhD Notification No. 330/2026 for Vishwa Vraj Shah (199999916504)",
+    "date": "2026-12-19",
+    "postedAt": "2026-12-19T12:00:00+05:30",
+    "category": "Circular",
+    "topic": "other",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-vishwa-shah-1544586039.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-vishwa-shah-1544586039.pdf",
+        "name": "PhD Notification No. 330/2026 for Vishwa Vraj Shah (199999916504)"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/thesis-vishwa-shah-199999916504-131c8aed2c.pdf",
+        "name": "Thesis"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/synopsis-vishwa-vraj-shah-199999916504-6d10cbc8d0.pdf",
+        "name": "Synopsis"
+      }
+    ],
+    "important": false,
+    "post": null
+  },
+  {
+    "id": 79645,
+    "title": "Providing, of IT Equipment Surveillance HDD 8TB Install at GTU- School of Engineering & Technology GTU Campus",
+    "date": "2026-12-19",
+    "postedAt": "2026-12-19T12:00:00+05:30",
+    "category": "Tender",
+    "topic": "noise",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/website-notice-inviting-quotation-3201569975.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/website-notice-inviting-quotation-3201569975.pdf",
+        "name": "Providing, of IT Equipment Surveillance HDD 8TB Install at GTU- School of Engineering & Technology GTU Campus"
       }
     ],
     "important": false,
@@ -74,6 +243,23 @@
     ],
     "important": false,
     "post": "/blog/gtu-winter-2026-exam-form-instructions.html"
+  },
+  {
+    "id": 79639,
+    "title": "Lokmanya TechFest 2027 on 01. 02. 2027",
+    "date": "2026-12-18",
+    "postedAt": "2026-12-18T12:00:00+05:30",
+    "category": "College Activity",
+    "topic": "noise",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/lokmanya-college-ac7c066843.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/lokmanya-college-ac7c066843.pdf",
+        "name": "Lokmanya TechFest 2027 on 01.02.2027"
+      }
+    ],
+    "important": false,
+    "post": null
   },
   {
     "id": 79638,
@@ -7234,192 +7420,6 @@
       {
         "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/be-sem-5-rem.-recheck-reassessment-88cb48f2c2.pdf",
         "name": "BE Sem - 5 Rem. Recheck Reassessment.pdf"
-      }
-    ],
-    "important": false,
-    "post": "/blog/gtu-recheck-result-summer-2026.html"
-  },
-  {
-    "id": 59235,
-    "title": "Quotation in sealed cover are invited for “undertake orchestra Party for Navratri Program at GTU-ITR, Mevad, Mehsana”",
-    "date": "2026-09-28",
-    "postedAt": "2026-09-28T12:00:00+05:30",
-    "category": "Tender",
-    "topic": "noise",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/20260928171326_508298.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/20260928171326_508298.pdf",
-        "name": "Quotation in sealed cover are invited for “undertake orchestra Party for Navratri Program at GTU-ITR, Mevad, Mehsana”"
-      }
-    ],
-    "important": false,
-    "post": null
-  },
-  {
-    "id": 59234,
-    "title": "Pre-Submission Seminar of Siddiqui Mohammedirfan Ikbalbhai (199999914527); Electrical Engineering Discipline) on 30/09/2026",
-    "date": "2026-09-28",
-    "postedAt": "2026-09-28T12:00:00+05:30",
-    "category": "PHD",
-    "topic": "noise",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Siddiqui%20Mohammedirfan_OS_636311.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Siddiqui%20Mohammedirfan_OS_636311.pdf",
-        "name": "Pre-Submission Seminar of Siddiqui Mohammedirfan Ikbalbhai (199999914527); Electrical Engineering Discipline) on 30/09/2026"
-      }
-    ],
-    "important": false,
-    "post": null
-  },
-  {
-    "id": 59233,
-    "title": "PhD Notification No. 264/2026 for Dhangar Dharmeshkumar Natthuram (219999913039)",
-    "date": "2026-09-28",
-    "postedAt": "2026-09-28T12:00:00+05:30",
-    "category": "PHD",
-    "topic": "noise",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Notification-%20Dharmesh%20Dhangar_506403.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Notification-%20Dharmesh%20Dhangar_506403.pdf",
-        "name": "PhD Notification No. 264/2026 for Dhangar Dharmeshkumar Natthuram (219999913039)"
-      },
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Full%20Thesis%20Signed%20Copy_334906.pdf",
-        "name": "Thesis"
-      },
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Synopsis-Final_735498.pdf",
-        "name": "Synopsis"
-      }
-    ],
-    "important": false,
-    "post": null
-  },
-  {
-    "id": 59232,
-    "title": "Student Associate Program 2026–27 - Invitation for Applications from Students of Gujarat Technological University",
-    "date": "2026-09-28",
-    "postedAt": "2026-09-28T12:00:00+05:30",
-    "category": "Circular",
-    "topic": "other",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/circualar-invitation-for-expression-of-interesteoi-student-a-a1bc9a394d.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/circualar-invitation-for-expression-of-interesteoi-student-a-a1bc9a394d.pdf",
-        "name": "Circualar -Invitation for Expression of Interest(EoI) - Student Associateship Program(SAP) 2026-27 (2026SEPFMTS00046209).pdf"
-      }
-    ],
-    "important": false,
-    "post": null
-  },
-  {
-    "id": 49236,
-    "title": "Instructions for filling the Remedial Exam Forms of Winter-2026 Examination Diploma in Engineering (DE) Sem 1 Remedial (For Bi-annual Students only)",
-    "date": "2026-09-25",
-    "postedAt": "2026-09-25T12:00:00+05:30",
-    "category": "Circular",
-    "topic": "exam-form",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20260925153345-73fb46a6c3.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20260925153345-73fb46a6c3.pdf",
-        "name": "20260925153345.pdf"
-      }
-    ],
-    "important": false,
-    "post": "/blog/gtu-winter-2026-exam-form-instructions.html"
-  },
-  {
-    "id": 49235,
-    "title": "Notification for Result Declaration of Bachelor of Business Administration Sem 04 (Regular) Recheck/Reassessment of Summer-2026 Examination.",
-    "date": "2026-09-25",
-    "postedAt": "2026-09-25T12:00:00+05:30",
-    "category": "Circular",
-    "topic": "result",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/bb-4-regular-recheck-reassessment-0bc7b0efe0.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/bb-4-regular-recheck-reassessment-0bc7b0efe0.pdf",
-        "name": "BB-4 (Regular) Recheck-Reassessment.pdf"
-      }
-    ],
-    "important": false,
-    "post": "/blog/gtu-recheck-result-summer-2026.html"
-  },
-  {
-    "id": 49234,
-    "title": "Notification for Result Declaration of Diploma in Engineering Sem 4 (Regular) Recheck/Reassessment of Summer-2026 Examination",
-    "date": "2026-09-25",
-    "postedAt": "2026-09-25T12:00:00+05:30",
-    "category": "Circular",
-    "topic": "result",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20260925194831-de30f6d940.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20260925194831-de30f6d940.pdf",
-        "name": "20260925194831.pdf"
-      }
-    ],
-    "important": false,
-    "post": "/blog/gtu-recheck-result-summer-2026.html"
-  },
-  {
-    "id": 49233,
-    "title": "Notification for Result Declaration of Diploma in Engineering Sem 4 (Remedial) Recheck/Reassessment of Summer-2026 Examination",
-    "date": "2026-09-25",
-    "postedAt": "2026-09-25T12:00:00+05:30",
-    "category": "Circular",
-    "topic": "result",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20260925194843-571ecd0836.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20260925194843-571ecd0836.pdf",
-        "name": "20260925194843.pdf"
-      }
-    ],
-    "important": false,
-    "post": "/blog/gtu-recheck-result-summer-2026.html"
-  },
-  {
-    "id": 49232,
-    "title": "PhD Notification No. 263/2026 for Pandya Ghanshyam Tansukhlal (209999903049)",
-    "date": "2026-09-25",
-    "postedAt": "2026-09-25T12:00:00+05:30",
-    "category": "PHD",
-    "topic": "noise",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Notification-%20G.%20T.%20Pandya_354963.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Notification-%20G.%20T.%20Pandya_354963.pdf",
-        "name": "PhD Notification No. 263/2026 for Pandya Ghanshyam Tansukhlal (209999903049)"
-      },
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Full%20Signed%20Thesis_432631.pdf",
-        "name": "Thesis"
-      },
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Synopsis_GTP_27%20May%202026_192311.pdf",
-        "name": "Synopsis"
-      }
-    ],
-    "important": false,
-    "post": null
-  },
-  {
-    "id": 49225,
-    "title": "Notification for result declaration of BE Minor Sem 6 (Remedial) Recheck/ Reassessment of Summer - 2026 Examination",
-    "date": "2026-09-25",
-    "postedAt": "2026-09-25T12:00:00+05:30",
-    "category": "Circular",
-    "topic": "result",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/2-mn-6-rem-963e33dd8d.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/2-mn-6-rem-963e33dd8d.pdf",
-        "name": "2_MN 6 rem.pdf"
       }
     ],
     "important": false,

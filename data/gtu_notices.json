@@ -1,5 +1,45 @@
 [
   {
+    "id": 79667,
+    "title": "Public Viva-Voce of Mehta Amiben Maheshbhai (199999913569) on 05/01/2027",
+    "rawTitle": "Public Viva-Voce of Mehta Amiben Maheshbhai (199999913569) on 05/01/2027",
+    "date": "2026-12-23",
+    "postedAt": "2026-12-23T12:00:00+05:30",
+    "category": "Circular",
+    "categoryId": 1,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-ami-mehta-087710a0e0.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-ami-mehta-087710a0e0.pdf",
+        "name": "Public Viva-Voce of Mehta Amiben Maheshbhai (199999913569) on 05/01/2027"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/0-abstract-of-the-thesis-ami-mehta-199999913569-aa8c0675c7.pdf",
+        "name": "Abstract"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false,
+      "eventDate": "2027-01-05"
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:79667",
+      "label": "Circular",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
     "id": 79666,
     "title": "Public Viva-Voce of Parmar Vijaykumar Gordhanbhai (179999912015) on 04/01/2027",
     "rawTitle": "Public Viva-Voce of Parmar Vijaykumar Gordhanbhai (179999912015) on 04/01/2027",

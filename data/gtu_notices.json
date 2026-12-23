@@ -1,5 +1,40 @@
 [
   {
+    "id": 79668,
+    "title": "Notification - Academic Council Member Nomination and Appointment, Dated: 23-12-2026.",
+    "rawTitle": "Notification - Academic Council Member Nomination and Appointment, Dated: 23-12-2026.",
+    "date": "2026-12-23",
+    "postedAt": "2026-12-23T12:00:00+05:30",
+    "category": "Academic",
+    "categoryId": 10,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-dr.-ramanjyot-shrivastava-5d5ffd0073.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-dr.-ramanjyot-shrivastava-5d5ffd0073.pdf",
+        "name": "Notification - Academic Council Member Nomination and Appointment, Dated: 23-12-2026."
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:79668",
+      "label": "Academic",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
     "id": 79667,
     "title": "Public Viva-Voce of Mehta Amiben Maheshbhai (199999913569) on 05/01/2027",
     "rawTitle": "Public Viva-Voce of Mehta Amiben Maheshbhai (199999913569) on 05/01/2027",

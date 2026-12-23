@@ -1,5 +1,22 @@
 [
   {
+    "id": 79668,
+    "title": "Notification - Academic Council Member Nomination and Appointment, Dated: 23-12-2026.",
+    "date": "2026-12-23",
+    "postedAt": "2026-12-23T12:00:00+05:30",
+    "category": "Academic",
+    "topic": "other",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-dr.-ramanjyot-shrivastava-5d5ffd0073.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-dr.-ramanjyot-shrivastava-5d5ffd0073.pdf",
+        "name": "Notification - Academic Council Member Nomination and Appointment, Dated: 23-12-2026."
+      }
+    ],
+    "important": false,
+    "post": null
+  },
+  {
     "id": 79667,
     "title": "Public Viva-Voce of Mehta Amiben Maheshbhai (199999913569) on 05/01/2027",
     "date": "2026-12-23",
@@ -7391,22 +7408,5 @@
     ],
     "important": false,
     "post": "/blog/gtu-recheck-result-summer-2026.html"
-  },
-  {
-    "id": 69240,
-    "title": "Pre-Submission Seminar of Solanki Jayrajsinh Balvantsinh (199999914529); Electrical Engineering Discipline) on 05/10/2026",
-    "date": "2026-09-30",
-    "postedAt": "2026-09-30T12:00:00+05:30",
-    "category": "PHD",
-    "topic": "noise",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Jayrajsinh%20Solanki_OS_845119.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Jayrajsinh%20Solanki_OS_845119.pdf",
-        "name": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Jayrajsinh%20Solanki_OS_845119.pdf"
-      }
-    ],
-    "important": false,
-    "post": null
   }
 ]

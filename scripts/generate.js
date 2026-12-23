@@ -5,6 +5,7 @@ const { renderSyllabusSection } = require('./lib/syllabus_render');
 const { renderSubjectEditorial } = require('./lib/subject_editorial');
 const { renderSubjectGuide } = require('./lib/subject_guide');
 const { renderBranchBlock, renderSemesterBlock } = require('./lib/rich_content');
+const { renderMissingBookActions } = require('./lib/material_availability');
 
 // Configuration
 const ROOT_DIR = path.join(__dirname, '..');
@@ -14,6 +15,7 @@ const TEMPLATE_FILE = path.join(PUBLIC_DIR, 'templates/base.html');
 const CANONICAL_MAP_FILE = path.join(ROOT_DIR, 'data/subject_canonicals.json');
 const DEFAULT_SITE_URL = 'https://khudkibook.in';
 const DEFAULT_AD_PUB_ID = 'ca-pub-4211827566541334';
+const CALENDAR_DATA_FILE = path.join(PUBLIC_DIR, 'data/gtu_academic_calendar.json');
 // Branch/semester hubs join the index once their curated rich-content block
 // clears the same word floor fix_indexing.js uses, so a rebuild and the
 // committed-tree pass agree on what is a search landing page.
@@ -29,6 +31,16 @@ function generateSite() {
     }
 
     const db = JSON.parse(fs.readFileSync(DATA_FILE, 'utf-8'));
+    // This source tree keeps Diploma, B.E. and M.E. material side by side.
+    // publishedDomains is the public release switch: it filters generated
+    // navigation/search data without deleting any source pages.
+    const publishedDomainIds = Array.isArray(db.config && db.config.publishedDomains)
+        ? new Set(db.config.publishedDomains.map(String))
+        : null;
+    const getDomainList = unv => {
+        const domains = unv.domains || [];
+        return publishedDomainIds ? domains.filter(d => publishedDomainIds.has(String(d.id))) : domains;
+    };
     const SITE_URL = (db.config && db.config.siteUrl) || DEFAULT_SITE_URL;
     const AD_PUB_ID = (db.config && db.config.adPubId) || DEFAULT_AD_PUB_ID;
     let subjectCanonicals = {};
@@ -63,9 +75,10 @@ function generateSite() {
     // URLs for identical content, which is what produced the AdSense
     // "low value content" finding. See scripts/dedupe_canonicals.js.
     const finish = (html, { indexable = true, canonicalUrl = null } = {}) => {
-        // A subject page is only indexable when it has a real textbook or
-        // reviewed editorial copy; the syllabus alone is not enough. This mirrors
-        // isLowValueSubjectPage() in scripts/lib/seo.js.
+        // Keep the generated pages, committed-tree pass, hosting filter and
+        // sitemap aligned on the shared substantive-material gate in seo.js.
+        // A missing book alone does not disqualify a page with useful papers or
+        // a multi-unit syllabus guide.
         const robots = (!indexable || isThinPlaceholder(html) || isLowValueSubjectPage(html)) ? ROBOTS_THIN : ROBOTS_DEFAULT;
         let out = html.replace(/<meta name="robots" content="[^"]*" \/>/i, `<meta name="robots" content="${robots}" />`);
         if (canonicalUrl) {
@@ -110,14 +123,14 @@ function generateSite() {
     function getBranchList(unv) {
         if (unv.domains && unv.domains.length > 0) {
             const list = [];
-            unv.domains.forEach(d => {
+            getDomainList(unv).forEach(d => {
                 (d.branches || []).forEach(b => {
                     list.push({ ...b, domainId: d.id, domainName: d.name, urlPrefix: d.urlPrefix || '' });
                 });
             });
             return list;
         }
-        return unv.branches || [];
+        return publishedDomainIds ? [] : (unv.branches || []);
     }
 
     // Short degree qualifier for a domain name, used to give each level of study
@@ -141,6 +154,294 @@ function generateSite() {
 
     // Default generic placeholder used when no real image exists
     const DEFAULT_COVER = 'https://chauhanpriyanshu001.github.io/pic.github.io/bg.webp';
+    let calendarData = null;
+    try {
+        if (fs.existsSync(CALENDAR_DATA_FILE)) {
+            calendarData = JSON.parse(fs.readFileSync(CALENDAR_DATA_FILE, 'utf-8'));
+        }
+    } catch (e) {
+        console.warn('Ignoring unreadable academic calendar data:', e.message);
+    }
+
+    const escapeCalendarHtml = value => String(value == null ? '' : value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+
+    const formatCalendarDate = value => {
+        const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value || ''));
+        if (!match) return 'Date announced';
+        const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
+        if (Number.isNaN(date.getTime())) return 'Date announced';
+        return date.toLocaleDateString('en-IN', { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' });
+    };
+
+    const calendarTypeMeta = type => {
+        switch (type) {
+            case 'term_start': return { label: 'Term starts', cls: 'term' };
+            case 'term_end': return { label: 'Term ends', cls: 'term' };
+            case 'exam_start': return { label: 'Exam window opens', cls: 'exam' };
+            case 'exam_end': return { label: 'Exams end', cls: 'exam' };
+            case 'result_tentative': return { label: 'Result (tentative)', cls: 'result' };
+            case 'holiday': return { label: 'Holiday', cls: 'holiday' };
+            default: return { label: 'Academic date', cls: 'academic' };
+        }
+    };
+
+    const calendarSemesterNumber = sem => {
+        const source = `${sem && sem.id ? sem.id : ''} ${sem && sem.name ? sem.name : ''}`;
+        const named = source.match(/(?:sem|semester|year)\s*[-_: ]*(\d+)/i);
+        const found = named ? named[1] : (String((sem && sem.id) || '').match(/(\d+)/) || [])[1];
+        return found ? Number(found) : null;
+    };
+
+    const calendarNoticeDate = notice => String((notice && (notice.date || notice.postedAt)) || '').slice(0, 10);
+
+    const latestCalendarFor = (domainId, semNumber) => {
+        if (!calendarData) return { notice: null, events: [], ay: '', term: '' };
+        const notices = calendarData.notices || calendarData.entries || [];
+        const events = calendarData.events || [];
+        const byNotice = new Map();
+
+        events.forEach(event => {
+            if (domainId && event.domainId !== domainId) return;
+            if (semNumber && Number(event.semester) !== semNumber) return;
+            if (!event.noticeId) return;
+            if (!byNotice.has(event.noticeId)) byNotice.set(event.noticeId, []);
+            byNotice.get(event.noticeId).push(event);
+        });
+
+        const noticeById = new Map(notices.map(notice => [notice.noticeId, notice]));
+        const compareNotices = (a, b) => {
+            const left = noticeById.get(a) || {};
+            const right = noticeById.get(b) || {};
+            return calendarNoticeDate(right).localeCompare(calendarNoticeDate(left)) || ((right.noticeId || 0) - (left.noticeId || 0));
+        };
+        const relevantNoticeIds = Array.from(byNotice.keys()).sort(compareNotices);
+        let notice = null;
+        let selected = [];
+
+        if (relevantNoticeIds.length) {
+            notice = noticeById.get(relevantNoticeIds[0]) || { noticeId: relevantNoticeIds[0] };
+            selected = byNotice.get(relevantNoticeIds[0]) || [];
+        } else {
+            notice = notices
+                .filter(item => item.kind === 'calendar' || String(item.categoryId) === '16')
+                .sort((a, b) => calendarNoticeDate(b).localeCompare(calendarNoticeDate(a)) || ((b.noticeId || 0) - (a.noticeId || 0)))[0] || notices[0] || null;
+        }
+
+        const seen = new Set();
+        const uniqueEvents = selected
+            .slice()
+            .sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')) || String(a.type || '').localeCompare(String(b.type || '')))
+            .filter(event => {
+                const key = [event.type, event.date, event.endDate, event.label].join('|');
+                if (seen.has(key)) return false;
+                seen.add(key);
+                return true;
+            });
+
+        return {
+            notice,
+            events: uniqueEvents,
+            ay: (notice && notice.ay) || (uniqueEvents[0] && uniqueEvents[0].ay) || '',
+            term: (notice && notice.term) || (uniqueEvents[0] && uniqueEvents[0].term) || ''
+        };
+    };
+
+    const renderCalendarMonth = events => {
+        const dated = events
+            .filter(event => /^\d{4}-\d{2}-\d{2}$/.test(String(event.date || '')))
+            .sort((a, b) => String(a.date).localeCompare(String(b.date)));
+        if (!dated.length) return '';
+
+        const todayIso = new Date().toISOString().slice(0, 10);
+        const focus = dated.find(event => String(event.date) >= todayIso) || dated[dated.length - 1];
+        const parts = focus.date.split('-');
+        const year = Number(parts[0]);
+        const month = Number(parts[1]);
+        const monthLabel = new Date(Date.UTC(year, month - 1, 1)).toLocaleDateString('en-IN', { timeZone: 'UTC', month: 'long', year: 'numeric' });
+        const leading = new Date(Date.UTC(year, month - 1, 1)).getUTCDay();
+        const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
+        let cells = '';
+
+        for (let i = 0; i < leading; i += 1) {
+            cells += '<div class="kb-cal-day kb-cal-day-empty" aria-hidden="true"></div>';
+        }
+        for (let day = 1; day <= daysInMonth; day += 1) {
+            const iso = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+            const dayEvents = events.filter(event => {
+                const start = String(event.date || '');
+                const end = String(event.endDate || start);
+                return start <= iso && iso <= end;
+            });
+            const dots = dayEvents.slice(0, 4).map(event => {
+                const meta = calendarTypeMeta(event.type);
+                return `<i class="kb-cal-dot kb-cal-dot-${meta.cls}" title="${escapeCalendarHtml(event.label)}"></i>`;
+            }).join('');
+            cells += `<div class="kb-cal-day${dayEvents.length ? ' kb-cal-day-has-event' : ''}${iso === todayIso ? ' kb-cal-day-today' : ''}"><span class="kb-cal-day-num">${day}</span>${dayEvents.length ? `<span class="kb-cal-dots">${dots}</span>` : ''}</div>`;
+        }
+
+        return `<div class="kb-cal-month"><div class="kb-cal-month-title"><i class="fas fa-calendar-alt"></i> ${escapeCalendarHtml(monthLabel)}</div><div class="kb-cal-weekdays" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div><div class="kb-cal-grid">${cells}</div></div>`;
+    };
+
+    const renderCalendarSummary = events => {
+        const find = type => events.find(event => event.type === type);
+        const cards = [
+            { icon: 'fa-play-circle', label: 'Term starts', event: find('term_start') },
+            { icon: 'fa-flag-checkered', label: 'Term ends', event: find('term_end') },
+            { icon: 'fa-file-signature', label: 'Exam window', event: find('exam_start') },
+            { icon: 'fa-clipboard-check', label: 'Tentative result', event: find('result_tentative') }
+        ].filter(card => card.event);
+
+        return cards.map(card => `<div class="kb-cal-mini"><span><i class="fas ${card.icon}"></i> ${card.label}</span><strong>${escapeCalendarHtml(formatCalendarDate(card.event.date))}</strong><small>${escapeCalendarHtml(card.event.label)}</small></div>`).join('');
+    };
+
+    const renderCalendarTimeline = events => {
+        if (!events.length) {
+            return '<div class="kb-cal-empty"><i class="fas fa-circle-info"></i> No dated rows for this semester were extracted from the latest available circular. Open the official PDF below for the complete table.</div>';
+        }
+        return `<ol class="kb-cal-events">${events.map(event => {
+            const meta = calendarTypeMeta(event.type);
+            const end = event.endDate && event.endDate !== event.date ? `<small>to ${escapeCalendarHtml(formatCalendarDate(event.endDate))}</small>` : '';
+            return `<li class="kb-cal-event"><div class="kb-cal-event-date"><time datetime="${escapeCalendarHtml(event.date)}">${escapeCalendarHtml(formatCalendarDate(event.date))}</time>${end}</div><div class="kb-cal-event-body"><strong>${escapeCalendarHtml(event.label || meta.label)}</strong><span class="kb-cal-pill kb-cal-pill-${meta.cls}">${meta.label}</span></div></li>`;
+        }).join('')}</ol>`;
+    };
+
+    const renderCalendarSchema = ({ branchName, semName, semUrl, context }) => {
+        const canonical = cleanUrl(semUrl, SITE_URL);
+        const schema = {
+            '@context': 'https://schema.org',
+            '@type': 'CollectionPage',
+            '@id': `${canonical}#academic-calendar`,
+            name: `GTU ${branchName} ${semName} Academic Calendar`,
+            url: canonical,
+            inLanguage: 'en-IN',
+            isPartOf: { '@type': 'WebSite', name: 'Khudkibook', url: SITE_URL },
+            dateModified: String((context.notice && context.notice.date) || ''),
+            about: `Latest GTU academic calendar dates for ${branchName} ${semName}`
+        };
+        return `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`;
+    };
+
+    const renderSemesterCalendar = ({ branch, branchName, branchDisplay, branchLevel, domainName, sem, semUrl }) => {
+        const semNumber = calendarSemesterNumber(sem);
+        const domainId = branch.domainId || '';
+        const context = latestCalendarFor(domainId, semNumber);
+        const events = context.events;
+        const query = new URLSearchParams();
+        if (domainId) query.set('course', domainId);
+        if (branch.id) query.set('branch', branch.id);
+        if (semNumber) query.set('sem', String(semNumber));
+        if (context.ay) query.set('ay', context.ay);
+        if (context.term) query.set('term', context.term);
+        const fullCalendarHref = `/academic-calendar?${query.toString()}`;
+        const pdfUrl = context.notice && context.notice.pdfUrl ? context.notice.pdfUrl : '';
+        const sessionLabel = [context.ay && `A.Y. ${context.ay}`, context.term && `${context.term[0].toUpperCase()}${context.term.slice(1)} Term`].filter(Boolean).join(' · ');
+        const sourceTitle = context.notice && context.notice.title ? context.notice.title : 'official GTU circular archive';
+        const sourceDate = calendarNoticeDate(context.notice) ? formatCalendarDate(calendarNoticeDate(context.notice)) : '';
+        const programmeLabel = branchLevel || domainName || 'GTU programme';
+        const summary = renderCalendarSummary(events);
+        const month = renderCalendarMonth(events);
+        const timeline = renderCalendarTimeline(events);
+        const sourceLink = pdfUrl
+            ? `<a href="${escapeCalendarHtml(pdfUrl)}" target="_blank" rel="noopener noreferrer">Official GTU circular <i class="fas fa-arrow-up-right-from-square"></i></a>`
+            : `<a href="${fullCalendarHref}">All GTU calendars <i class="fas fa-arrow-right"></i></a>`;
+
+        return {
+            html: `<section class="kb-sem-cal" id="academic-calendar" aria-labelledby="kb-sem-cal-title-${escapeCalendarHtml(sem.id)}">
+                <div class="kb-sem-cal-head">
+                    <div>
+                        <span class="kb-sem-cal-eyebrow"><i class="fas fa-calendar-check"></i> Latest GTU calendar</span>
+                        <h2 id="kb-sem-cal-title-${escapeCalendarHtml(sem.id)}">${escapeCalendarHtml(branchDisplay)} ${escapeCalendarHtml(sem.name)} Academic Calendar</h2>
+                        <p>Official term dates, exam windows and tentative result dates for ${escapeCalendarHtml(branchDisplay)} ${escapeCalendarHtml(sem.name)} students. GTU publishes programme-level circulars, so these dates apply to ${escapeCalendarHtml(programmeLabel)} and are shown here for this branch and semester.</p>
+                    </div>
+                    <div class="kb-sem-cal-badges">
+                        ${sessionLabel ? `<span class="kb-sem-cal-badge"><i class="fas fa-layer-group"></i> ${escapeCalendarHtml(sessionLabel)}</span>` : ''}
+                        ${sourceDate ? `<span class="kb-sem-cal-badge"><i class="fas fa-clock-rotate-left"></i> Updated ${escapeCalendarHtml(sourceDate)}</span>` : ''}
+                    </div>
+                </div>
+                ${summary ? `<div class="kb-sem-cal-summary">${summary}</div>` : ''}
+                <div class="kb-sem-cal-main">
+                    ${month || `<div class="kb-cal-empty"><i class="fas fa-circle-info"></i> The latest circular has no dated rows for this semester yet.</div>`}
+                    <div class="kb-cal-list">
+                        <h3><i class="fas fa-list-ul"></i> Dated events</h3>
+                        ${timeline}
+                        <div class="kb-cal-note">Holidays and special days are not separately listed in the parsed circulars; verify them in the official PDF before planning.</div>
+                    </div>
+                </div>
+                <div class="kb-sem-cal-foot">
+                    <span><i class="fas fa-file-pdf"></i> ${escapeCalendarHtml(sourceTitle)}</span>
+                    <div class="kb-sem-cal-links"><a href="${fullCalendarHref}">Open filtered calendar <i class="fas fa-arrow-right"></i></a>${sourceLink}</div>
+                </div>
+                ${renderExamTimetable(branch, sem, branchDisplay)}
+            </section>`,
+            schema: renderCalendarSchema({ branchName: branchDisplay, semName: sem.name, semUrl, context })
+        };
+    };
+
+    function renderExamTimetable(branch, sem, branchDisplay) {
+        const timetablePath = path.join(PUBLIC_DIR, 'data', 'gtu_exam_timetables.json');
+        let timetableData = { notices: [] };
+        if (fs.existsSync(timetablePath)) {
+            try { timetableData = JSON.parse(fs.readFileSync(timetablePath, 'utf-8')); } catch (_) {}
+        }
+
+        const level = String(branch.level || '').toUpperCase();
+        const programMap = {
+            DE: ['diploma engineering', 'diploma', 'd.e', 'de'],
+            BE: ['bachelor of engineering', 'b.e', 'be', 'degree engineering'],
+            ME: ['master of engineering', 'm.e', 'me']
+        };
+        const aliases = programMap[level] || [level.toLowerCase()];
+        const semNumber = String(sem.id || '').match(/(\d+)/)?.[1] || '';
+
+        const filtered = (timetableData.notices || [])
+            .filter(n => {
+                const p = String(n.program || '').toLowerCase();
+                const progOk = !level || aliases.some(a => p.includes(a)) || p === level.toLowerCase();
+                const semOk = !semNumber || String(n.semester || '') === semNumber;
+                return progOk && semOk;
+            })
+            .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+        if (!filtered.length) return '';
+
+        const rows = filtered.slice(0, 5).map(n => {
+            const date = n.date || '—';
+            const session = n.session || '—';
+            const year = (String(n.session || n.date || '').match(/\d{4}/) || ['—'])[0];
+            const title = n.title || 'Exam schedule notice';
+            const link = n.link || '#';
+            return `
+                <tr>
+                    <td>${session}</td>
+                    <td><a href="${link}" target="_blank" rel="noopener">${title}</a></td>
+                    <td>${date}</td>
+                    <td>${year}</td>
+                </tr>`;
+        }).join('');
+
+        return `
+        <div class="kb-sem-timetable">
+            <h3><i class="fas fa-clock"></i> Exam Timetable</h3>
+            <p class="kb-sem-timetable-note">Latest GTU exam schedule notices for ${branchDisplay} ${sem.name} (year/session shown where available).</p>
+            <table class="kb-table">
+                <thead>
+                    <tr>
+                        <th>Session</th>
+                        <th>Exam Details</th>
+                        <th>Notice Date</th>
+                        <th>Year</th>
+                    </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+            </table>
+            <p class="kb-sem-timetable-note smaller"><a href="/data/gtu_exam_timetables.json">View all exam timetable entries</a></p>
+        </div>`;
+    }
 
     // Deterministic cover gradient palette derived from a string seed
     function coverGradient(seed) {
@@ -351,6 +652,15 @@ function generateSite() {
 
                 const branchHome = branch.urlPrefix ? `/${branch.urlPrefix}/${branch.id}homepage.html` : `/${branch.id}homepage.html`;
                 const semUrl = `${SITE_URL}/${branch.urlPrefix ? branch.urlPrefix + '/' : ''}${branch.id}/${sem.id}/index.html`;
+                const semesterCalendar = renderSemesterCalendar({
+                    branch,
+                    branchName,
+                    branchDisplay,
+                    branchLevel,
+                    domainName: branch.domainName || '',
+                    sem,
+                    semUrl
+                });
 
                 // --- 1. Generate Semester Index Page ---
                 const semSubjects = (sem.subjects || []);
@@ -367,29 +677,52 @@ function generateSite() {
                     subjects: semSubjects.map(sub => ({ code: sub.code, name: sub.name, credit: sub.credit }))
                 });
 
+                const semSubjectsSorted = [...semSubjects].sort((a, b) => {
+                    const ya = String(a.effFrom || '').match(/\d{4}/);
+                    const yb = String(b.effFrom || '').match(/\d{4}/);
+                    const na = ya ? parseInt(ya[0], 10) : 0;
+                    const nb = yb ? parseInt(yb[0], 10) : 0;
+                    if (nb !== na) return nb - na;
+                    return String(a.code || '').localeCompare(String(b.code || ''));
+                });
+                const yearValues = [...new Set(semSubjectsSorted
+                    .map(s => (String(s.effFrom || '').match(/\d{4}/) || [])[0])
+                    .filter(Boolean))].sort((a,b) => Number(b) - Number(a));
+                const yearFilterHTML = yearValues.length ? `
+                        <div class="kb-yearbar" data-yearbar role="group" aria-label="Filter by effective year" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px;">
+                            <span style="font-size:.75rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;">Year</span>
+                            <button type="button" class="kb-ychip" data-year="" aria-pressed="true" style="padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:var(--accent);color:#fff;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;">All</button>
+                            ${yearValues.map(y => `<button type="button" class="kb-ychip" data-year="${y}" aria-pressed="false" style="padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--text-muted);font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;">${y}</button>`).join('')}
+                        </div>` : '';
+
                 let semesterContent = `
                     <div class="sydrp">
                         <div class="syhdd">
                             <span><i class="fas fa-book-open" style="color: var(--accent); margin-right: 8px;"></i> Official Syllabus & Subjects</span>
-                            <span style="font-size: 0.85rem; color: var(--text-muted);">${semSubjects.length} Subjects Included</span>
+                            <span style="font-size: 0.85rem; color: var(--text-muted);">${semSubjectsSorted.length} Subjects Included</span>
                         </div>
+                        ${yearFilterHTML}
                         <div class="kb-table-wrap">
-                            <table id="table">
+                            <table id="table" class="kb-subject-table">
                                 <thead>
                                     <tr>
                                         <th>Subject Code</th>
                                         <th>Subject Name</th>
+                                        <th>Effective From</th>
                                         <th>Credits</th>
                                         <th>Total Marks</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    ${semSubjects.map(sub => {
+                                    ${semSubjectsSorted.map(sub => {
                                         const subHref = `/${branch.urlPrefix ? branch.urlPrefix + '/' : ''}${branch.id}/${sem.id}/${sub.slug || sub.code}.html`;
+                                        const eff = sub.effFrom || '—';
+                                        const year = (String(sub.effFrom || '').match(/\d{4}/) || [''])[0];
                                         return `
-                                        <tr data-subject>
+                                        <tr data-subject data-year="${year}" data-eff="${eff}">
                                             <td><strong>${sub.code || 'N/A'}</strong></td>
                                             <td><a class="ssn" href="${subHref}">${sub.name}</a></td>
+                                            <td>${eff}</td>
                                             <td>${sub.credit || 4}</td>
                                             <td>${sub.marks || 100}</td>
                                         </tr>
@@ -399,15 +732,18 @@ function generateSite() {
                         </div>
                     </div>
 
+                    ${semesterCalendar.html}
+
                     ${inContentAdHTML}
 
                     <div style="width: 100%; max-width: 1100px; margin-top: 30px;">
                         <h2 class="kl789123" style="margin-bottom: 25px;"><i class="fas fa-layer-group" style="color: var(--accent); margin-right: 8px;"></i> Available Books & Materials</h2>
                         <div id="sem-cards" class="rec-grid">
-                            ${semSubjects.map(sub => {
+                            ${semSubjectsSorted.map(sub => {
                                 const subHref = `/${branch.urlPrefix ? branch.urlPrefix + '/' : ''}${branch.id}/${sem.id}/${sub.slug || sub.code}.html`;
+                                const year = (String(sub.effFrom || '').match(/\d{4}/) || [''])[0];
                                 return `
-                                <div class="sem-card">${renderBookCard(sub, subHref)}</div>
+                                <div class="sem-card" data-year="${year}">${renderBookCard(sub, subHref)}</div>
                             `;}).join('')}
                         </div>
                     </div>
@@ -455,17 +791,48 @@ function generateSite() {
                         : `${branchLevel} ${baseSemTitle}`)
                     : baseSemTitle;
 
+                const baseSemKeywords = sem.seo.keywords || `gtu ${branchName.toLowerCase()}, ${sem.name.toLowerCase()}, gtu diploma books, gtu old papers`;
+                const semKeywords = /academic calendar/i.test(baseSemKeywords)
+                    ? baseSemKeywords
+                    : `${baseSemKeywords}, gtu academic calendar, gtu ${branchDisplay.toLowerCase()} ${sem.name.toLowerCase()} dates`;
+                const baseSemDescription = sem.seo.description || `Download free study material for GTU ${branchName} ${sem.name}. Books, Notes, Papers, Solutions & More.`;
+                const shortCalendarDescription = `GTU ${branchDisplay} ${sem.name} books, syllabus and papers, plus the latest academic calendar dates and exam schedule.`;
+                const combinedSemDescription = `${baseSemDescription.replace(/\.\s*$/, '')}. ${shortCalendarDescription}`;
+                const semDescription = /academic calendar/i.test(baseSemDescription)
+                    ? baseSemDescription
+                    : (combinedSemDescription.length <= 180 ? combinedSemDescription : shortCalendarDescription);
+
                 let semRendered = template
                     .replace(/{{TITLE}}/g, semTitle)
-                    .replace(/{{KEYWORDS}}/g, sem.seo.keywords || `gtu ${branchName.toLowerCase()}, ${sem.name.toLowerCase()}, gtu diploma books, gtu old papers`)
-                    .replace(/{{DESCRIPTION}}/g, sem.seo.description || `Download free study material for GTU ${branchName} ${sem.name}. Books, Notes, Papers, Solutions & More.`)
+                    .replace(/{{KEYWORDS}}/g, semKeywords)
+                    .replace(/{{DESCRIPTION}}/g, semDescription)
                     .replace(/{{CANONICAL_URL}}/g, cleanUrl(semUrl, SITE_URL))
                     .replace(/{{OG_IMAGE}}/g, branch.image || DEFAULT_COVER)
-                    .replace(/{{SCHEMA_JSON}}/g, `<script type="application/ld+json">${JSON.stringify(semSchema)}</script><script type="application/ld+json">${JSON.stringify(semBreadcrumbJson)}</script>`)
+                    .replace(/{{SCHEMA_JSON}}/g, `<script type="application/ld+json">${JSON.stringify(semSchema)}</script><script type="application/ld+json">${JSON.stringify(semBreadcrumbJson)}</script>${semesterCalendar.schema}`)
                     .replace(/{{PAGE_HEADER}}/g, `GTU ${branchDisplay} - ${sem.name}`)
                     .replace(/{{BREADCRUMBS}}/g, semBreadcrumbs)
                     .replace(/{{CONTENT}}/g, semesterContent)
-                    .replace(/{{SCRIPTS}}/g, "");
+                    .replace(/{{SCRIPTS}}/g, `
+                            <script>
+                            (function(){
+                              var bar=document.querySelector('[data-yearbar]');
+                              if(!bar) return;
+                              var chips=[].slice.call(bar.querySelectorAll('[data-year]'));
+                              function apply(year){
+                                chips.forEach(function(c){
+                                  var on=(c.getAttribute('data-year')||'')===year;
+                                  c.setAttribute('aria-pressed', on ? 'true' : 'false');
+                                  c.style.background = on ? 'var(--accent)' : 'transparent';
+                                  c.style.color = on ? '#fff' : 'var(--text-muted)';
+                                });
+                                [].forEach.call(document.querySelectorAll('tr[data-subject][data-year], .sem-card[data-year]'), function(el){
+                                  var y=el.getAttribute('data-year')||'';
+                                  el.style.display = (!year || y===year) ? '' : 'none';
+                                });
+                              }
+                              chips.forEach(function(c){ c.addEventListener('click', function(){ apply(c.getAttribute('data-year')||''); }); });
+                            })();
+                            </script>`);
 
                 fs.writeFileSync(path.join(semDirPath, 'index.html'), finish(semRendered, {
                     indexable: visibleWordCount(semRendered) >= MIN_CATALOG_WORDS
@@ -515,8 +882,14 @@ function generateSite() {
                         </section>
                     `;
 
-// Group materials
-                const allMaterials = sub.materials || [];
+                // Group materials
+                const allMaterials = (sub.materials || []).slice().sort((a,b) => {
+                    const ya = String(a.year || a.effectiveFrom || '').match(/\d{4}/);
+                    const yb = String(b.year || b.effectiveFrom || '').match(/\d{4}/);
+                    const na = ya ? parseInt(ya[0],10) : 0;
+                    const nb = yb ? parseInt(yb[0],10) : 0;
+                    return nb - na;
+                });
                 const isGujMat = (m) => ((m.label || '').toLowerCase().includes('gujarati') || m.language === 'gujarati');
                 const isSyllabusRef = (m) => {
                     const lbl = (m.label || '').toLowerCase();
@@ -541,21 +914,40 @@ function generateSite() {
                     }
                     return [...byKey.values()];
                 };
-                const solutions = dedupeSolutions(allMaterials.filter(m => (m.type || '').toLowerCase() === 'solution' || m.solution === true));
+                const isSolutionMaterial = m => (m.type || '').toLowerCase() === 'solution' || m.solution === true;
+                const solutions = dedupeSolutions(allMaterials
+                    .filter(m => isSolutionMaterial(m) && /\/papers\/[^/]+\/[a-z0-9-]+\.(?:pdf|html)(?:[?#]|$)/i.test(String(m.link || '')))
+                    .map(m => ({
+                        ...m,
+                        label: m.reviewed === true
+                            ? `${m.label || 'Solved paper'} — verified model answer`
+                            : `${m.label || 'Solved paper'} — model answer`
+                    })));
                 const syllabusList = allMaterials.filter(m => (m.type || '').toLowerCase() === 'syllabus' || isSyllabusRef(m));
                 const syllabusMat = syllabusList.find(m => (m.type || '').toLowerCase() === 'syllabus') || syllabusList[0] || null;
-                const otherMats = allMaterials.filter(m => !engBooks.includes(m) && !gujBooks.includes(m) && !papers.includes(m) && !solutions.includes(m) && !syllabusList.includes(m));
+                const otherMats = allMaterials.filter(m => !engBooks.includes(m) && !gujBooks.includes(m) && !papers.includes(m) && !isSolutionMaterial(m) && !syllabusList.includes(m));
 
-                    // Reusable empty-state HTML shown inside modals with no material
-                    const modalEmptyState = (label) => `
+                    // Empty states should tell students exactly what is missing
+                    // and point to resources they can use now.
+                    const modalEmptyState = (label) => {
+                        const isPaperList = /paper/i.test(label);
+                        const heading = isPaperList
+                            ? 'No verified question papers are listed yet'
+                            : 'No verified English textbook is available yet';
+                        const message = isPaperList
+                            ? 'Check the official GTU question-paper archive for newly published papers. The course syllabus and any available study guide remain linked on this page.'
+                            : 'Use the course syllabus and available previous-year papers on this page to plan revision. You can also request a verified textbook link from the Khudkibook team.';
+                        const action = isPaperList
+                            ? '<a href="https://www.gtu.ac.in/student-corner/examination/question-paper-repository" target="_blank" rel="noopener noreferrer">Open GTU question-paper archive</a>'
+                            : renderMissingBookActions();
+                        return `
                         <div style="text-align:center; padding:30px 15px;">
-                            <i class="fas fa-clock" style="font-size:2.5rem; color:var(--accent); opacity:0.7; margin-bottom:12px; display:block;"></i>
-                            <h4 style="margin:0 0 8px; color:var(--text); font-size:1.1rem;">${label} Coming Soon</h4>
-                            <p style="color:var(--text-muted); font-size:0.9rem; margin:0 0 18px;">We are working hard to add this material. Stay tuned for updates!</p>
-                            <a href="https://www.instagram.com/khudkibook/" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:8px; padding:10px 22px; border-radius:10px; background:linear-gradient(135deg,#f43f5e,#ec4899); color:#fff; font-weight:700; font-size:0.95rem; text-decoration:none; transition:transform 0.2s,box-shadow 0.2s;">
-                                <i class="fab fa-instagram" style="font-size:1.15rem;"></i> Follow on Instagram for Updates
-                            </a>
+                            <i class="fas ${isPaperList ? 'fa-file-circle-question' : 'fa-book-open'}" style="font-size:2.2rem; color:var(--accent); opacity:0.8; margin-bottom:12px; display:block;"></i>
+                            <h4 style="margin:0 0 8px; color:var(--text); font-size:1.1rem;">${heading}</h4>
+                            <p style="color:var(--text-muted); font-size:0.9rem; margin:0 0 18px;">${message}</p>
+                            ${action}
                         </div>`;
+                    };
 
                     function solutionLink(link) {
                         const m = String(link || '').match(/\/papers\/([^/]+)\/([a-z0-9-]+)\.pdf/i);
@@ -647,6 +1039,7 @@ function generateSite() {
                             <div class="mc7913">
                                 <span class="mc718293">&times;</span>
                                 <h3><i class="fas fa-file-check" style="margin-right: 8px;"></i> Paper Solutions</h3>
+                                <p style="margin:0 0 12px;color:var(--text-muted);font-size:.84rem;line-height:1.55;">These independent model answers are study aids, not official GTU answer keys. Compare them with the original paper, current syllabus and your textbook.</p>
                                 <div class="yr-body">
                                     ${modalLinks(solutions, true)}
                                 </div>
@@ -673,7 +1066,7 @@ function generateSite() {
                     if (engBooks.length > 0) {
                         buttonsHTML += `<button class="mdbtn" data-modal-id="modal-book"><i class="fas fa-book"></i> ENG-Book</button>`;
                     } else {
-                        buttonsHTML += `<button class="mdbtn" data-modal-id="modal-book"><i class="fas fa-book"></i> Book (Soon)</button>`;
+                        buttonsHTML += `<button class="mdbtn" data-modal-id="modal-book"><i class="fas fa-book"></i> Book (Coming Soon)</button>`;
                     }
 
                     if (gujBooks.length > 0) {
@@ -687,7 +1080,7 @@ function generateSite() {
                     if (papers.length > 0) {
                         buttonsHTML += `<button class="mdbtn" data-modal-id="modal-papers"><i class="fas fa-file-alt"></i> Paper</button>`;
                     } else {
-                        buttonsHTML += `<button class="mdbtn" data-modal-id="modal-papers"><i class="fas fa-file-alt"></i> Paper (Soon)</button>`;
+                        buttonsHTML += `<button class="mdbtn" data-modal-id="modal-papers"><i class="fas fa-file-alt"></i> Papers (not listed)</button>`;
                     }
 
                     if (solutions.length > 0) {
@@ -712,6 +1105,7 @@ function generateSite() {
                                 <div class="badge-group">
                                     <span class="badge badge-accent">Code: ${sub.code || 'N/A'}</span>
                                     <span class="badge">Credits: ${sub.credit || 4}</span>
+                                    ${sub.effFrom ? `<span class="badge">From: ${sub.effFrom}</span>` : ''}
                                     <span class="badge">${sem.name}</span>
                                     <span class="badge">${branchDisplay}</span>
                                 </div>
@@ -731,6 +1125,7 @@ function generateSite() {
 
                                 ${renderSubjectEditorial(sub.code, { name: sub.name })}
                                 ${renderSyllabusSection(sub.code, { branch: branchDisplay, semester: sem.name, effFrom: sub.effFrom })}
+                                ${renderExamTimetable(branch, sem, branchDisplay)}
 
                                 <div class="kb-contribs-section" data-subject-contribs="${sub.code || ''}"></div>
 
@@ -901,14 +1296,17 @@ function generateSite() {
                     const solutionLinks = [];
                     const seenSolutions = new Set();
                     materials
-                        .filter(m => (m.type || '').toLowerCase() === 'solution' || m.solution === true)
+                        .filter(m => ((m.type || '').toLowerCase() === 'solution' || m.solution === true) && /\/papers\/[^/]+\/[a-z0-9-]+\.(?:pdf|html)(?:[?#]|$)/i.test(String(m.link || '')))
                         .forEach(m => {
                             const link = String(m.link || '');
                             const dedupeKey = link.split('?')[0];
                             if (!link || seenSolutions.has(dedupeKey)) return;
                             if (!/^(?:asset:|https?:\/\/)/i.test(link)) return;
                             seenSolutions.add(dedupeKey);
-                            solutionLinks.push(link, m.label || 'Solved Paper');
+                            const label = m.reviewed === true
+                                ? `${m.label || 'Solved Paper'} — verified model answer`
+                                : `${m.label || 'Solved Paper'} — model answer`;
+                            solutionLinks.push(link, label);
                         });
                     const syllabusMat = materials.find(m => (m.type || '').toLowerCase() === 'syllabus' && isCatalogLink(m.link));
                     const syllabusLink = syllabusMat ? syllabusMat.link : '#';
@@ -920,12 +1318,13 @@ function generateSite() {
 
                     if (solutionLinks.length) appSolutions[bookUrl] = solutionLinks;
 
-                    mainJsonData[branch.id].push({
+                    const mainEntry = {
                         bookName: sub.name,
                         bookCode: sub.code,
                         bookImage: sub.image || 'https://chauhanpriyanshu001.github.io/pic.github.io/bg.webp',
                         bookCredit: (sub.credit || 0).toString(),
                         sem: sem.id,
+                        effFrom: sub.effFrom || '',
                         bookLink: bookUrl,
                         booksLink: booksLink,
                         booksLinkLabels: booksLinkLabels,
@@ -933,7 +1332,9 @@ function generateSite() {
                         GujbooksLinkLabels: gujBooksLinkLabels,
                         bookPapers: bookPapers,
                         syllabus: syllabusLink
-                    });
+                    };
+                    if (solutionLinks.length) mainEntry.solutions = solutionLinks;
+                    mainJsonData[branch.id].push(mainEntry);
                 });
             });
         });
@@ -973,7 +1374,7 @@ function generateSite() {
 
     const branchesData = {
         config: db.config || {},
-        domains: db.universities.flatMap(unv => (unv.domains || []).map(dom => {
+        domains: db.universities.flatMap(unv => getDomainList(unv).map(dom => {
             const domUrlPrefix = dom.urlPrefix || '';
             const domPrefix = domUrlPrefix ? `/${domUrlPrefix}` : '';
             const branches = sortBranchesPriority((dom.branches || []).map(branch => {
@@ -1002,7 +1403,7 @@ function generateSite() {
             id: unv.id,
             name: unv.name,
             shortName: unv.shortName || '',
-            domains: (unv.domains || []).map(dom => {
+            domains: getDomainList(unv).map(dom => {
                 const domUrlPrefix = dom.urlPrefix || '';
                 const domPrefix = domUrlPrefix ? `/${domUrlPrefix}` : '';
                 const branches = sortBranchesPriority((dom.branches || []).map(branch => {
@@ -1115,13 +1516,19 @@ function generateSite() {
         });
     });
     searchIndex.push({
-      name: 'GTU Paper Solutions',
+      name: 'GTU Academic Calendar',
       code: '',
-      branch: 'Paper Solutions',
-      sem: 'Solved previous year papers',
-      url: '/paper-solutions',
+      branch: 'GTU Updates',
+      sem: 'Term dates, exam schedule and results',
+      url: '/academic-calendar',
       color: '#CD5D33'
     });
+    const publishedCourseCodes = new Set();
+    db.universities.forEach(unv => getBranchList(unv).forEach(branch =>
+        (branch.semesters || []).forEach(sem => (sem.subjects || []).forEach(sub => {
+            if (sub.code) publishedCourseCodes.add(String(sub.code));
+        }))));
+    let reviewedSolutionCount = 0;
     const papersRoot = path.join(ROOT_DIR, 'data', 'ai_papers');
     try {
       for (const code of fs.readdirSync(papersRoot)) {
@@ -1131,6 +1538,9 @@ function generateSite() {
           const sidecarPath = path.join(codeDir, paperId, 'paper.json');
           if (!fs.existsSync(sidecarPath)) continue;
           const sidecar = JSON.parse(fs.readFileSync(sidecarPath, 'utf-8'));
+          if (publishedDomainIds && !publishedCourseCodes.has(String(code))) continue;
+          if (sidecar.reviewed !== true) continue;
+          reviewedSolutionCount++;
           searchIndex.push({
             name: `${sidecar.subject || code} — ${sidecar.label || paperId} (Solved)`,
             code: code,
@@ -1144,6 +1554,10 @@ function generateSite() {
     } catch (e) {
       console.warn('Could not index paper solutions for site search:', e.message);
     }
+    if (reviewedSolutionCount) searchIndex.push({
+      name: 'GTU Diploma Paper Solutions', code: '', branch: 'Paper Solutions',
+      sem: 'Reviewed previous-year paper solutions', url: '/paper-solutions', color: '#CD5D33'
+    });
     fs.writeFileSync(path.join(PUBLIC_DIR, 'search-index.json'), JSON.stringify(searchIndex));
     console.log(`Generated search-index.json with ${searchIndex.length} entries for site search!`);
 

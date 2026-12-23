@@ -29,6 +29,26 @@ const fs = require('fs');
 const path = require('path');
 const { fetchCirculars, enrich, isTransientError } = require('./gtu_source');
 const blogGen = require('./blog_gen');
+let _calendarBuilder = null;
+function getCalendarBuilder() {
+    if (!_calendarBuilder) _calendarBuilder = require('./academic_calendar');
+    return _calendarBuilder;
+}
+
+async function rebuildAcademicCalendar(opts = {}) {
+    const log = opts.log || (() => {});
+    try {
+        const cal = await getCalendarBuilder().buildCalendar({
+            log,
+            limit: opts.limit || 60,
+            force: !!opts.force,
+            dryRun: !!opts.dryRun
+        });
+        return { calendar: cal, written: (cal.written || []).slice() };
+    } catch (e) {
+        return { calendarError: String(e && e.message || e) };
+    }
+}
 
 // KB_ROOT lets the test harness point the whole pipeline at a temp directory.
 const ROOT = process.env.KB_ROOT || path.join(__dirname, '../..');
@@ -256,6 +276,26 @@ function toPublicNotice(n) {
     };
 }
 
+// This Hosting target currently serves GTU Diploma Engineering only. Keep the
+// full circular archive for monitoring, but publish only notices whose title
+// explicitly identifies a Diploma programme.
+function isDiplomaNotice(n) {
+    const title = String(n && (n.title || n.rawTitle) || '');
+    return /\bdiploma\s+(?:in\s+)?(?:engineering|architecture|vocation)\b/i.test(title) ||
+        /\bDiploma of Vocation\b/i.test(title);
+}
+
+function diplomaOnlyGroup(group) {
+    const members = (group.members || []).filter(isDiplomaNotice);
+    if (!members.length) return null;
+    return {
+        ...group,
+        members,
+        coverage: blogGen.summariseCoverage(members),
+        latestDate: members.reduce((latest, n) => String(n.date || '') > latest ? String(n.date || '') : latest, '')
+    };
+}
+
 const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 function escHtml(s) {
@@ -378,7 +418,12 @@ async function runOnce(opts = {}) {
     if (!fs.existsSync(STATE_FILE) && !opts.force) {
         log('[watch] no state file — seeding from the GTU feed without publishing');
         const seed = await backfill(pages * 50, { log, dryRun: opts.dryRun });
-        return { ok: true, seeded: true, ...seed, published: [], postsPublished: [], postsRefreshed: [], written: [], skipped: [] };
+        const cal = await rebuildAcademicCalendar({ log, limit: 60, force: true, dryRun: opts.dryRun });
+        const result = { ok: true, seeded: true, ...seed, published: [], postsPublished: [], postsRefreshed: [], written: seed.written || [], skipped: [] };
+        if (cal.calendar) result.calendar = cal.calendar;
+        if (cal.calendarError) result.calendarError = cal.calendarError;
+        if (cal.written) result.written.push(...cal.written);
+        return result;
     }
 
     const state = loadState();
@@ -402,7 +447,24 @@ async function runOnce(opts = {}) {
     // last time round.
     const groups = blogGen.buildGroups(enriched);
     blogGen.expandGroups(groups, archiveBefore);
-    const newsworthy = groups.filter(g => g.newsworthy);
+    const newsworthy = groups.filter(g => g.newsworthy).map((group) => {
+    const members = group.members.map(n => {
+        const facts = n.facts || {};
+        return {
+            ...n,
+            facts: {
+                ...facts,
+                program: facts.program || n.topic && n.topic.program,
+                semester: facts.semester || n.topic && n.topic.semester,
+                session: facts.session || n.topic && n.topic.session
+            }
+        };
+    });
+    return {
+        ...group,
+        members
+    };
+}).filter(Boolean);
     log(`[watch] ${fresh.length} new notice(s), ${groups.length} topic(s), ${newsworthy.length} newsworthy`);
 
     const result = {
@@ -441,6 +503,29 @@ async function runOnce(opts = {}) {
     const archive = archiveMerge(archiveBefore, enriched);
     writeJSON(ARCHIVE_FILE, archive);
     result.written.push(path.relative(ROOT, ARCHIVE_FILE));
+
+    // ---- 1b. Academic calendar (from official GTU calendar circulars) -------
+    // Refresh on explicit force or when this poll sees a calendar notice; otherwise
+    // still do a cheap rebuild so live category-feed changes (and archive misses)
+    // are picked up without waiting for the general circular feed.
+    const hasCalendarChange = opts.force || fresh.some(n => {
+        const t = (n && n.topic && n.topic.type) || n.topic || '';
+        const title = String((n && (n.title || n.rawTitle)) || '').toLowerCase();
+        const cat = String(n && n.categoryId || '');
+        return cat === '16' || t === 'academic-calendar' || /\bacademic\s+calendar\b/.test(title);
+    });
+    if (!opts.dryRun) {
+        const cal = await rebuildAcademicCalendar({ log, limit: 60, force: !!opts.force || hasCalendarChange, dryRun: false });
+        if (cal.calendar) result.calendar = cal.calendar;
+        if (cal.calendarError) {
+            result.calendarError = cal.calendarError;
+            log(`[watch] calendar build failed (non-fatal): ${result.calendarError}`);
+        }
+        if (cal.written) result.written.push(...cal.written);
+        if (hasCalendarChange && cal.calendar && cal.calendar.changed) log('[watch] academic calendar dataset updated');
+    } else if (hasCalendarChange) {
+        result.calendar = { dryRun: true, reason: 'calendar change detected' };
+    }
 
     // ---- 2. Publish blog posts for newsworthy topics -----------------------
     // Newest / highest priority first, and capped per run so one busy afternoon
@@ -539,6 +624,39 @@ async function runOnce(opts = {}) {
     writeJSON(PUBLIC_NOTICES, publicNotices);
     result.written.push(path.relative(ROOT, PUBLIC_NOTICES));
 
+    // ---- 3b. Exam timetable JSON -----------------------------------------
+    // Extract exam schedule notices and build structured timetable data
+    const examNotices = archive.filter(n => {
+        const topic = n.topic || {};
+        return topic.type === 'exam-schedule' || /time table|exam schedule|seating arrangement|hall ticket/i.test(n.rawTitle || n.title || '');
+    });
+
+    const timetableData = {
+        version: '1.0',
+        generatedAt: new Date().toISOString(),
+        source: 'gtu.ac.in circulars',
+        notices: examNotices.map(n => ({
+            id: n.id,
+            title: n.title,
+            date: n.date,
+            session: (n.facts && n.facts.session) || '',
+            program: (n.facts && n.facts.program) || '',
+            semester: (n.facts && n.facts.semester) || '',
+            link: n.link || n.sourcePage || '',
+            documents: n.documents || []
+        })),
+        totalExamNotices: examNotices.length
+    };
+
+    const TIMETABLE_FILE = path.join(DATA_DIR, 'gtu_exam_timetables.json');
+    const PUBLIC_TIMETABLE_FILE = path.join(PUBLIC_DIR, 'data', 'gtu_exam_timetables.json');
+    fs.mkdirSync(path.dirname(TIMETABLE_FILE), { recursive: true });
+    fs.writeFileSync(TIMETABLE_FILE, JSON.stringify(timetableData, null, 2));
+    fs.mkdirSync(path.dirname(PUBLIC_TIMETABLE_FILE), { recursive: true });
+    fs.writeFileSync(PUBLIC_TIMETABLE_FILE, JSON.stringify(timetableData, null, 2));
+    result.written.push(path.relative(ROOT, TIMETABLE_FILE));
+    result.written.push(path.relative(ROOT, PUBLIC_TIMETABLE_FILE));
+
     // ---- 4. RSS ------------------------------------------------------------
     fs.writeFileSync(RSS_FILE, buildRss(publicNotices));
     result.written.push(path.relative(ROOT, RSS_FILE));
@@ -551,7 +669,7 @@ async function runOnce(opts = {}) {
 
     // ---- 5. Category list (used by the notices page filter) ---------------
     const catMap = new Map();
-    for (const n of archive) {
+    for (const n of publicNotices) {
         if (!n.category) continue;
         if (!catMap.has(n.category)) catMap.set(n.category, { name: n.category, count: 0 });
         catMap.get(n.category).count++;
@@ -677,7 +795,9 @@ async function rebuildPosts({ log = () => {}, dryRun = false } = {}) {
     // Restrict to slugs that are already published, so a template change can
     // never bring a suppressed or history topic back to life.
     const wanted = new Set(posts.map(p => p.slug));
-    const groups = blogGen.buildGroups(archive).filter(g => wanted.has(g.slug));
+    const groups = blogGen.buildGroups(archive)
+        .filter(g => wanted.has(g.slug))
+        .filter(Boolean);
 
     const result = { ok: true, rebuilt: [], written: [], skipped: [] };
     for (const g of groups) {

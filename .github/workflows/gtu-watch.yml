@@ -1,9 +1,7 @@
 name: GTU Watch
 
 # Polls the official GTU circular feed every 15 minutes and publishes anything new
-# to the site: a notice entry, a refreshed blog post, the RSS feed and the
-# sitemap. Nothing is committed and nothing is deployed on a run that finds
-# nothing new, so a quiet day costs one API call and one no-op commit check.
+# to the site. Deploys use a freshly generated build (no stale .firebase-hosting).
 
 on:
   schedule:
@@ -42,7 +40,7 @@ jobs:
     # chauhanpriyanshu001) and such a check silently skipped every run.
     if: github.event.repository.fork == false
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
 
     steps:
       - name: Check out repository
@@ -123,7 +121,16 @@ jobs:
           fi
           echo "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/firebase-sa.json"
           export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/firebase-sa.json"
+          npm ci --no-audit --no-fund
           npm install --no-save --no-audit --no-fund firebase-tools@13
+          # Rebuild pages from source so deploy uses latest generator/templates (not stale hosted HTML).
+          node scripts/generate.js
+          node scripts/gen_sitemap.js
+          # public/papers is generated locally and gitignored; pull the live paper
+          # index + files back so this repo-checkout deploy doesn't wipe them.
+          node scripts/restore_hosted_assets.js
+          # Filter low-value/noindex pages and remove links to them before upload.
+          node scripts/build_hosting_public.js
           npx firebase deploy --only hosting:main --project khudkibook-7c412 --non-interactive
 
       - name: Queue app notifications for new GTU posts

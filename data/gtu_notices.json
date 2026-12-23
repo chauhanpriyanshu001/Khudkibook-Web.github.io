@@ -1,5 +1,80 @@
 [
   {
+    "id": 79666,
+    "title": "Public Viva-Voce of Parmar Vijaykumar Gordhanbhai (179999912015) on 04/01/2027",
+    "rawTitle": "Public Viva-Voce of Parmar Vijaykumar Gordhanbhai (179999912015) on 04/01/2027",
+    "date": "2026-12-23",
+    "postedAt": "2026-12-23T12:00:00+05:30",
+    "category": "Circular",
+    "categoryId": 1,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-vijay-parmar-7d9674b817.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-vijay-parmar-7d9674b817.pdf",
+        "name": "Public Viva-Voce of Parmar Vijaykumar Gordhanbhai (179999912015) on 04/01/2027"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/0-abstract-1-627e31d03d.pdf",
+        "name": "Abstract"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false,
+      "eventDate": "2027-01-04"
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:79666",
+      "label": "Circular",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
+    "id": 79665,
+    "title": "Pre-Submission Seminar of Chauhan Nirav Jashvantkumar (Enrollment No. : 229999915001; Electronics and Communication Engineering Discipline)",
+    "rawTitle": "Pre-Submission Seminar of Chauhan Nirav Jashvantkumar (Enrollment No.: 229999915001; Electronics and Communication Engineering Discipline)",
+    "date": "2026-12-23",
+    "postedAt": "2026-12-23T12:00:00+05:30",
+    "category": "PHD",
+    "categoryId": 3,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/chauhan-nirav-jashvantkumar-os-2d287b588c.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/chauhan-nirav-jashvantkumar-os-2d287b588c.pdf",
+        "name": "Pre-Submission Seminar of Chauhan Nirav Jashvantkumar (Enrollment No.: 229999915001; Electronics and Communication Engineering Discipline)"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "noise",
+      "key": "noise:phd",
+      "label": "PHD",
+      "newsworthy": false,
+      "priority": 0
+    }
+  },
+  {
     "id": 79663,
     "title": "Notification for Result Declaration of M. PHARM Semester 4 (Remedial) Winter - 2026 Examination",
     "rawTitle": "Notification for Result Declaration of M.PHARM Semester - 4 (Remedial) Winter - 2026 Examination",

@@ -1,5 +1,77 @@
 [
   {
+    "id": 79676,
+    "title": "List of MOOCs for Master of Engineering Even Term (January- 2027)_Part 1",
+    "rawTitle": "List of MOOCs for Master of Engineering Even Term (January- 2027)_Part 1",
+    "date": "2026-12-24",
+    "postedAt": "2026-12-24T12:00:00+05:30",
+    "category": "List of MOOCs Offered",
+    "categoryId": 28,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/moocs-even-term-january-2027-me-part-1-ce1a7a31a5.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/moocs-even-term-january-2027-me-part-1-ce1a7a31a5.pdf",
+        "name": "List of MOOCs for Master of Engineering Even Term (January- 2027)_Part 1"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "program": "Master of Engineering",
+      "programShort": "ME",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:79676",
+      "label": "List of MOOCs Offered",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
+    "id": 79675,
+    "title": "Pre-Submission Seminar of Sharma Preeti Govind (Enrollment No. : 229999913032; Computer/It Engineering Discipline)",
+    "rawTitle": "Pre-Submission Seminar of Sharma Preeti Govind (Enrollment No.: 229999913032; Computer/It Engineering Discipline)",
+    "date": "2026-12-24",
+    "postedAt": "2026-12-24T12:00:00+05:30",
+    "category": "PHD",
+    "categoryId": 3,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/sharma-preeti-govid-os-96a5cb92d1.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/sharma-preeti-govid-os-96a5cb92d1.pdf",
+        "name": "Pre-Submission Seminar of Sharma Preeti Govind (Enrollment No.: 229999913032; Computer/It Engineering Discipline)"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "noise",
+      "key": "noise:phd",
+      "label": "PHD",
+      "newsworthy": false,
+      "priority": 0
+    }
+  },
+  {
     "id": 79674,
     "title": "Declaration of Branches Offering MOPEC for Bachelor of Engineering - Semester 6 w. e. f. A. Y. 2026-27",
     "rawTitle": "Declaration of Branches Offering MOPEC for Bachelor of Engineering - Semester 6 w.e.f. A.Y.2026-27",

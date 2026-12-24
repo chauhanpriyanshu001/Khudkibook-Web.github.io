@@ -1,5 +1,39 @@
 [
   {
+    "id": 79676,
+    "title": "List of MOOCs for Master of Engineering Even Term (January- 2027)_Part 1",
+    "date": "2026-12-24",
+    "postedAt": "2026-12-24T12:00:00+05:30",
+    "category": "List of MOOCs Offered",
+    "topic": "other",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/moocs-even-term-january-2027-me-part-1-ce1a7a31a5.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/moocs-even-term-january-2027-me-part-1-ce1a7a31a5.pdf",
+        "name": "List of MOOCs for Master of Engineering Even Term (January- 2027)_Part 1"
+      }
+    ],
+    "important": false,
+    "post": null
+  },
+  {
+    "id": 79675,
+    "title": "Pre-Submission Seminar of Sharma Preeti Govind (Enrollment No. : 229999913032; Computer/It Engineering Discipline)",
+    "date": "2026-12-24",
+    "postedAt": "2026-12-24T12:00:00+05:30",
+    "category": "PHD",
+    "topic": "noise",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/sharma-preeti-govid-os-96a5cb92d1.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/sharma-preeti-govid-os-96a5cb92d1.pdf",
+        "name": "Pre-Submission Seminar of Sharma Preeti Govind (Enrollment No.: 229999913032; Computer/It Engineering Discipline)"
+      }
+    ],
+    "important": false,
+    "post": null
+  },
+  {
     "id": 79674,
     "title": "Declaration of Branches Offering MOPEC for Bachelor of Engineering - Semester 6 w. e. f. A. Y. 2026-27",
     "date": "2026-12-24",
@@ -7350,39 +7384,5 @@
     ],
     "important": false,
     "post": "/blog/gtu-recheck-result-summer-2026.html"
-  },
-  {
-    "id": 69252,
-    "title": "Notification for Result Declaration of Bachelor of Business Administration Sem 03 (Remedial) Recheck/Reassessment of Summer-2026 Examination.",
-    "date": "2026-10-01",
-    "postedAt": "2026-10-01T12:00:00+05:30",
-    "category": "Exam",
-    "topic": "result",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/bb-3-remedial-recheck-reassessment-8f9a96d9f9.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/bb-3-remedial-recheck-reassessment-8f9a96d9f9.pdf",
-        "name": "BB-3 (Remedial) Recheck-Reassessment.pdf"
-      }
-    ],
-    "important": false,
-    "post": "/blog/gtu-recheck-result-summer-2026.html"
-  },
-  {
-    "id": 69251,
-    "title": "Pre-Submission Seminar of Nisha Harendra Khobragade (229999901022); Pharmacy Discipline) on 05/10/2026",
-    "date": "2026-10-01",
-    "postedAt": "2026-10-01T12:00:00+05:30",
-    "category": "PHD",
-    "topic": "noise",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Nisha%20Khobragade_OS_428933.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Nisha%20Khobragade_OS_428933.pdf",
-        "name": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Nisha%20Khobragade_OS_428933.pdf"
-      }
-    ],
-    "important": false,
-    "post": null
   }
 ]

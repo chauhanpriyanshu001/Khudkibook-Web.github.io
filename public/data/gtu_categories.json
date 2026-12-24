@@ -5,7 +5,7 @@
   },
   {
     "name": "PHD",
-    "count": 162
+    "count": 163
   },
   {
     "name": "Circular",
@@ -50,6 +50,10 @@
   {
     "name": "Institute Transfer",
     "count": 2
+  },
+  {
+    "name": "List of MOOCs Offered",
+    "count": 1
   },
   {
     "name": "Institute Offered Minor / Hons. Programs",

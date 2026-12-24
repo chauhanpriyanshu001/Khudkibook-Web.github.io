@@ -1,5 +1,46 @@
 [
   {
+    "id": 79674,
+    "title": "Declaration of Branches Offering MOPEC for Bachelor of Engineering - Semester 6 w. e. f. A. Y. 2026-27",
+    "rawTitle": "Declaration of Branches Offering MOPEC for Bachelor of Engineering - Semester 6 w.e.f. A.Y.2026-27",
+    "date": "2026-12-24",
+    "postedAt": "2026-12-24T12:00:00+05:30",
+    "category": "Academic",
+    "categoryId": 10,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/be-mopec-sem-6-9efde158b7.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/be-mopec-sem-6-9efde158b7.pdf",
+        "name": "Declaration of Branches Offering MOPEC for Bachelor of Engineering - Semester 6 w.e.f. A.Y.2026-27"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "academicYear": "2026-2027",
+      "academicYearSlug": "2026-2027",
+      "semester": 6,
+      "program": "Bachelor of Engineering",
+      "programShort": "BE",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false,
+      "resultKind": "main"
+    },
+    "topic": {
+      "type": "result",
+      "key": "result:unspecified:main",
+      "label": "Result declared — current session",
+      "newsworthy": true,
+      "priority": 11
+    }
+  },
+  {
     "id": 79673,
     "title": "Implementation of Carryover Provision for Existing B. Pharm. Students Admitted up to the A. Y. 2025–2026.",
     "rawTitle": "Implementation of Carryover Provision for Existing B. Pharm. Students Admitted up to the A.Y. 2025–2026.",

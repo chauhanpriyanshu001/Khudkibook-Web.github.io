@@ -273,10 +273,13 @@
       79602,
       79539,
       79654,
-      79663
+      79663,
+      79691,
+      79690,
+      79689
     ],
     "firstSeen": "2026-12-12T16:31:28.984Z",
-    "lastPublished": "2026-12-22T12:31:47.799Z"
+    "lastPublished": "2026-12-26T14:15:57.425Z"
   },
   "academic-calendar:2026-2027": {
     "key": "academic-calendar:2026-2027",
@@ -299,10 +302,11 @@
     "title": "GTU Winter 2026 Result Declared: How To Check Scorecard & Re-Check",
     "noticeIds": [
       79653,
-      79662
+      79662,
+      79688
     ],
     "firstSeen": "2026-12-19T12:16:31.556Z",
-    "lastPublished": "2026-12-22T12:31:47.797Z"
+    "lastPublished": "2026-12-26T14:15:57.423Z"
   },
   "result:unspecified:main": {
     "key": "result:unspecified:main",

@@ -1,5 +1,22 @@
 [
   {
+    "id": 79681,
+    "title": "Instruction for the change in Dissertation title/guide names of M. pharm Sem III & IV (Regular/Remedial) After Winter-2026 Exam",
+    "date": "2026-12-26",
+    "postedAt": "2026-12-26T12:00:00+05:30",
+    "category": "Exam",
+    "topic": "other",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/img-20261226-0001-3c09ee765f.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/img-20261226-0001-3c09ee765f.pdf",
+        "name": "Instruction for the change in Dissertation title/guide names of M.pharm Sem-III & IV (Regular/Remedial) After Winter-2026 Exam"
+      }
+    ],
+    "important": false,
+    "post": null
+  },
+  {
     "id": 79680,
     "title": "Public Viva-Voce of Halani Swati Hiteshbhai (209999903029) on 08/01/2027",
     "date": "2026-12-26",
@@ -7367,30 +7384,5 @@
     ],
     "important": false,
     "post": "/blog/gtu-recheck-result-summer-2026.html"
-  },
-  {
-    "id": 69256,
-    "title": "Invite Application for Full-Time Post-Doctoral Fellow under AICTE Post-Doctoral Fellowship",
-    "date": "2026-10-01",
-    "postedAt": "2026-10-01T12:00:00+05:30",
-    "category": "Circular",
-    "topic": "other",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Advertisement_Application_AICTE_Post-Doctoral_Fellowship_984998.jpeg",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Advertisement_Application_AICTE_Post-Doctoral_Fellowship_984998.jpeg",
-        "name": "Invite Application for Full-Time Post-Doctoral Fellow under AICTE Post-Doctoral Fellowship"
-      },
-      {
-        "url": "https://forms.gle/PxYJapuyybhuSbVE6",
-        "name": "Registration Link: https://forms.gle/PxYJapuyybhuSbVE6"
-      },
-      {
-        "url": "https://pdf.aicte.gov.in/assets/home_page_documents/AICTE_PDF_scheme_Guidelines.pdf",
-        "name": "AICTE Post-Doctoral Fellowship Guideline"
-      }
-    ],
-    "important": false,
-    "post": null
   }
 ]

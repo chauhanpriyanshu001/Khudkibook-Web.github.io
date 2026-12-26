@@ -1,5 +1,47 @@
 [
   {
+    "id": 79680,
+    "title": "Public Viva-Voce of Halani Swati Hiteshbhai (209999903029) on 08/01/2027",
+    "date": "2026-12-26",
+    "postedAt": "2026-12-26T12:00:00+05:30",
+    "category": "Circular",
+    "topic": "other",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-swati-halani-ec7e8ac790.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-swati-halani-ec7e8ac790.pdf",
+        "name": "Public Viva-Voce of Halani Swati Hiteshbhai (209999903029) on 08/01/2027"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/0-format-abstract-of-the-thesisfinal...-e2b81a9108.pdf",
+        "name": "Abstract"
+      }
+    ],
+    "important": false,
+    "post": null
+  },
+  {
+    "id": 79679,
+    "title": "Public Viva-Voce of Dhudashia Komal Rajendrakumar (209999901033) on 07/01/2027",
+    "date": "2026-12-26",
+    "postedAt": "2026-12-26T12:00:00+05:30",
+    "category": "Circular",
+    "topic": "other",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-komal-dhudashia-6dc41bf74a.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-komal-dhudashia-6dc41bf74a.pdf",
+        "name": "Public Viva-Voce of Dhudashia Komal Rajendrakumar (209999901033) on 07/01/2027"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/0-abstract-of-the-thesis-komalrd-a6bbf813e8.pdf",
+        "name": "Abstract"
+      }
+    ],
+    "important": false,
+    "post": null
+  },
+  {
     "id": 79677,
     "title": "Pre-Submission Seminar of Prajapati Parthkumar Laxmanbhai (Enrollment No. : 221459910003; Biotechnology Discipline)",
     "date": "2026-12-24",
@@ -7350,39 +7392,5 @@
     ],
     "important": false,
     "post": null
-  },
-  {
-    "id": 69255,
-    "title": "Notification for Result Declaration of Master of Pharmacy Semester 1 (Remedial) Recheck/Reassessment Summer 2026 Examination",
-    "date": "2026-10-01",
-    "postedAt": "2026-10-01T12:00:00+05:30",
-    "category": "Exam",
-    "topic": "result",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/img-20261001-0006-e94c50ee80.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/img-20261001-0006-e94c50ee80.pdf",
-        "name": "IMG_20261001_0006.pdf"
-      }
-    ],
-    "important": false,
-    "post": "/blog/gtu-recheck-result-summer-2026.html"
-  },
-  {
-    "id": 69254,
-    "title": "Notification for Result Declaration of Master of Pharmacy Semester 2 (Regular) Recheck/Reassessment Summer 2026 Examination",
-    "date": "2026-10-01",
-    "postedAt": "2026-10-01T12:00:00+05:30",
-    "category": "Exam",
-    "topic": "result",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/img-20261001-0005-f75646e7ad.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/img-20261001-0005-f75646e7ad.pdf",
-        "name": "IMG_20261001_0005.pdf"
-      }
-    ],
-    "important": false,
-    "post": "/blog/gtu-recheck-result-summer-2026.html"
   }
 ]

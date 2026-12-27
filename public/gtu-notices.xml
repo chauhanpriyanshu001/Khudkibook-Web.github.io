@@ -1,18 +1,91 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>GTU Diploma Notices — Khudkibook</title>
+    <title>GTU Notices — Khudkibook</title>
     <link>https://khudkibook.in/gtu-notices.html</link>
-    <atom:link href="https://khudkibook.in/gtu-notices.xml" rel="self" type="application/rss+xml"/>
-    <description>GTU Diploma Engineering and Diploma programme circulars, filtered from the official GTU notice feed.</description>
+    <atom:link href="https://khudkibook.in/gtu-notices.xml" rel="self" type="application/rss+xml" />
+    <description>Official Gujarat Technological University circulars, results, exam forms and syllabus updates — monitored from the GTU feed and published within minutes. GTU records no clock time on its circulars, so the timestamp on each item is the date GTU announced it, not the moment Khudkibook checked.</description>
     <language>en-in</language>
+    <lastBuildDate>Sat, 26 Dec 2026 06:30:00 GMT</lastBuildDate>
     <item>
-      <title>INSTRUCTIONS FOR FILLING THE EXAM FORMS OF WINTER 2026 Diploma in Engineering (DE) Sem 1 (Regular) Students Diploma in Engineering (DE) Sem 1 (C2D) (Regular) Students Diploma in Architecture (DA) Sem 1 (Regular) Students Diploma in Engineering (DE) Sem 3 Regular (Newly 2026 Enrolled C2D Students Only) Diploma in Engineering (DE) Working Professionals Sem 3 (Regular) Students</title>
-      <link>https://khudkibook.in/gtu-notices.html#n79473</link>
-      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79473</guid>
-      <pubDate>Sat, 07 Nov 2026 06:30:00 GMT</pubDate>
+      <title>Notification for Result Declaration of Result of Pharm. D. (PB) Year - 3 (Remedial) Winter - 2026 Examination.</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79691</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79691</guid>
+      <pubDate>Sat, 26 Dec 2026 06:30:00 GMT</pubDate>
       <category>Exam</category>
-      <description>INSTRUCTIONS FOR FILLING THE EXAM FORMS OF WINTER 2026 Diploma in Engineering (DE) Sem 1 (Regular) Students Diploma in Engineering (DE) Sem 1 (C2D) (Regular) Students Diploma in Architecture (DA) Sem 1 (Regular) Students Diploma in Engineering (DE) Sem 3 Regular (Newly 2026 Enrolled C2D Students Only) Diploma in Engineering (DE) Working Professionals Sem 3 (Regular) Students — official GTU Diploma circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261107143651-c16b60432e.pdf</description>
+      <description>Notification for Result Declaration of Result of Pharm. D. (PB) Year - 3 (Remedial) Winter - 2026 Examination. — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/img-20261226-0005-c78769996b.pdf</description>
+    </item>
+    <item>
+      <title>Notification for Result Declaration of Result of Pharm. D. Year - 6 (Remedial) Winter - 2026 Examination.</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79690</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79690</guid>
+      <pubDate>Sat, 26 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Exam</category>
+      <description>Notification for Result Declaration of Result of Pharm. D. Year - 6 (Remedial) Winter - 2026 Examination. — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/img-20261226-0004-388e2d3a59.pdf</description>
+    </item>
+    <item>
+      <title>Notification for Result Declaration of M. PHARM Semester 3 (Remedial) Winter - 2026 Examination</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79689</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79689</guid>
+      <pubDate>Sat, 26 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Exam</category>
+      <description>Notification for Result Declaration of M. PHARM Semester 3 (Remedial) Winter - 2026 Examination — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/img-20261226-0003-e4bbd398ba.pdf</description>
+    </item>
+    <item>
+      <title>Notification for Result Declaration of M. PHARM Semester 3 (Regular) Winter - 2026 Examination</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79688</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79688</guid>
+      <pubDate>Sat, 26 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Exam</category>
+      <description>Notification for Result Declaration of M. PHARM Semester 3 (Regular) Winter - 2026 Examination — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/img-20261226-0002-49ba0cb1c1.pdf</description>
+    </item>
+    <item>
+      <title>Notification No: 333/2026 - Regarding IPR Chair Professor(SPRIHA) (ref: GTU Advt No: 02/2026 Dated: 10/06/2026)</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79687</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79687</guid>
+      <pubDate>Sat, 26 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Recruitment</category>
+      <description>Notification No: 333/2026 - Regarding IPR Chair Professor(SPRIHA) (ref: GTU Advt No: 02/2026 Dated: 10/06/2026) — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/gtu-notification-333-2026-f2233c8cd1.pdf</description>
+    </item>
+    <item>
+      <title>Pre-Submission Seminar of Nitin Shukla (En No. 229999910003); Biotechnology)</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79686</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79686</guid>
+      <pubDate>Sat, 26 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Circular</category>
+      <description>Pre-Submission Seminar of Nitin Shukla (En No. 229999910003); Biotechnology) — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/pre-submission-seminar-nitin-shukla-b2d8439de9.pdf</description>
+    </item>
+    <item>
+      <title>PhD Notification No. 334/2026 for Nipa Harishbhai Thacker (189999901007)</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79685</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79685</guid>
+      <pubDate>Sat, 26 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Circular</category>
+      <description>PhD Notification No. 334/2026 for Nipa Harishbhai Thacker (189999901007) — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-nipa-thacker-cc4d280b41.pdf</description>
+    </item>
+    <item>
+      <title>PhD Notification No. 337/2026 for Hetal Vasantray Gaudani (169999913004)</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79684</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79684</guid>
+      <pubDate>Sat, 26 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Circular</category>
+      <description>PhD Notification No. 337/2026 for Hetal Vasantray Gaudani (169999913004) — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-hetal-gaudani-02bca79d76.pdf</description>
+    </item>
+    <item>
+      <title>PhD Notification No. 336/2026 for Prajapati Sejal Somabhai (229999906003)</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79683</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79683</guid>
+      <pubDate>Sat, 26 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Circular</category>
+      <description>PhD Notification No. 336/2026 for Prajapati Sejal Somabhai (229999906003) — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-sejal-prajapati-7c8bf70ca3.pdf</description>
+    </item>
+    <item>
+      <title>PhD Notification No. 335/2026 for Majithiya Devang Prafulchandra (179999912008)</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79682</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79682</guid>
+      <pubDate>Sat, 26 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Circular</category>
+      <description>PhD Notification No. 335/2026 for Majithiya Devang Prafulchandra (179999912008) — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-devang-majithiya-452b2d54b7.pdf</description>
     </item>
     <item>
       <title>Instruction for the change in Dissertation title/guide names of M. pharm Sem III &amp; IV (Regular/Remedial) After Winter-2026 Exam</title>
@@ -20,223 +93,719 @@
       <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79681</guid>
       <pubDate>Sat, 26 Dec 2026 06:30:00 GMT</pubDate>
       <category>Exam</category>
-      <description>INSTRUCTIONS FOR FILLING THE EXAM FORMS (UFM RELEASED) OF WINTER 2026 EXAMINATION Diploma in Engineering (DE) Sem 1 &amp; 2 (Remedial/Term Extension Remedial) Students Diploma in Engineering (DE) Sem 1 &amp; 2 (C2D) (Remedial/Term Extension Remedial) Students — official GTU Diploma circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261104145434-3a37131125.pdf</description>
+      <description>Instruction for the change in Dissertation title/guide names of M. pharm Sem III &amp; IV (Regular/Remedial) After Winter-2026 Exam — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/img-20261226-0001-3c09ee765f.pdf</description>
     </item>
     <item>
-      <title>EXTENSION IN DATE FOR FILLING EXAM FORMS OF WINTER 2026 EXAMINATION Diploma in Vocation (DV) Sem–5 (Regular/Term Extension Regular) Students Diploma in Vocation (DV) Sem–3 (Regular) Students Diploma in Vocation (DV) Sem – 3 to 6 (Remedial/Term Extension Remedial) Students Diploma in Architecture (DA) Sem 3 to 6 (Remedial/Term Extension Remedial) Students Diploma in Architecture (DA) Sem 5 (Regular/ Term Extension Regular) Students Diploma in Architecture (DA) Sem 3 (Regular) Students</title>
-      <link>https://khudkibook.in/gtu-notices.html#n79425</link>
-      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79425</guid>
-      <pubDate>Thu, 29 Oct 2026 06:30:00 GMT</pubDate>
-      <category>Exam</category>
-      <description>EXTENSION IN DATE FOR FILLING EXAM FORMS OF WINTER 2026 EXAMINATION Diploma in Vocation (DV) Sem–5 (Regular/Term Extension Regular) Students Diploma in Vocation (DV) Sem–3 (Regular) Students Diploma in Vocation (DV) Sem – 3 to 6 (Remedial/Term Extension Remedial) Students Diploma in Architecture (DA) Sem 3 to 6 (Remedial/Term Extension Remedial) Students Diploma in Architecture (DA) Sem 5 (Regular/ Term Extension Regular) Students Diploma in Architecture (DA) Sem 3 (Regular) Students — official GTU Diploma circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261029181754-326302ee5e.pdf</description>
-    </item>
-    <item>
-      <title>EXTENSION IN DATE FOR FILLING EXAM FORMS OF WINTER 2026 EXAMINATION Diploma in Engineering (DE) Sem–5 &amp; 7 (Regular/Term Extension Regular) Students Diploma in Engineering (DE) Sem–3 (Regular) Students Diploma in Engineering (DE) Sem–3 to 8 (Remedial/Term Extension Remedial) Students Diploma in Engineering (DE) Sem–5 &amp; 7 (Regular/Term Extension Regular) (UFM Released) Diploma in Engineering (DE) Sem–3 (Regular) (UFM Released) Diploma in Engineering (DE) Sem–3 to 8 (Remedial/Term Extension Remedial) (UFM Released) Diploma in Engineering (Working Professional) Sem–5 &amp; 7 (Regular) Diploma in Engineering (Working Professional) Sem–3 to 6 (Remedial) Diploma in Engineering (Working Professional) Sem–5 (Regular) (UFM Released) Diploma in Engineering (Working Professional) Sem–3 to 6 (Remedial) (UFM Released)</title>
-      <link>https://khudkibook.in/gtu-notices.html#n79424</link>
-      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79424</guid>
-      <pubDate>Thu, 29 Oct 2026 06:30:00 GMT</pubDate>
-      <category>Exam</category>
-      <description>EXTENSION IN DATE FOR FILLING EXAM FORMS OF WINTER 2026 EXAMINATION Diploma in Engineering (DE) Sem–5 &amp; 7 (Regular/Term Extension Regular) Students Diploma in Engineering (DE) Sem–3 (Regular) Students Diploma in Engineering (DE) Sem–3 to 8 (Remedial/Term Extension Remedial) Students Diploma in Engineering (DE) Sem–5 &amp; 7 (Regular/Term Extension Regular) (UFM Released) Diploma in Engineering (DE) Sem–3 (Regular) (UFM Released) Diploma in Engineering (DE) Sem–3 to 8 (Remedial/Term Extension Remedial) (UFM Released) Diploma in Engineering (Working Professional) Sem–5 &amp; 7 (Regular) Diploma in Engineering (Working Professional) Sem–3 to 6 (Remedial) Diploma in Engineering (Working Professional) Sem–5 (Regular) (UFM Released) Diploma in Engineering (Working Professional) Sem–3 to 6 (Remedial) (UFM Released) — official GTU Diploma circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261029181726-1-af4969622f.pdf</description>
-    </item>
-    <item>
-      <title>INSTRUCTIONS FOR FILLING THE EXAM FORMS (UFM RELEASED) OF WINTER 2026 EXAMINATION Diploma in Engineering (DE) Sem 3 (Regular)</title>
-      <link>https://khudkibook.in/gtu-notices.html#n79404</link>
-      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79404</guid>
-      <pubDate>Tue, 27 Oct 2026 06:30:00 GMT</pubDate>
-      <category>Exam</category>
-      <description>INSTRUCTIONS FOR FILLING THE EXAM FORMS (UFM RELEASED) OF WINTER 2026 EXAMINATION Diploma in Engineering (DE) Sem 3 (Regular) — official GTU Diploma circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261027150454-83e7f0ed06.pdf</description>
-    </item>
-    <item>
-      <title>INSTRUCTIONS FOR FILLING THE EXAM FORMS (UFM RELEASED) OF WINTER 2026 EXAMINATION Diploma in Engineering (DE) Sem 3 &amp; 4 (Remedial/Term Extension Remedial) Diploma in Engineering (Working Professional) Sem 3 &amp; 4 (Remedial)</title>
-      <link>https://khudkibook.in/gtu-notices.html#n79403</link>
-      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79403</guid>
-      <pubDate>Tue, 27 Oct 2026 06:30:00 GMT</pubDate>
-      <category>Exam</category>
-      <description>INSTRUCTIONS FOR FILLING THE EXAM FORMS (UFM RELEASED) OF WINTER 2026 EXAMINATION Diploma in Engineering (DE) Sem 3 &amp; 4 (Remedial/Term Extension Remedial) Diploma in Engineering (Working Professional) Sem 3 &amp; 4 (Remedial) — official GTU Diploma circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261027150713-363831fc79.pdf</description>
-    </item>
-    <item>
-      <title>Notification for Result Declaration of Diploma in Vocation Sem 1 (Remedial) Recheck/Reassessment of Summer-2026 Examination.</title>
-      <link>https://khudkibook.in/gtu-notices.html#n79355</link>
-      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79355</guid>
-      <pubDate>Mon, 19 Oct 2026 06:30:00 GMT</pubDate>
-      <category>Exam</category>
-      <description>Notification for Result Declaration of Diploma in Vocation Sem 1 (Remedial) Recheck/Reassessment of Summer-2026 Examination. — official GTU Diploma circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261019191039-c2cf1d2120.pdf</description>
-    </item>
-    <item>
-      <title>Notification for Result Declaration of Diploma in Vocation Sem 2 (Regular) Recheck/Reassessment of Summer-2026 Examination.</title>
-      <link>https://khudkibook.in/gtu-notices.html#n79354</link>
-      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79354</guid>
-      <pubDate>Mon, 19 Oct 2026 06:30:00 GMT</pubDate>
-      <category>Exam</category>
-      <description>Notification for Result Declaration of Diploma in Vocation Sem 2 (Regular) Recheck/Reassessment of Summer-2026 Examination. — official GTU Diploma circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261019191026-bb3b6d6db6.pdf</description>
-    </item>
-    <item>
-      <title>Notification for Result Declaration of Diploma in Vocation Sem 2 (Remedial) Recheck/Reassessment of Summer-2026 Examination.</title>
-      <link>https://khudkibook.in/gtu-notices.html#n79353</link>
-      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79353</guid>
-      <pubDate>Mon, 19 Oct 2026 06:30:00 GMT</pubDate>
-      <category>Exam</category>
-      <description>Notification for Result Declaration of Diploma in Vocation Sem 2 (Remedial) Recheck/Reassessment of Summer-2026 Examination. — official GTU Diploma circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261019191010-19557cd5df.pdf</description>
-    </item>
-    <item>
-      <title>Notification for Result Declaration of Diploma in Engineering Sem 1 (Remedial) Recheck/Reassessment of Summer-2026 Examination.</title>
-      <link>https://khudkibook.in/gtu-notices.html#n79342</link>
-      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79342</guid>
-      <pubDate>Sat, 17 Oct 2026 06:30:00 GMT</pubDate>
-      <category>Exam</category>
-      <description>Notification for Result Declaration of Diploma in Engineering Sem 1 (Remedial) Recheck/Reassessment of Summer-2026 Examination. — official GTU Diploma circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261017195614-c7dbff17a5.pdf</description>
-    </item>
-    <item>
-      <title>Notification for Result Declaration of Diploma in Engineering Sem 2 (Regular) Recheck/Reassessment of Summer-2026 Examination.</title>
-      <link>https://khudkibook.in/gtu-notices.html#n79340</link>
-      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79340</guid>
-      <pubDate>Sat, 17 Oct 2026 06:30:00 GMT</pubDate>
-      <category>Exam</category>
-      <description>Notification for Result Declaration of Diploma in Engineering Sem 2 (Regular) Recheck/Reassessment of Summer-2026 Examination. — official GTU Diploma circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261017175923-5a41f6a31d.pdf</description>
-    </item>
-    <item>
-      <title>Notification for Result Declaration of Diploma in Engineering Sem 2 (Remedial) Recheck/Reassessment of Summer-2026 Examination.</title>
-      <link>https://khudkibook.in/gtu-notices.html#n79339</link>
-      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79339</guid>
-      <pubDate>Sat, 17 Oct 2026 06:30:00 GMT</pubDate>
-      <category>Exam</category>
-      <description>Notification for Result Declaration of Diploma in Engineering Sem 2 (Remedial) Recheck/Reassessment of Summer-2026 Examination. — official GTU Diploma circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261017184506-1fba7a1659.pdf</description>
-    </item>
-    <item>
-      <title>INSTRUCTIONS FOR FILLING THE EXAM FORMS (UFM RELEASED) OF WINTER 2026 EXAMINATION Diploma in Engineering (DE) Sem 5 to 8 (Remedial/Term Extension Remedial) Diploma in Engineering (Working Professional) Sem 5 &amp; 6 (Remedial)</title>
-      <link>https://khudkibook.in/gtu-notices.html#n69339</link>
-      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n69339</guid>
-      <pubDate>Thu, 15 Oct 2026 06:30:00 GMT</pubDate>
-      <category>Exam</category>
-      <description>INSTRUCTIONS FOR FILLING THE EXAM FORMS (UFM RELEASED) OF WINTER 2026 EXAMINATION Diploma in Engineering (DE) Sem 5 to 8 (Remedial/Term Extension Remedial) Diploma in Engineering (Working Professional) Sem 5 &amp; 6 (Remedial) — official GTU Diploma circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261015190822-e58bd20252.pdf</description>
-    </item>
-    <item>
-      <title>INSTRUCTIONS FOR FILLING THE EXAM FORMS (UFM RELEASED) OF WINTER 2026 EXAMINATION Diploma in Engineering (DE) Sem 5 &amp; 7 (Regular/Term Extension Regular) Diploma in Engineering (Working Professional) Sem 5 (Regular)</title>
-      <link>https://khudkibook.in/gtu-notices.html#n69338</link>
-      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n69338</guid>
-      <pubDate>Thu, 15 Oct 2026 06:30:00 GMT</pubDate>
-      <category>Exam</category>
-      <description>INSTRUCTIONS FOR FILLING THE EXAM FORMS (UFM RELEASED) OF WINTER 2026 EXAMINATION Diploma in Engineering (DE) Sem 5 &amp; 7 (Regular/Term Extension Regular) Diploma in Engineering (Working Professional) Sem 5 (Regular) — official GTU Diploma circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261015190750-6fad5abfb6.pdf</description>
-    </item>
-    <item>
-      <title>Notification for Result Declaration of Diploma in Engineering Sem 3 (Remedial) Recheck/Reassessment of Summer-2026 Examination</title>
-      <link>https://khudkibook.in/gtu-notices.html#n69279</link>
-      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n69279</guid>
-      <pubDate>Sat, 03 Oct 2026 06:30:00 GMT</pubDate>
-      <category>Exam</category>
-      <description>Notification for Result Declaration of Diploma in Engineering Sem 3 (Remedial) Recheck/Reassessment of Summer-2026 Examination — official GTU Diploma circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261003150526-1-be00e8bab2.pdf</description>
-    </item>
-    <item>
-      <title>Instructions for filling the Regular Exam Forms of Diploma in Engineering (DE) (Sem – 3 &amp; 5) (For NCC as General Elective Course Students) Winter-2026 Examination</title>
-      <link>https://khudkibook.in/gtu-notices.html#n69260</link>
-      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n69260</guid>
-      <pubDate>Sat, 03 Oct 2026 06:30:00 GMT</pubDate>
-      <category>Exam</category>
-      <description>Instructions for filling the Regular Exam Forms of Diploma in Engineering (DE) (Sem – 3 &amp; 5) (For NCC as General Elective Course Students) Winter-2026 Examination — official GTU Diploma circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261003153524-456a616af0.pdf</description>
-    </item>
-    <item>
-      <title>Instructions for filling the Exam Forms of Winter-2026 Examination Diploma in Engineering (DE) Sem 2 Regular (For Bi-annual Students only)</title>
-      <link>https://khudkibook.in/gtu-notices.html#n69259</link>
-      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n69259</guid>
-      <pubDate>Sat, 03 Oct 2026 06:30:00 GMT</pubDate>
-      <category>Exam</category>
-      <description>Instructions for filling the Exam Forms of Winter-2026 Examination Diploma in Engineering (DE) Sem 2 Regular (For Bi-annual Students only) — official GTU Diploma circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261003153354-514e164a49.pdf</description>
-    </item>
-    <item>
-      <title>Instructions for filling the Remedial Exam Forms of Winter-2026 Examination Diploma in Engineering (DE) Sem 1 Remedial (For Bi-annual Students only)</title>
-      <link>https://khudkibook.in/gtu-notices.html#n49236</link>
-      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n49236</guid>
-      <pubDate>Fri, 25 Sep 2026 06:30:00 GMT</pubDate>
+      <title>Public Viva-Voce of Halani Swati Hiteshbhai (209999903029) on 08/01/2027</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79680</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79680</guid>
+      <pubDate>Sat, 26 Dec 2026 06:30:00 GMT</pubDate>
       <category>Circular</category>
-      <description>Instructions for filling the Remedial Exam Forms of Winter-2026 Examination Diploma in Engineering (DE) Sem 1 Remedial (For Bi-annual Students only) — official GTU Diploma circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20260925153345-73fb46a6c3.pdf</description>
+      <description>Public Viva-Voce of Halani Swati Hiteshbhai (209999903029) on 08/01/2027 — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-swati-halani-ec7e8ac790.pdf</description>
     </item>
     <item>
-      <title>Notification for Result Declaration of Diploma in Engineering Sem 4 (Regular) Recheck/Reassessment of Summer-2026 Examination</title>
-      <link>https://khudkibook.in/gtu-notices.html#n49234</link>
-      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n49234</guid>
-      <pubDate>Fri, 25 Sep 2026 06:30:00 GMT</pubDate>
+      <title>Public Viva-Voce of Dhudashia Komal Rajendrakumar (209999901033) on 07/01/2027</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79679</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79679</guid>
+      <pubDate>Sat, 26 Dec 2026 06:30:00 GMT</pubDate>
       <category>Circular</category>
-      <description>Notification for Result Declaration of Diploma in Engineering Sem 4 (Regular) Recheck/Reassessment of Summer-2026 Examination — official GTU Diploma circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20260925194831-de30f6d940.pdf</description>
+      <description>Public Viva-Voce of Dhudashia Komal Rajendrakumar (209999901033) on 07/01/2027 — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-komal-dhudashia-6dc41bf74a.pdf</description>
     </item>
     <item>
-      <title>Notification for Result Declaration of Diploma in Engineering Sem 4 (Remedial) Recheck/Reassessment of Summer-2026 Examination</title>
-      <link>https://khudkibook.in/gtu-notices.html#n49233</link>
-      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n49233</guid>
-      <pubDate>Fri, 25 Sep 2026 06:30:00 GMT</pubDate>
+      <title>Pre-Submission Seminar of Prajapati Parthkumar Laxmanbhai (Enrollment No. : 221459910003; Biotechnology Discipline)</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79677</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79677</guid>
+      <pubDate>Thu, 24 Dec 2026 06:30:00 GMT</pubDate>
+      <category>PHD</category>
+      <description>Pre-Submission Seminar of Prajapati Parthkumar Laxmanbhai (Enrollment No. : 221459910003; Biotechnology Discipline) — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/prajapati-parthkumar-laxmanbhai-os-26c38c16f1.pdf</description>
+    </item>
+    <item>
+      <title>List of MOOCs for Master of Engineering Even Term (January- 2027)_Part 1</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79676</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79676</guid>
+      <pubDate>Thu, 24 Dec 2026 06:30:00 GMT</pubDate>
+      <category>List of MOOCs Offered</category>
+      <description>List of MOOCs for Master of Engineering Even Term (January- 2027)_Part 1 — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/moocs-even-term-january-2027-me-part-1-ce1a7a31a5.pdf</description>
+    </item>
+    <item>
+      <title>Pre-Submission Seminar of Sharma Preeti Govind (Enrollment No. : 229999913032; Computer/It Engineering Discipline)</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79675</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79675</guid>
+      <pubDate>Thu, 24 Dec 2026 06:30:00 GMT</pubDate>
+      <category>PHD</category>
+      <description>Pre-Submission Seminar of Sharma Preeti Govind (Enrollment No. : 229999913032; Computer/It Engineering Discipline) — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/sharma-preeti-govid-os-96a5cb92d1.pdf</description>
+    </item>
+    <item>
+      <title>Declaration of Branches Offering MOPEC for Bachelor of Engineering - Semester 6 w. e. f. A. Y. 2026-27</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79674</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79674</guid>
+      <pubDate>Thu, 24 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Academic</category>
+      <description>Declaration of Branches Offering MOPEC for Bachelor of Engineering - Semester 6 w. e. f. A. Y. 2026-27 — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/be-mopec-sem-6-9efde158b7.pdf</description>
+    </item>
+    <item>
+      <title>Implementation of Carryover Provision for Existing B. Pharm. Students Admitted up to the A. Y. 2025–2026.</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79673</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79673</guid>
+      <pubDate>Thu, 24 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Academic</category>
+      <description>Implementation of Carryover Provision for Existing B. Pharm. Students Admitted up to the A. Y. 2025–2026. — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/circualr-revised-269f2a4d85-removed-7dd6ce07e4.pdf</description>
+    </item>
+    <item>
+      <title>Public Viva-Voce of Urvi Amit Zalavadia (229999903034) on 06/01/2027</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79672</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79672</guid>
+      <pubDate>Thu, 24 Dec 2026 06:30:00 GMT</pubDate>
       <category>Circular</category>
-      <description>Notification for Result Declaration of Diploma in Engineering Sem 4 (Remedial) Recheck/Reassessment of Summer-2026 Examination — official GTU Diploma circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20260925194843-571ecd0836.pdf</description>
+      <description>Public Viva-Voce of Urvi Amit Zalavadia (229999903034) on 06/01/2027 — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-urvi-zalavadia-d311830430.pdf</description>
     </item>
     <item>
-      <title>ONLY FOR NCC REGISTERED STUDENTS Instructions for filling the Remedial/Term Extension Remedial Exam Forms of Diploma in Engineering (DE) (Sem – 1 to 6) (For NCC as General Elective Course Students) Winter-2026 Examination</title>
-      <link>https://khudkibook.in/gtu-notices.html#n49205</link>
-      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n49205</guid>
-      <pubDate>Wed, 23 Sep 2026 06:30:00 GMT</pubDate>
+      <title>Public Viva-Voce of Shitole Grishma Nimit (229999903030) on 06/01/2027</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79671</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79671</guid>
+      <pubDate>Thu, 24 Dec 2026 06:30:00 GMT</pubDate>
       <category>Circular</category>
-      <description>ONLY FOR NCC REGISTERED STUDENTS Instructions for filling the Remedial/Term Extension Remedial Exam Forms of Diploma in Engineering (DE) (Sem – 1 to 6) (For NCC as General Elective Course Students) Winter-2026 Examination — official GTU Diploma circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20260923192711-3b15722716.pdf</description>
+      <description>Public Viva-Voce of Shitole Grishma Nimit (229999903030) on 06/01/2027 — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-grishma-shitole-c85911e464.pdf</description>
     </item>
     <item>
-      <title>Notification for Result Declaration of Diploma in Architecture Sem 1 (Remedial) Recheck/Reassessment of Summer-2026 Examination</title>
-      <link>https://khudkibook.in/gtu-notices.html#n49184</link>
-      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n49184</guid>
-      <pubDate>Sat, 19 Sep 2026 06:30:00 GMT</pubDate>
-      <category>Circular</category>
-      <description>Notification for Result Declaration of Diploma in Architecture Sem 1 (Remedial) Recheck/Reassessment of Summer-2026 Examination — official GTU Diploma circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20260919185640-1c87f328c1.pdf</description>
-    </item>
-    <item>
-      <title>Instructions for filling the Remedial Exam Forms of Winter-2026 Examination Diploma in Engineering (DE) Sem 1 &amp; 2 Diploma in Engineering (DE) Sem 1 &amp; 2 (C2D)</title>
-      <link>https://khudkibook.in/gtu-notices.html#n49169</link>
-      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n49169</guid>
-      <pubDate>Thu, 17 Sep 2026 06:30:00 GMT</pubDate>
-      <category>Circular</category>
-      <description>Instructions for filling the Remedial Exam Forms of Winter-2026 Examination Diploma in Engineering (DE) Sem 1 &amp; 2 Diploma in Engineering (DE) Sem 1 &amp; 2 (C2D) — official GTU Diploma circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20260917191103-3a04b4cafd.pdf</description>
-    </item>
-    <item>
-      <title>Notification for Result Declaration of Diploma in Architecture Sem 2 (Remedial) Recheck/Reassessment of Summer-2026 Examination</title>
-      <link>https://khudkibook.in/gtu-notices.html#n49161</link>
-      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n49161</guid>
-      <pubDate>Wed, 16 Sep 2026 06:30:00 GMT</pubDate>
-      <category>Circular</category>
-      <description>Notification for Result Declaration of Diploma in Architecture Sem 2 (Remedial) Recheck/Reassessment of Summer-2026 Examination — official GTU Diploma circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20260916201025-ffad8ac570.pdf</description>
-    </item>
-    <item>
-      <title>Notification for Result Declaration of Diploma in Architecture Sem 2 (Regular) Recheck/Reassessment of Summer-2026 Examination</title>
-      <link>https://khudkibook.in/gtu-notices.html#n49160</link>
-      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n49160</guid>
-      <pubDate>Wed, 16 Sep 2026 06:30:00 GMT</pubDate>
+      <title>Guidelines and Instructions regarding online Marks Entry of Master of Arts (Hindu Studies), PG Diploma in Bioinformatics, Master of Science (Industrial Biotechnology) and PG Diploma in Intellectual Property Rights Sem 1 &amp; Sem 2 for Winter-2026 Examination.</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79670</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79670</guid>
+      <pubDate>Thu, 24 Dec 2026 06:30:00 GMT</pubDate>
       <category>Exam</category>
-      <description>Notification for Result Declaration of Diploma in Architecture Sem 2 (Regular) Recheck/Reassessment of Summer-2026 Examination — official GTU Diploma circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20260916201012-2357161ce9.pdf</description>
+      <description>Guidelines and Instructions regarding online Marks Entry of Master of Arts (Hindu Studies), PG Diploma in Bioinformatics, Master of Science (Industrial Biotechnology) and PG Diploma in Intellectual Property Rights Sem 1 &amp; Sem 2 for Winter-2026 Examination. — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/img20261224-11133931-01912d55b8.pdf</description>
     </item>
     <item>
-      <title>Notification for Result Declaration of Diploma in Architecture Sem 3 (Remedial) Recheck/Reassessment of Summer-2026 Examination</title>
-      <link>https://khudkibook.in/gtu-notices.html#n49146</link>
-      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n49146</guid>
-      <pubDate>Mon, 14 Sep 2026 06:30:00 GMT</pubDate>
-      <category>Circular</category>
-      <description>Notification for Result Declaration of Diploma in Architecture Sem 3 (Remedial) Recheck/Reassessment of Summer-2026 Examination — official GTU Diploma circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20260914183137-3b6f6f2816.pdf</description>
+      <title>Extension in Dates for filing the REGULAR Exam forms of Master of Engineering (ME) for Winter-2026 Examination</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79669</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79669</guid>
+      <pubDate>Wed, 23 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Exam</category>
+      <description>Extension in Dates for filing the REGULAR Exam forms of Master of Engineering (ME) for Winter-2026 Examination — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/img20261224-10551465-9b7936f732.pdf</description>
     </item>
     <item>
-      <title>Notification for Result Declaration of Diploma in Architecture Sem 4 (Remedial) Recheck/Reassessment of Summer-2026 Examination</title>
-      <link>https://khudkibook.in/gtu-notices.html#n49120</link>
-      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n49120</guid>
-      <pubDate>Wed, 09 Sep 2026 06:30:00 GMT</pubDate>
-      <category>Circular</category>
-      <description>Notification for Result Declaration of Diploma in Architecture Sem 4 (Remedial) Recheck/Reassessment of Summer-2026 Examination — official GTU Diploma circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20260909143911-..-8a79bee11c.pdf</description>
+      <title>Notification - Academic Council Member Nomination and Appointment, Dated: 23-12-2026.</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79668</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79668</guid>
+      <pubDate>Wed, 23 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Academic</category>
+      <description>Notification - Academic Council Member Nomination and Appointment, Dated: 23-12-2026. — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-dr.-ramanjyot-shrivastava-5d5ffd0073.pdf</description>
     </item>
     <item>
-      <title>Notification for Result Declaration of Diploma in Architecture Sem 4 (Regular) Recheck/Reassessment of Summer-2026 Examination</title>
-      <link>https://khudkibook.in/gtu-notices.html#n49119</link>
-      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n49119</guid>
-      <pubDate>Wed, 09 Sep 2026 06:30:00 GMT</pubDate>
+      <title>Public Viva-Voce of Mehta Amiben Maheshbhai (199999913569) on 05/01/2027</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79667</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79667</guid>
+      <pubDate>Wed, 23 Dec 2026 06:30:00 GMT</pubDate>
       <category>Circular</category>
-      <description>Notification for Result Declaration of Diploma in Architecture Sem 4 (Regular) Recheck/Reassessment of Summer-2026 Examination — official GTU Diploma circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20260909143911-...-c5e7c8d3ed.pdf</description>
+      <description>Public Viva-Voce of Mehta Amiben Maheshbhai (199999913569) on 05/01/2027 — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-ami-mehta-087710a0e0.pdf</description>
     </item>
     <item>
-      <title>Notification for Result Declaration of Diploma in Architecture Sem 5 (Remedial) Recheck/Reassessment of Summer-2026 Examination</title>
-      <link>https://khudkibook.in/gtu-notices.html#n49118</link>
-      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n49118</guid>
-      <pubDate>Wed, 09 Sep 2026 06:30:00 GMT</pubDate>
+      <title>Public Viva-Voce of Parmar Vijaykumar Gordhanbhai (179999912015) on 04/01/2027</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79666</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79666</guid>
+      <pubDate>Wed, 23 Dec 2026 06:30:00 GMT</pubDate>
       <category>Circular</category>
-      <description>Notification for Result Declaration of Diploma in Architecture Sem 5 (Remedial) Recheck/Reassessment of Summer-2026 Examination — official GTU Diploma circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20260909143911-.-1cd1959546.pdf</description>
+      <description>Public Viva-Voce of Parmar Vijaykumar Gordhanbhai (179999912015) on 04/01/2027 — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-vijay-parmar-7d9674b817.pdf</description>
+    </item>
+    <item>
+      <title>Pre-Submission Seminar of Chauhan Nirav Jashvantkumar (Enrollment No. : 229999915001; Electronics and Communication Engineering Discipline)</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79665</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79665</guid>
+      <pubDate>Wed, 23 Dec 2026 06:30:00 GMT</pubDate>
+      <category>PHD</category>
+      <description>Pre-Submission Seminar of Chauhan Nirav Jashvantkumar (Enrollment No. : 229999915001; Electronics and Communication Engineering Discipline) — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/chauhan-nirav-jashvantkumar-os-2d287b588c.pdf</description>
+    </item>
+    <item>
+      <title>Notification for Result Declaration of M. PHARM Semester 4 (Remedial) Winter - 2026 Examination</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79663</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79663</guid>
+      <pubDate>Tue, 22 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Exam</category>
+      <description>Notification for Result Declaration of M. PHARM Semester 4 (Remedial) Winter - 2026 Examination — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/mp-4-rem-3708a029f8.pdf</description>
+    </item>
+    <item>
+      <title>Notification for Result Declaration of M. PHARM Semester 4 (Regular) Winter - 2026 Examination</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79662</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79662</guid>
+      <pubDate>Tue, 22 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Exam</category>
+      <description>Notification for Result Declaration of M. PHARM Semester 4 (Regular) Winter - 2026 Examination — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/mp-4-reg-58718d6a3e.pdf</description>
+    </item>
+    <item>
+      <title>Registration of MOOC(s) under the &quot;Result and Exemption Phase&quot; through the GTU Student Portal for students who registered for MOOC(s) in July-2026</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79661</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79661</guid>
+      <pubDate>Tue, 22 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Academic</category>
+      <description>Registration of MOOC(s) under the &quot;Result and Exemption Phase&quot; through the GTU Student Portal for students who registered for MOOC(s) in July-2026 — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261222165051-0e97f362b0.pdf</description>
+    </item>
+    <item>
+      <title>Announcement of Admitted/Wait Listed/Ineligible Candidate List – GTU Swami Vivekanand IAS Study Centre Admissions (AY 2026–27)</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79660</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79660</guid>
+      <pubDate>Tue, 22 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Circular</category>
+      <description>Announcement of Admitted/Wait Listed/Ineligible Candidate List – GTU Swami Vivekanand IAS Study Centre Admissions (AY 2026–27) — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/announcement-of-merit-list-for-gtu-swami-vivekanand-ias-stud-dba44171ef.pdf</description>
+    </item>
+    <item>
+      <title>INSTRUCTIONS REGARDING ONLINE MID (M), INTERNAL (I) AND VIVA (V) MARKS ENTRY FOR WINTER-2026 EXAMINATION Diploma in Engineering (DE) (Sem 3 &amp; 4 Regular/Remedial) DE (Working Professionals) (Sem 3 &amp; 4 Regular/Remedial) Diploma in Architecture (DA) (Sem 3 &amp; 4 Regular/Remedial)</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79658</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79658</guid>
+      <pubDate>Tue, 22 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Exam</category>
+      <description>INSTRUCTIONS REGARDING ONLINE MID (M), INTERNAL (I) AND VIVA (V) MARKS ENTRY FOR WINTER-2026 EXAMINATION Diploma in Engineering (DE) (Sem 3 &amp; 4 Regular/Remedial) DE (Working Professionals) (Sem 3 &amp; 4 Regular/Remedial) Diploma in Architecture (DA) (Sem 3 &amp; 4 Regular/Remedial) — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261222143015-eacaa92b71.pdf</description>
+    </item>
+    <item>
+      <title>Only For Diploma in Mechanical (Manufacturing Technology) Registered Students Instructions Regarding Online Theory Marks (ESE), Mid (M), Internal (I) And Viva (V) Marks Entry For Diploma in Engineering (DE) Sem – 3 to 5 Regular/Remedial (For Diploma in Mechanical (Manufacturing Technology)) Winter-2026 Examination</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79657</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79657</guid>
+      <pubDate>Tue, 22 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Exam</category>
+      <description>Only For Diploma in Mechanical (Manufacturing Technology) Registered Students Instructions Regarding Online Theory Marks (ESE), Mid (M), Internal (I) And Viva (V) Marks Entry For Diploma in Engineering (DE) Sem – 3 to 5 Regular/Remedial (For Diploma in Mechanical (Manufacturing Technology)) Winter-2026 Examination — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261222143051-26b6557070.pdf</description>
+    </item>
+    <item>
+      <title>ONLY FOR NCC REGISTERED STUDENTS Instructions Regarding Online Mid (M), Internal (I) And Viva (V) Marks Entry For DE (NCC) Sem – 5 &amp; 6 Regular/Remedial (For NCC as General Elective Course) Winter-2026 Examination</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79656</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79656</guid>
+      <pubDate>Tue, 22 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Exam</category>
+      <description>ONLY FOR NCC REGISTERED STUDENTS Instructions Regarding Online Mid (M), Internal (I) And Viva (V) Marks Entry For DE (NCC) Sem – 5 &amp; 6 Regular/Remedial (For NCC as General Elective Course) Winter-2026 Examination — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261222143035-98f48ce97e.pdf</description>
+    </item>
+    <item>
+      <title>GUIDELINES AND INSTRUCTIONS REGARDING ONLINE MARKS ENTRY FOR MBA INTEGRATED Semester 2 TO 5, BBA SEMESTER 2 TO 5, PGDDM SEMESTER 1 &amp; 2 AND PGDHM SEMESTER 1 &amp; 2 FOR WINTER-2026 EXAMINATION</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79655</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79655</guid>
+      <pubDate>Tue, 22 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Exam</category>
+      <description>GUIDELINES AND INSTRUCTIONS REGARDING ONLINE MARKS ENTRY FOR MBA INTEGRATED Semester 2 TO 5, BBA SEMESTER 2 TO 5, PGDDM SEMESTER 1 &amp; 2 AND PGDHM SEMESTER 1 &amp; 2 FOR WINTER-2026 EXAMINATION — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/miv-circular-2-f57f346a76.pdf</description>
+    </item>
+    <item>
+      <title>Complete ROBOCON 2027 Arena Fabrication, Installation and Colour Finishing</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79659</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79659</guid>
+      <pubDate>Sat, 19 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Tender</category>
+      <description>Complete ROBOCON 2027 Arena Fabrication, Installation and Colour Finishing — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/gem-bidding-10290507-2-943dba7503.pdf</description>
+    </item>
+    <item>
+      <title>Notification for Result Declaration of Master of Engineering Sem 4 (Remedial) Winter- 2026 Examination.</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79654</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79654</guid>
+      <pubDate>Sat, 19 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Exam</category>
+      <description>Notification for Result Declaration of Master of Engineering Sem 4 (Remedial) Winter- 2026 Examination. — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/img20261219-16594685-rem-me4-8407335682.pdf</description>
+    </item>
+    <item>
+      <title>Notification for Result Declaration of Master of Engineering Sem 4 (Regular) Winter- 2026 Examination.</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79653</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79653</guid>
+      <pubDate>Sat, 19 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Exam</category>
+      <description>Notification for Result Declaration of Master of Engineering Sem 4 (Regular) Winter- 2026 Examination. — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/img20261219-17023413-reg-me4-0a90ce4988.pdf</description>
+    </item>
+    <item>
+      <title>Public Viva-Voce of Shah Ankitkumar Pradipkumar (219999921001) on 02/01/2027</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79652</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79652</guid>
+      <pubDate>Sat, 19 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Circular</category>
+      <description>Public Viva-Voce of Shah Ankitkumar Pradipkumar (219999921001) on 02/01/2027 — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-ankit-shah-0996cb3eb6.pdf</description>
+    </item>
+    <item>
+      <title>Public Viva-Voce of Badheka Kedar Hiteshkumar (219999919001) on 02/01/2027</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79651</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79651</guid>
+      <pubDate>Sat, 19 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Circular</category>
+      <description>Public Viva-Voce of Badheka Kedar Hiteshkumar (219999919001) on 02/01/2027 — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-kedar-badheka-ae6f9ed4bb.pdf</description>
+    </item>
+    <item>
+      <title>Opportunity of Internship at GTU for BE Final Year Students</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79650</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79650</guid>
+      <pubDate>Sat, 19 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Circular</category>
+      <description>Opportunity of Internship at GTU for BE Final Year Students — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/circular-with-process-document-b0e981a97b.pdf</description>
+    </item>
+    <item>
+      <title>Academic Calendar (Bi-Annual Admission) for Semester 3 (January Cycle A. Y. 2026-27)</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79649</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79649</guid>
+      <pubDate>Sat, 19 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Academic</category>
+      <description>Academic Calendar (Bi-Annual Admission) for Semester 3 (January Cycle A. Y. 2026-27) — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261219161608-77e0dbd445.pdf</description>
+    </item>
+    <item>
+      <title>Academic Calendar with Tentative Examination Dates for A. Y. 2026-27 (Semester 2) for all Programs</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79648</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79648</guid>
+      <pubDate>Sat, 19 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Academic Calendar</category>
+      <description>Academic Calendar with Tentative Examination Dates for A. Y. 2026-27 (Semester 2) for all Programs — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261219161539-954b7e5428.pdf</description>
+    </item>
+    <item>
+      <title>Guidelines and Instructions Regarding Online Marks Entry For PDDC(Sem 1 &amp; 3 (Regular/Remedial) &amp; Sem 2 &amp; 4 (Remedial)), BE Minor (Sem 5 &amp; 7 (Regular/ Remedial) &amp; Sem – 4 &amp; 6 (Remedial)) B. Voc (Sem 1 (Regular/ Remedial) &amp; Sem 2 (Remedial)), B. Arch (Sem 3(Regular/Remedial) &amp; Sem 4 (Remedial)), BHMCT (Sem 1 (Regular/Remedial) &amp; Sem 2 (Remedial)), and BID - Sem 1 (Regular/ Remedial) &amp; Sem 2 (Remedial)) Winter-2026 Examination</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79647</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79647</guid>
+      <pubDate>Sat, 19 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Exam</category>
+      <description>Guidelines and Instructions Regarding Online Marks Entry For PDDC(Sem 1 &amp; 3 (Regular/Remedial) &amp; Sem 2 &amp; 4 (Remedial)), BE Minor (Sem 5 &amp; 7 (Regular/ Remedial) &amp; Sem – 4 &amp; 6 (Remedial)) B. Voc (Sem 1 (Regular/ Remedial) &amp; Sem 2 (Remedial)), B. Arch (Sem 3(Regular/Remedial) &amp; Sem 4 (Remedial)), BHMCT (Sem 1 (Regular/Remedial) &amp; Sem 2 (Remedial)), and BID - Sem 1 (Regular/ Remedial) &amp; Sem 2 (Remedial)) Winter-2026 Examination — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261219155841-3bdc8d765f.pdf</description>
+    </item>
+    <item>
+      <title>PhD Notification No. 330/2026 for Vishwa Vraj Shah (199999916504)</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79646</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79646</guid>
+      <pubDate>Sat, 19 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Circular</category>
+      <description>PhD Notification No. 330/2026 for Vishwa Vraj Shah (199999916504) — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-vishwa-shah-1544586039.pdf</description>
+    </item>
+    <item>
+      <title>Providing, of IT Equipment Surveillance HDD 8TB Install at GTU- School of Engineering &amp; Technology GTU Campus</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79645</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79645</guid>
+      <pubDate>Sat, 19 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Tender</category>
+      <description>Providing, of IT Equipment Surveillance HDD 8TB Install at GTU- School of Engineering &amp; Technology GTU Campus — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/website-notice-inviting-quotation-3201569975.pdf</description>
+    </item>
+    <item>
+      <title>Public Viva-Voce Examination of Raykundaliya Niravkumar Chunilal (199999911506) on 01/01/2027</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79644</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79644</guid>
+      <pubDate>Fri, 18 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Circular</category>
+      <description>Public Viva-Voce Examination of Raykundaliya Niravkumar Chunilal (199999911506) on 01/01/2027 — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-nirav-raykundaliya-4735fabfe2.pdf</description>
+    </item>
+    <item>
+      <title>Public Viva-Voce Examination of Shida Shanti Lakhabhai (219999903010) on 01/01/2027</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79643</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79643</guid>
+      <pubDate>Fri, 18 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Circular</category>
+      <description>Public Viva-Voce Examination of Shida Shanti Lakhabhai (219999903010) on 01/01/2027 — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-shida-shanti-e540f4e0a1.pdf</description>
+    </item>
+    <item>
+      <title>ONLY FOR NCC REGISTERED STUDENTS Instructions for filling the Regular Exam Forms of Diploma in Engineering (DE) (Sem – 1) (For NCC as General Elective Course Students) Winter-2026 Examination</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79641</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79641</guid>
+      <pubDate>Fri, 18 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Exam</category>
+      <description>ONLY FOR NCC REGISTERED STUDENTS Instructions for filling the Regular Exam Forms of Diploma in Engineering (DE) (Sem – 1) (For NCC as General Elective Course Students) Winter-2026 Examination — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261218190032-76e31a5bb9.pdf</description>
+    </item>
+    <item>
+      <title>Lokmanya TechFest 2027 on 01. 02. 2027</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79639</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79639</guid>
+      <pubDate>Fri, 18 Dec 2026 06:30:00 GMT</pubDate>
+      <category>College Activity</category>
+      <description>Lokmanya TechFest 2027 on 01. 02. 2027 — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/lokmanya-college-ac7c066843.pdf</description>
+    </item>
+    <item>
+      <title>ONLY FOR NCC REGISTERED STUDENTS Instructions for filling the Regular Exam Forms of NCC Sem 1 for BE Sem – 1/Sem – 3 (For NCC as General Elective Course Students) Winter-2026 Examination</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79638</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79638</guid>
+      <pubDate>Fri, 18 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Exam</category>
+      <description>ONLY FOR NCC REGISTERED STUDENTS Instructions for filling the Regular Exam Forms of NCC Sem 1 for BE Sem – 1/Sem – 3 (For NCC as General Elective Course Students) Winter-2026 Examination — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/ncc-sem-1-reg-w2026-a1ca793b98.pdf</description>
+    </item>
+    <item>
+      <title>Walk-in Interview for the post of Course Coordinator – GTU Swami Vivekanand IAS Study Centre</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79637</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79637</guid>
+      <pubDate>Fri, 18 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Recruitment</category>
+      <description>Walk-in Interview for the post of Course Coordinator – GTU Swami Vivekanand IAS Study Centre — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/advertisement-of-walk-in-interview-course-cordinator-gtu-swa-cbada4423e.pdf</description>
+    </item>
+    <item>
+      <title>Guidelines for Final Thesis Submission for Master of Engineering Semester 4 (Regular/Remedial/Term Extension Remedial) Winter-2026.</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79635</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79635</guid>
+      <pubDate>Thu, 17 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Exam</category>
+      <description>Guidelines for Final Thesis Submission for Master of Engineering Semester 4 (Regular/Remedial/Term Extension Remedial) Winter-2026. — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/img20261217-11315650-5824a04f91.pdf</description>
+    </item>
+    <item>
+      <title>Institute Offered Minor/Hons. Programs A. Y. 2026-27</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79636</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79636</guid>
+      <pubDate>Wed, 16 Dec 2026 18:30:00 GMT</pubDate>
+      <category>Institute Offered Minor / Hons. Programs</category>
+      <description>Institute Offered Minor/Hons. Programs A. Y. 2026-27 — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Academic%20Section/Institute%20Offered/Annexure-V.pdf</description>
+    </item>
+    <item>
+      <title>Public Viva-Voce of Pandya Purvang Hemantkumar (179999912014) on 30/12/2026</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79633</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79633</guid>
+      <pubDate>Wed, 16 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Circular</category>
+      <description>Public Viva-Voce of Pandya Purvang Hemantkumar (179999912014) on 30/12/2026 — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-purvang-pandya-18180c5613.pdf</description>
+    </item>
+    <item>
+      <title>GUIDELINES AND INSTRUCTIONS REGARDING ONLINE MARKS ENTRY FOR MCA, BCA, MCA INTEGRATED AND M. SC (IT) INTEGRATED WINTER-2026 EXAMINATION</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79631</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79631</guid>
+      <pubDate>Wed, 16 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Exam</category>
+      <description>GUIDELINES AND INSTRUCTIONS REGARDING ONLINE MARKS ENTRY FOR MCA, BCA, MCA INTEGRATED AND M. SC (IT) INTEGRATED WINTER-2026 EXAMINATION — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/miv-mca-bca-cs-ic-96fe159838.pdf</description>
+    </item>
+    <item>
+      <title>Advertisement of Walk-in Interview Course Cordinator-GTU Swami Vivekanand IAS Study Centre</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79630</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79630</guid>
+      <pubDate>Tue, 15 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Circular</category>
+      <description>Advertisement of Walk-in Interview Course Cordinator-GTU Swami Vivekanand IAS Study Centre — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/advertisement-of-walk-in-interview-course-cordinator-gtu-swa-4f6e5532be.pdf</description>
+    </item>
+    <item>
+      <title>PhD Notification No. 329/2026 for Agrawal Pinal Shailesh (199999903501)</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79629</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79629</guid>
+      <pubDate>Tue, 15 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Circular</category>
+      <description>PhD Notification No. 329/2026 for Agrawal Pinal Shailesh (199999903501) — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-pinal-agrawal-d8c188a720.pdf</description>
+    </item>
+    <item>
+      <title>GeM Bid (No. GEM/2026/B/8388837) for Procurement of Spherical Bearings for GTU Motorsports.</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79626</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79626</guid>
+      <pubDate>Tue, 15 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Tender</category>
+      <description>GeM Bid (No. GEM/2026/B/8388837) for Procurement of Spherical Bearings for GTU Motorsports. — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/gem-bidding-10298415-955005c928.pdf</description>
+    </item>
+    <item>
+      <title>Public Viva-Voce of Hetal Vasantray Gaudani (169999913004) on 22/12/2026</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79625</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79625</guid>
+      <pubDate>Mon, 14 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Circular</category>
+      <description>Public Viva-Voce of Hetal Vasantray Gaudani (169999913004) on 22/12/2026 — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-hetal-gaudani-41ee7d6442.pdf</description>
+    </item>
+    <item>
+      <title>Research Week-2026 schedule for Computer/IT Engineering discipline</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79624</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79624</guid>
+      <pubDate>Mon, 14 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Circular</category>
+      <description>Research Week-2026 schedule for Computer/IT Engineering discipline — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/computer-it-engineering-071fdfee67.pdf</description>
+    </item>
+    <item>
+      <title>Guidelines for Final Thesis Submission for M. Pharm Semester 4(Reg/Rem) (Winter-2026)</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79622</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79622</guid>
+      <pubDate>Mon, 14 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Exam</category>
+      <description>Guidelines for Final Thesis Submission for M. Pharm Semester 4(Reg/Rem) (Winter-2026) — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/img-20261214-0001-99fed7dc99.pdf</description>
+    </item>
+    <item>
+      <title>PhD Notification No. 327/2026 for Patel Pratixaben Sureshbhai (199999901520)</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79621</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79621</guid>
+      <pubDate>Mon, 14 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Circular</category>
+      <description>PhD Notification No. 327/2026 for Patel Pratixaben Sureshbhai (199999901520) — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-pratixa-patel-c0b3766e9c.pdf</description>
+    </item>
+    <item>
+      <title>Notice Inviting Quotation for Plumbing and other Miscellaneous works at GTU-ITR campus, Village- Mevad, Dist-Mehsana.</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79618</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79618</guid>
+      <pubDate>Sat, 12 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Tender</category>
+      <description>Notice Inviting Quotation for Plumbing and other Miscellaneous works at GTU-ITR campus, Village- Mevad, Dist-Mehsana. — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/niq-plumbing.-cc5253bbfd.pdf</description>
+    </item>
+    <item>
+      <title>Rescheduling of Exams for Students Selected for ROBOFEST 6. 0</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79632</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79632</guid>
+      <pubDate>Fri, 11 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Circular</category>
+      <description>Rescheduling of Exams for Students Selected for ROBOFEST 6. 0 — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/circular-rescheduling-of-winter-2026-theory-and-practical-ex-7df62485e0.pdf</description>
+    </item>
+    <item>
+      <title>Enrollment Process for A. Y. 2026-27: Phase-1 for Bachelor of Pharmacy, Diploma in Pharmacy, Master of Pharmacy, Pharm. D. and Pharm. D (PB)</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79617</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79617</guid>
+      <pubDate>Fri, 11 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Academic</category>
+      <description>Enrollment Process for A. Y. 2026-27: Phase-1 for Bachelor of Pharmacy, Diploma in Pharmacy, Master of Pharmacy, Pharm. D. and Pharm. D (PB) — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/enrollment-circular-pharmacy-2-2589ac3ea6.pdf</description>
+    </item>
+    <item>
+      <title>Registration of Students under GTU Vishwakarma Yojana (Phase 14)</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79616</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79616</guid>
+      <pubDate>Fri, 11 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Circular</category>
+      <description>Registration of Students under GTU Vishwakarma Yojana (Phase 14) — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/gtu-vy-phase-14-student-registration-circular-c5d6f45fbb.pdf</description>
+    </item>
+    <item>
+      <title>Registration of Nodal Officers under GTU Vishwakarma Yojana (Phase 14)</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79615</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79615</guid>
+      <pubDate>Fri, 11 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Circular</category>
+      <description>Registration of Nodal Officers under GTU Vishwakarma Yojana (Phase 14) — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/gtu-vy-phase-14-nodal-officer-registration-circular-44a75b5f93.pdf</description>
+    </item>
+    <item>
+      <title>Pre-Submission Seminar of Valand Sunilkumar Ashokkumar (Enrollment No. : 199999919507; Chemical Engineering Discipline)</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79614</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79614</guid>
+      <pubDate>Fri, 11 Dec 2026 06:30:00 GMT</pubDate>
+      <category>PHD</category>
+      <description>Pre-Submission Seminar of Valand Sunilkumar Ashokkumar (Enrollment No. : 199999919507; Chemical Engineering Discipline) — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/valand-sunilkumar-ashokbhai-os-7b864dccaf.pdf</description>
+    </item>
+    <item>
+      <title>Public Viva-Voce of Panchal Chirag Bhikhabhai (179999917005) on 24/12/2026</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79613</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79613</guid>
+      <pubDate>Fri, 11 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Circular</category>
+      <description>Public Viva-Voce of Panchal Chirag Bhikhabhai (179999917005) on 24/12/2026 — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-chirag-panchal-1132ea0fcf.pdf</description>
+    </item>
+    <item>
+      <title>Public Viva-Voce of Avani Nakul Dave (179999913004) on 24/12/2026</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79612</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79612</guid>
+      <pubDate>Fri, 11 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Circular</category>
+      <description>Public Viva-Voce of Avani Nakul Dave (179999913004) on 24/12/2026 — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-avani-dave-4daec61e65.pdf</description>
+    </item>
+    <item>
+      <title>Public Viva-Voce of Swaprabha Prathmesh Patel (229999911001) on 23/12/2026</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79611</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79611</guid>
+      <pubDate>Fri, 11 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Circular</category>
+      <description>Public Viva-Voce of Swaprabha Prathmesh Patel (229999911001) on 23/12/2026 — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-swaprabha-patel-b926a2c4d5.pdf</description>
+    </item>
+    <item>
+      <title>Instructions for filling REGULAR Exam Forms of Master of Engineering (ME) for Winter-2026 Examination</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79610</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79610</guid>
+      <pubDate>Thu, 10 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Exam</category>
+      <description>Instructions for filling REGULAR Exam Forms of Master of Engineering (ME) for Winter-2026 Examination — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/img20261210-17285268-beef60b55a.pdf</description>
+    </item>
+    <item>
+      <title>Public Viva-Voce of Patel Dharmendra Jerambhai (189999919012) on 24/12/2026</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79609</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79609</guid>
+      <pubDate>Thu, 10 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Circular</category>
+      <description>Public Viva-Voce of Patel Dharmendra Jerambhai (189999919012) on 24/12/2026 — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-dharmendra-patel-b14c2e6a6b.pdf</description>
+    </item>
+    <item>
+      <title>PhD Notification No. 326/2026 for Patel Nidhi Arvindkumar (199999913550)</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79608</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79608</guid>
+      <pubDate>Thu, 10 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Circular</category>
+      <description>PhD Notification No. 326/2026 for Patel Nidhi Arvindkumar (199999913550) — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-nidhi-patel-6b86025285.pdf</description>
+    </item>
+    <item>
+      <title>Revised BCA and MCA Theory Exam Center for Winter-2026 Examination</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79606</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79606</guid>
+      <pubDate>Thu, 10 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Exam</category>
+      <description>Revised BCA and MCA Theory Exam Center for Winter-2026 Examination — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/exam-center-change-329-929aaff2be.pdf</description>
+    </item>
+    <item>
+      <title>Revised BBA Theory Exam Center for Winter-2026 Examination</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79605</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79605</guid>
+      <pubDate>Thu, 10 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Exam</category>
+      <description>Revised BBA Theory Exam Center for Winter-2026 Examination — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/revised-bba-theory-exam-center-for-winter-2026-examination-eadb68f227.pdf</description>
+    </item>
+    <item>
+      <title>PhD Notification No. 325/2026 for Lanjewar Mangesh Khushal (209999911007)</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79604</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79604</guid>
+      <pubDate>Wed, 09 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Circular</category>
+      <description>PhD Notification No. 325/2026 for Lanjewar Mangesh Khushal (209999911007) — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-mangesh-lanjewar-c3710dda67.pdf</description>
+    </item>
+    <item>
+      <title>GeM Bid No. : GEM/2026/B/8372436 for laboratory water purification system (Type II &amp; Type I)</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79603</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79603</guid>
+      <pubDate>Wed, 09 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Tender</category>
+      <description>GeM Bid No. : GEM/2026/B/8372436 for laboratory water purification system (Type II &amp; Type I) — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/gem-bidding-10279607-fbe9b3a7df.pdf</description>
+    </item>
+    <item>
+      <title>Notification for result declaration of Post Diploma Degree Course Sem 8 (Remedial) of Winter - 2026 Examination</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79602</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79602</guid>
+      <pubDate>Wed, 09 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Exam</category>
+      <description>Notification for result declaration of Post Diploma Degree Course Sem 8 (Remedial) of Winter - 2026 Examination — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/pddc-sem-8-rem-274ff6ecaf.pdf</description>
+    </item>
+    <item>
+      <title>Public Viva-Voce of Prajapati Sejal Somabhai (229999906003) on 19/12/2026</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79601</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79601</guid>
+      <pubDate>Wed, 09 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Circular</category>
+      <description>Public Viva-Voce of Prajapati Sejal Somabhai (229999906003) on 19/12/2026 — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-sejal-prajapati-1087334825.pdf</description>
+    </item>
+    <item>
+      <title>INSTRUCTIONS FOR FILLING THE EXAM FORMS OF MCA Sem 1 (REGULAR) WINTER-2026 EXAMINATION</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79600</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79600</guid>
+      <pubDate>Wed, 09 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Exam</category>
+      <description>INSTRUCTIONS FOR FILLING THE EXAM FORMS OF MCA Sem 1 (REGULAR) WINTER-2026 EXAMINATION — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/0440-261209113616-001-af1ed99446.pdf</description>
+    </item>
+    <item>
+      <title>INSTRUCTIONS REGARDING ONLINE MID (M) AND INTERNAL (I) MARKS ENTRY FOR WINTER-2026 EXAMINATION Diploma in Engineering (DE) (Sem 5 to 8 Regular/Remedial) Diploma in Engineering (Working Professional) (Sem 5 to 7 Regular/Remedial) Diploma in Vocation (DV) (Sem 5 and 6 Regular/Remedial) Diploma in Architecture (DA) (Sem 5 and 6 Regular/Remedial)</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79599</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79599</guid>
+      <pubDate>Wed, 09 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Exam</category>
+      <description>INSTRUCTIONS REGARDING ONLINE MID (M) AND INTERNAL (I) MARKS ENTRY FOR WINTER-2026 EXAMINATION Diploma in Engineering (DE) (Sem 5 to 8 Regular/Remedial) Diploma in Engineering (Working Professional) (Sem 5 to 7 Regular/Remedial) Diploma in Vocation (DV) (Sem 5 and 6 Regular/Remedial) Diploma in Architecture (DA) (Sem 5 and 6 Regular/Remedial) — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261209142440-f16968bda0.pdf</description>
+    </item>
+    <item>
+      <title>INSTRUCTIONS REGARDING ONLINE MID (M), INTERNAL (I) AND VIVA (V) MARKS ENTRY FOR WINTER-2026 EXAMINATION Diploma in Vocation (DV) (Sem 3 and 4 Regular/Remedial)</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79598</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79598</guid>
+      <pubDate>Wed, 09 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Exam</category>
+      <description>INSTRUCTIONS REGARDING ONLINE MID (M), INTERNAL (I) AND VIVA (V) MARKS ENTRY FOR WINTER-2026 EXAMINATION Diploma in Vocation (DV) (Sem 3 and 4 Regular/Remedial) — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261209142510-d3e7e87bd3.pdf</description>
+    </item>
+    <item>
+      <title>Pre-Submission Seminar of Patel Kishan Jayantibhai (Enrollment No. : 239999919010; Mechanical Engineering Discipline)</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79597</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79597</guid>
+      <pubDate>Wed, 09 Dec 2026 06:30:00 GMT</pubDate>
+      <category>PHD</category>
+      <description>Pre-Submission Seminar of Patel Kishan Jayantibhai (Enrollment No. : 239999919010; Mechanical Engineering Discipline) — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/patel-kishan-jayantibhai-os-04b0d1327d.pdf</description>
+    </item>
+    <item>
+      <title>Innovation Internship Model for BE 8th Sem as 12 week Internship</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79634</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79634</guid>
+      <pubDate>Tue, 08 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Circular</category>
+      <description>Innovation Internship Model for BE 8th Sem as 12 week Internship — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/circular-twelve-week-internship-for-degree-students-8e5b0f3fd0.pdf</description>
+    </item>
+    <item>
+      <title>EXTENSION IN DATE FOR FILLING EXAM FORMS OF WINTER 2026 EXAMINATION Diploma in Engineering (DE) Sem–2 Regular (For Bi-annual Students only)</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79596</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79596</guid>
+      <pubDate>Tue, 08 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Exam</category>
+      <description>EXTENSION IN DATE FOR FILLING EXAM FORMS OF WINTER 2026 EXAMINATION Diploma in Engineering (DE) Sem–2 Regular (For Bi-annual Students only) — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261208173359-9d7c53f068.pdf</description>
+    </item>
+    <item>
+      <title>Extension in Dates for filling the REMEDIAL/TERM EXTENSION REMEDIAL Exam Forms of Master of Engineering (ME), Master of Architecture (M. Arch), Master of Science (Industrial Biotechnology), Master of Arts (Hindu Studies), PG Diploma in Bioinformatics and PG Diploma in Intellectual Property Rights for Winter – 2026 Examination</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79595</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79595</guid>
+      <pubDate>Mon, 07 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Exam</category>
+      <description>Extension in Dates for filling the REMEDIAL/TERM EXTENSION REMEDIAL Exam Forms of Master of Engineering (ME), Master of Architecture (M. Arch), Master of Science (Industrial Biotechnology), Master of Arts (Hindu Studies), PG Diploma in Bioinformatics and PG Diploma in Intellectual Property Rights for Winter – 2026 Examination — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/img20261207-12505277-ead9044a55.pdf</description>
+    </item>
+    <item>
+      <title>Guidelines and Instructions Regarding Online Marks Entry of Bachelor of Science (Honours/ Honours with Research) for Winter - 2026 Examination</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79594</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79594</guid>
+      <pubDate>Mon, 07 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Exam</category>
+      <description>Guidelines and Instructions Regarding Online Marks Entry of Bachelor of Science (Honours/ Honours with Research) for Winter - 2026 Examination — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/img20261207-12560907-3e04343ecf.pdf</description>
+    </item>
+    <item>
+      <title>Elective Subject Entry of Master of Engineering for Regular Students Winter-2026 Examination</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79593</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79593</guid>
+      <pubDate>Mon, 07 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Exam</category>
+      <description>Elective Subject Entry of Master of Engineering for Regular Students Winter-2026 Examination — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/img20261207-13010169-415a1f7869.pdf</description>
+    </item>
+    <item>
+      <title>GeM Bid (No. GEM/2026/B/8358602) for Interior Furnishing and Electrical Works for GISC Regional Innovation Hub at VNSGU, Surat.</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79592</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79592</guid>
+      <pubDate>Mon, 07 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Tender</category>
+      <description>GeM Bid (No. GEM/2026/B/8358602) for Interior Furnishing and Electrical Works for GISC Regional Innovation Hub at VNSGU, Surat. — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/gem-bidding-10263655-28c45547b9.pdf</description>
+    </item>
+    <item>
+      <title>PhD Notification No. 323/2026 for Kaneria Anchitkumar Jamnadas (169999919004)</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79591</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79591</guid>
+      <pubDate>Mon, 07 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Circular</category>
+      <description>PhD Notification No. 323/2026 for Kaneria Anchitkumar Jamnadas (169999919004) — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-anchit-kaneria-5021b11c5e.pdf</description>
+    </item>
+    <item>
+      <title>Notification No: 322/2026: GTU - Contractual Policy 2. 0</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79590</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79590</guid>
+      <pubDate>Mon, 07 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Circular</category>
+      <description>Notification No: 322/2026: GTU - Contractual Policy 2. 0 — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/gtu-notification-3222026-2-90fa3bdddd.pdf</description>
+    </item>
+    <item>
+      <title>GeM Bid: GEM/2026/B/8346872 for CUSTOM bid of Purchase of 42U Smart Rack (V2) with 1 Ton AC with installation.</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79589</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79589</guid>
+      <pubDate>Mon, 07 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Tender</category>
+      <description>GeM Bid: GEM/2026/B/8346872 for CUSTOM bid of Purchase of 42U Smart Rack (V2) with 1 Ton AC with installation. — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/gem-bidding-10250341-4033dbde97.pdf</description>
+    </item>
+    <item>
+      <title>GeM Bid (No. GEM/2026/B/8358463) for Rotary Evaporator for AIC-GISC Foundation.</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79588</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79588</guid>
+      <pubDate>Mon, 07 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Tender</category>
+      <description>GeM Bid (No. GEM/2026/B/8358463) for Rotary Evaporator for AIC-GISC Foundation. — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/rotary-evaporator-e728641e0f.pdf</description>
+    </item>
+    <item>
+      <title>GeM Bid (No. GEM/2026/B/8358302) for Multi-Operational Bioreactor for AIC-GISC Foundation.</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79587</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79587</guid>
+      <pubDate>Mon, 07 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Tender</category>
+      <description>GeM Bid (No. GEM/2026/B/8358302) for Multi-Operational Bioreactor for AIC-GISC Foundation. — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/multi-operational-bioreactor-df338c2c7b.pdf</description>
+    </item>
+    <item>
+      <title>Guidelines and Instructions Regarding Online Marks Entry For B. E (Sem 5 &amp; 7(Regular/Remedial) &amp; Sem 4 &amp; 6 (Remedial)), B. E Working Professional (Sem 5 &amp; 7 (Regular/Remedial) &amp; Sem 4 &amp; 6 (Remedial)), PDDC(Sem 5 &amp; 7 (Regular/Remedial) &amp; Sem 6 (Remedial)), B. Voc (Sem 3 &amp; 5 (Regular/Remedial) &amp; Sem 4 &amp; 6(Remedial)), B. Arch (Sem 5, 7 &amp; 9 (Regular/Remedial) &amp; Sem 6 &amp; 8, 10 (Remedial)), BHMCT (Sem 3, 5 &amp; 7 (Regular/Remedial) &amp; Sem 4 &amp; 6, 8 (Remedial)), and BID - Sem 3, 5 &amp; 7 (Regular/Remedial) &amp; Sem 4, 6 &amp; 8 (Remedial)) Winter-2026 Examination</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79586</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79586</guid>
+      <pubDate>Sat, 05 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Exam</category>
+      <description>Guidelines and Instructions Regarding Online Marks Entry For B. E (Sem 5 &amp; 7(Regular/Remedial) &amp; Sem 4 &amp; 6 (Remedial)), B. E Working Professional (Sem 5 &amp; 7 (Regular/Remedial) &amp; Sem 4 &amp; 6 (Remedial)), PDDC(Sem 5 &amp; 7 (Regular/Remedial) &amp; Sem 6 (Remedial)), B. Voc (Sem 3 &amp; 5 (Regular/Remedial) &amp; Sem 4 &amp; 6(Remedial)), B. Arch (Sem 5, 7 &amp; 9 (Regular/Remedial) &amp; Sem 6 &amp; 8, 10 (Remedial)), BHMCT (Sem 3, 5 &amp; 7 (Regular/Remedial) &amp; Sem 4 &amp; 6, 8 (Remedial)), and BID - Sem 3, 5 &amp; 7 (Regular/Remedial) &amp; Sem 4, 6 &amp; 8 (Remedial)) Winter-2026 Examination — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261205163106-c6cc8d59f9.pdf</description>
+    </item>
+    <item>
+      <title>Pre-Submission Seminar of Jani Harshilkumar Sharadchandra (Enrollment No. : 229999901019; Pharmacy Discipline)</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79585</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79585</guid>
+      <pubDate>Sat, 05 Dec 2026 06:30:00 GMT</pubDate>
+      <category>PHD</category>
+      <description>Pre-Submission Seminar of Jani Harshilkumar Sharadchandra (Enrollment No. : 229999901019; Pharmacy Discipline) — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/jani-harshilkumar-sharadchandra-os-d1dc5b5771.pdf</description>
+    </item>
+    <item>
+      <title>Academic Calendar with Tentative Examination Dates for AY 2026-27 (Even Term) for all Programs</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79584</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79584</guid>
+      <pubDate>Sat, 05 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Academic</category>
+      <description>Academic Calendar with Tentative Examination Dates for AY 2026-27 (Even Term) for all Programs — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/final-academic-calendar-for-ay-2026-27-even-term-83273c83cc.pdf</description>
+    </item>
+    <item>
+      <title>Academic Calendar of MBA (International Business) [Delivered in Online Mode] For semester 3 and 4 (A. Y. 2026-27)</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79583</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79583</guid>
+      <pubDate>Sat, 05 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Academic Calendar</category>
+      <description>Academic Calendar of MBA (International Business) [Delivered in Online Mode] For semester 3 and 4 (A. Y. 2026-27) — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/academic-caleder-mba-international-business-in-online-mode-s-a9e35fcdff.pdf</description>
+    </item>
+    <item>
+      <title>PhD Notification No. 321/2026 for Joshi Shraddha Dipakkumar (199999913568)</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79581</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79581</guid>
+      <pubDate>Sat, 05 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Circular</category>
+      <description>PhD Notification No. 321/2026 for Joshi Shraddha Dipakkumar (199999913568) — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-shraddha-joshi-9bf1fe5b60.pdf</description>
     </item>
   </channel>
 </rss>

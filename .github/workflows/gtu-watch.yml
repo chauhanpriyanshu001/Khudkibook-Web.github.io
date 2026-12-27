@@ -1,7 +1,8 @@
 name: GTU Watch
 
 # Polls the official GTU circular feed every 15 minutes and publishes anything new
-# to the site. Deploys use a freshly generated build (no stale .firebase-hosting).
+# to GitHub only. Automatic Hosting deploys are disabled so regenerated pages never
+# overwrite the live AdSense/subject content; deploys are a manual opt-in.
 
 on:
   schedule:
@@ -20,7 +21,7 @@ on:
         required: false
         default: false
       force_deploy:
-        description: 'Deploy to Firebase even when this run finds nothing new'
+        description: 'Manually deploy to Firebase (never triggered by the schedule)'
         type: boolean
         required: false
         default: false
@@ -89,7 +90,15 @@ jobs:
         run: |
           git config user.name  "khudkibook-bot"
           git config user.email "bot@khudkibook.in"
-          git add -A
+          node -e "
+            const fs = require('fs');
+            const r = require('$RUNNER_TEMP/watch.json');
+            const files = [...new Set(r.written || [])].filter(f => typeof f === 'string' && f && fs.existsSync(f));
+            if (files.length) fs.writeFileSync('$RUNNER_TEMP/watch-files.txt', files.join('\n'));
+          "
+          if [ -s "$RUNNER_TEMP/watch-files.txt" ]; then
+            xargs -d '\n' git add -- < "$RUNNER_TEMP/watch-files.txt"
+          fi
           if git diff --cached --quiet; then
             echo "No new GTU updates — nothing to commit."
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -110,8 +119,8 @@ jobs:
           fi
           git push origin HEAD:${{ github.event.repository.default_branch }}
 
-      - name: Deploy to Firebase Hosting
-        if: steps.commit.outputs.changed == 'true' || inputs.force_deploy == true
+      - name: Deploy to Firebase Hosting (manual opt-in only)
+        if: inputs.force_deploy == true
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: |

@@ -22,8 +22,35 @@ const { cleanUrl } = require('../lib/seo');
 
 const ROOT = path.join(__dirname, '..', '..');
 const SITE_URL = 'https://khudkibook.in';
+const GTU_PAPER_REPOSITORY_URL = 'https://www.gtu.ac.in/student-corner/examination/question-paper-repository';
 const PDF_CACHE_VERSION = '9';
 const DATA_ROOT = path.join(ROOT, 'data', 'ai_papers');
+
+function publishedCourseCodes() {
+  try {
+    const db = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'site_db.json'), 'utf8'));
+    const domains = Array.isArray(db.config && db.config.publishedDomains)
+      ? new Set(db.config.publishedDomains.map(String))
+      : null;
+    if (!domains) return null;
+    const codes = new Set();
+    for (const university of db.universities || []) {
+      for (const domain of university.domains || []) {
+        if (!domains.has(String(domain.id))) continue;
+        for (const branch of domain.branches || []) {
+          for (const semester of branch.semesters || []) {
+            for (const subject of semester.subjects || []) {
+              if (subject.code) codes.add(String(subject.code));
+            }
+          }
+        }
+      }
+    }
+    return codes;
+  } catch (_) {
+    return null;
+  }
+}
 
 function esc(s) {
   return String(s == null ? '' : s)
@@ -153,11 +180,8 @@ function markdownToHtml(md) {
 
 function page(def, items, published = false) {
   const reviewed = def.reviewed === true;
-  // Model (unreviewed) solutions are AI-generated study aids. They stay
-  // reachable for students but are kept out of the search index and the
-  // sitemap until the editorial team marks the paper reviewed, so a crawler or
-  // an AdSense reviewer never treats thousands of machine-written answers as
-  // the site's original content.
+  // AI-assisted model solutions can be indexed once the publisher marks them
+  // reviewed. Keep the review status in the sidecar and page metadata aligned.
   const title = `${def.subject} — ${def.label} (${def.code}) Solved Paper | KhudKibook`;
   const total = def.totalMarks || items.reduce((t, x) => t + (x.marks || 0), 0);
   const toc = items.map(x => `<a href="#q${esc(x.q.id)}"><span>Q${esc(x.q.id)}</span><em>${x.q.marks ? x.q.marks + ' marks' : '—'}</em></a>`).join('');
@@ -201,6 +225,8 @@ function page(def, items, published = false) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+<link rel="stylesheet" href="/be619.css?v=20261202-nav" />
+<link rel="stylesheet" href="/cd651.css?v=20261202-nav" />
 <script type="application/ld+json">${JSON.stringify([
     {
       '@context': 'https://schema.org', '@type': 'Article', headline: `${def.subject} — ${def.label} Solved Paper`,
@@ -287,7 +313,7 @@ footer{margin-top:26px;color:var(--muted);font-size:.75rem;text-align:center}
 @media(max-width:820px){.layout{grid-template-columns:1fr}.toc{position:static;max-height:none}.toc a{display:inline-flex;margin:2px}.hero h1{font-size:1.4rem}.qbody{padding:14px}}
 @media print{
   :root{--bg:#fff;--card:#fff;--ink:#111;--muted:#555;--line:#ddd;--accent:#222}
-  body{background:#fff;font-size:10.5pt}.noprint,.toc,.topbar{display:none!important}
+  body{background:#fff;font-size:10.5pt}.noprint,.toc,.topbar,#nav,#footer,.navbar-root{display:none!important}
   .shell{max-width:none;padding:0}.hero{border:0;background:#fff;padding:0 0 10px}.hero h1{font-size:17pt}
   .qcard{break-inside:avoid;page-break-inside:avoid;border:1px solid #ddd;box-shadow:none;margin-bottom:12px}
   .answer h3,.answer h4{color:#111}.answer strong{color:#111}
@@ -297,30 +323,29 @@ footer{margin-top:26px;color:var(--muted);font-size:.75rem;text-align:center}
 </style>
 </head>
 <body>
+<nav id="nav" class="navbar-root"></nav>
 <div class="print-watermark">KHUDKIBOOK KHUDKIBOOK KHUDKIBOOK KHUDKIBOOK<br/>KHUDKIBOOK KHUDKIBOOK KHUDKIBOOK KHUDKIBOOK</div>
 <div class="shell">
   <div class="topbar noprint">
-    <a class="brand" href="/"><i class="fas fa-graduation-cap" aria-hidden="true"></i> KHUDKIBOOK</a>
-    <span class="spacer"></span>
     <a class="btn" href="${esc(def.subjectPage || '/')}"><i class="fas fa-arrow-left" aria-hidden="true"></i> Subject</a>
     ${published ? `<a class="btn" href="/paper-solutions"><i class="fas fa-file-check" aria-hidden="true"></i> All Solutions</a>` : ''}
-    ${def.link ? `<a class="btn" href="${esc(def.link)}" target="_blank" rel="noopener"><i class="fas fa-file-pdf" aria-hidden="true"></i> Original paper</a>` : ''}
+    ${def.link ? `<a class="btn" href="${GTU_PAPER_REPOSITORY_URL}" target="_blank" rel="noopener"><i class="fas fa-file-pdf" aria-hidden="true"></i> Find paper on GTU</a>` : ''}
     <button class="btn primary" onclick="window.print()"><i class="fas fa-print" aria-hidden="true"></i> Print / Save PDF</button>
   </div>
   <nav class="crumbs noprint" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/paper-solutions">Paper Solutions</a> / <span aria-current="page">${esc(def.subject)} — ${esc(def.label)}</span></nav>
   <header class="hero kb-article">
-    <span class="pill ${reviewed ? 'verified' : 'status'}">${reviewed ? '<i class="fas fa-circle-check" aria-hidden="true"></i> Verified Solution' : 'Model Solution'}</span>
+    <span class="pill status"><i class="fas fa-file-circle-check" aria-hidden="true"></i> Paper Solution</span>
     <h1>${esc(def.subject)} — ${esc(def.label)}</h1>
-    <div class="muted">Step-by-step solved answers prepared from the original GTU question paper.</div>
+    <div class="muted">AI-assisted paper solution for the original GTU question paper.</div>
     <div class="meta">
       <span class="pill">Subject code: ${esc(def.code)}</span>
       ${def.year ? `<span class="pill">Year: ${esc(def.year)}</span>` : ''}
       <span class="pill">${items.length} question${items.length === 1 ? '' : 's'}</span>
       <span class="pill ok">${total} marks</span>
       <span class="pill">${esc(def.branchLabel || 'GTU')}</span>
-      ${reviewed && def.reviewedBy ? `<span class="pill verified">Reviewed by ${esc(def.reviewedBy)}</span>` : ''}
+      ${reviewed && def.reviewedBy ? `<span class="pill">Reviewed by ${esc(def.reviewedBy)}</span>` : ''}
     </div>
-    <div class="disclaimer"><i class="fas fa-circle-info"></i> ${reviewed ? 'This solution has been checked by the KHUDKIBOOK editorial team.' : 'Editorial review is still in progress for this solution.'} Use it with the official paper, your textbook and faculty guidance while preparing for exams.</div>
+    <div class="disclaimer"><i class="fas fa-circle-info"></i> This paper solution is a study aid. Verify important calculations and interpretations against the original paper, syllabus and a trusted textbook. It is not an official GTU answer key.</div>
     <details class="note noprint">
       <summary>About this solution & reporting an error</summary>
       <p>Answers are organised question-wise with marks, diagrams and printable formatting. If you find a wrong answer, a missing step or a broken diagram, please report it with the question number and paper id.</p>
@@ -334,22 +359,13 @@ footer{margin-top:26px;color:var(--muted);font-size:.75rem;text-align:center}
     </main>
   </div>
 </div>
-<footer class="kb-legal-footer noprint">
-  <nav aria-label="Site policies">
-    <a href="/about">About</a>
-    <a href="/contact">Contact</a>
-    <a href="/privacypolicy">Privacy Policy</a>
-    <a href="/termsofservice">Terms of Service</a>
-    <a href="/disclaimer">Disclaimer</a>
-    <a href="/editorial-policy">Editorial Policy</a>
-    <a href="/dmca">DMCA</a>
-  </nav>
-  <p>© KhudKibook. Study material is provided for learning support; always verify with official GTU sources.</p>
-</footer>
+<footer id="footer"></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>
   if (window.mermaid) mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
 </script>
+<script src="/ru444ts.js?v=20261219-nav-1"></script>
+<script src="/cd751.js"></script>
 </body>
 </html>`;
 }
@@ -363,9 +379,11 @@ function publicSolutionEntries() {
   const root = path.join(ROOT, 'public', 'papers');
   const entries = [];
   const seen = new Set();
+  const allowedCodes = publishedCourseCodes();
   let codes = [];
   try { codes = fs.readdirSync(root); } catch (_) { return entries; }
   for (const code of codes) {
+    if (allowedCodes && !allowedCodes.has(String(code))) continue;
     const dir = path.join(root, code);
     try { if (!fs.statSync(dir).isDirectory()) continue; } catch (_) { continue; }
     let files = [];
@@ -380,6 +398,8 @@ function publicSolutionEntries() {
       seen.add(key);
       let sidecar = {};
       try { sidecar = JSON.parse(fs.readFileSync(path.join(DATA_ROOT, code, paperId, 'paper.json'), 'utf8')); } catch (_) {}
+      const hasOriginalPaper = typeof sidecar.link === 'string' &&
+        /^https:\/\/gtu\.ac\.in\/api\/v1\/question-papers\/archive\/file\/[A-Za-z0-9/_-]+\.pdf\?download=1$/.test(sidecar.link);
       entries.push({
         code, paperId,
         subject: sidecar.subject || code,
@@ -388,8 +408,8 @@ function publicSolutionEntries() {
         reviewed: sidecar.reviewed === true,
         updatedAt: sidecar.updatedAt || '',
         url,
-        pdf: `/papers/${code}/${paperId}.pdf`,
-        hasPdf: fs.existsSync(path.join(dir, `${paperId}.pdf`))
+        originalPaper: hasOriginalPaper ? GTU_PAPER_REPOSITORY_URL : '',
+        hasPdf: Boolean(hasOriginalPaper)
       });
     }
   }
@@ -404,23 +424,29 @@ function refreshSearchIndex(entries) {
   try { list = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (_) { return; }
   if (!Array.isArray(list)) return;
   const kept = list.filter(x => !(x && x.branch === 'Paper Solutions'));
+  const reviewedEntries = entries.filter(e => e.reviewed);
   const hub = {
     name: 'GTU Paper Solutions', code: '', branch: 'Paper Solutions',
     sem: 'Solved previous year papers', url: '/paper-solutions', color: '#CD5D33'
   };
-  const solutions = entries.map(e => ({
+  const solutions = reviewedEntries.map(e => ({
     name: `${e.subject} — ${e.label} (Solved)`, code: e.code, branch: 'Paper Solutions',
     sem: e.year || '', url: e.url, color: '#CD5D33'
   }));
-  fs.writeFileSync(file, JSON.stringify([...kept, hub, ...solutions]));
+  fs.writeFileSync(file, JSON.stringify([...kept, ...(reviewedEntries.length ? [hub] : []), ...solutions]));
 }
 
-function writeRequestCatalog() {
+function writeRequestCatalog(entries) {
   let db;
   try { db = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'site_db.json'), 'utf8')); } catch (_) { return; }
+  const publishedSolutionCodes = new Set((entries || []).map(entry => String(entry.code || '').trim().toUpperCase()).filter(Boolean));
+  const publishedDomains = Array.isArray(db.config && db.config.publishedDomains)
+    ? new Set(db.config.publishedDomains.map(String))
+    : null;
   const branches = new Map();
   for (const university of db.universities || []) {
     for (const domain of university.domains || []) {
+      if (publishedDomains && !publishedDomains.has(String(domain.id))) continue;
       for (const branch of domain.branches || []) {
         const branchKey = branch.shortName || branch.name;
         if (!branches.has(branchKey)) branches.set(branchKey, { id: branchKey, name: branch.name, sems: new Map() });
@@ -432,7 +458,7 @@ function writeRequestCatalog() {
           for (const subject of sem.subjects || []) {
             const code = String(subject.code || '').trim();
             const name = String(subject.name || '').trim();
-            if (!code || !name) continue;
+            if (!code || !name || publishedSolutionCodes.has(code.toUpperCase())) continue;
             const subjectKey = `${code}||${name}`;
             if (!s.subjects.has(subjectKey)) s.subjects.set(subjectKey, [name, code]);
           }
@@ -461,7 +487,8 @@ function writeRequestCatalog() {
 }
 
 function urlBlock(loc, lastmod, priority) {
-  return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
+  const xmlLoc = String(loc).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+  return `  <url>\n    <loc>${xmlLoc}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
 }
 
 function refreshSitemapSolutions(entries) {
@@ -480,13 +507,18 @@ function refreshSitemapSolutions(entries) {
     String(e.updatedAt || new Date().toISOString()).slice(0, 10),
     '0.8'
   ));
-  const hubBlock = urlBlock(`${SITE_URL}/paper-solutions`, new Date().toISOString().slice(0, 10), '0.9');
-  const all = [...kept, hubBlock, ...solutionBlocks].sort((a, b) => locOf(a).localeCompare(locOf(b)));
+  const hasReviewedSolutions = entries.some(e => e.reviewed);
+  const hubBlock = hasReviewedSolutions ? [urlBlock(`${SITE_URL}/paper-solutions`, new Date().toISOString().slice(0, 10), '0.9')] : [];
+  const all = [...kept, ...hubBlock, ...solutionBlocks].sort((a, b) => locOf(a).localeCompare(locOf(b)));
   fs.writeFileSync(file, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${all.join('\n')}\n</urlset>\n`);
 }
 
 function buildIndex() {
+  // Diploma paper solutions are publicly listed
+  // for the index and sitemap.
   const entries = publicSolutionEntries();
+  const reviewedCount = entries.filter(e => e.reviewed).length;
+  const hubIndexable = entries.length > 0 && reviewedCount === entries.length;
   const groups = new Map();
   for (const e of entries) {
     const key = `${e.code}||${e.subject}`;
@@ -504,7 +536,7 @@ function buildIndex() {
       <div class="grid">${g.items.map(e => `
         <article class="card" data-search="${esc((groupSearch + ' ' + e.label + ' ' + e.year + ' ' + e.paperId + ' ' + e.updatedAt).toLowerCase())}" data-year="${esc(e.year || '')}">
           <div class="card-top">
-            <span class="pill ${e.reviewed ? 'verified' : ''}"><i class="fas fa-circle-check" aria-hidden="true"></i> ${e.reviewed ? 'Verified' : 'Model solution'}</span>
+            <span class="pill"><i class="fas fa-file-circle-check" aria-hidden="true"></i> Paper Solution</span>
             ${e.year ? `<span class="pill year">${esc(e.year)}</span>` : ''}
           </div>
           <h3>${esc(e.label)}</h3>
@@ -512,7 +544,7 @@ function buildIndex() {
           <p class="meta" title="Paper ID: ${esc(e.paperId)}">Paper ID: <span>${esc(e.paperId)}</span>${e.updatedAt ? ` · Updated ${esc(String(e.updatedAt).slice(0, 10))}` : ''}</p>
           <div class="card-actions">
             <a class="btn primary" href="${esc(e.url)}"><i class="fas fa-book-reader" aria-hidden="true"></i> Read solution</a>
-            ${e.hasPdf ? `<a class="btn" href="${esc(e.pdf)}" target="_blank" rel="noopener"><i class="fas fa-download" aria-hidden="true"></i> PDF</a>` : ''}
+            ${e.hasPdf ? `<a class="btn" href="${esc(e.originalPaper)}" target="_blank" rel="noopener"><i class="fas fa-file-pdf" aria-hidden="true"></i> Find paper on GTU</a>` : ''}
           </div>
         </article>`).join('')}</div>
     </section>`;
@@ -529,7 +561,10 @@ function buildIndex() {
   const years = [...new Set(entries.map(e => String(e.year || '')).filter(Boolean))].sort((a, b) => b.localeCompare(a));
   const yearChips = years.map(y => `<button class="chip" type="button" data-year="${esc(y)}" aria-pressed="false">${esc(y)}</button>`).join('');
   const subjectList = [...groups.values()].map(g => `${g.subject} (${g.code})`).join(', ');
-  const pageDescription = `Read ${entries.length} free GTU previous-year paper solutions with step-by-step, marks-wise answers. ${groups.size} subjects, printable as PDF.`;
+  const allReviewed = entries.length > 0 && reviewedCount === entries.length;
+  const pageDescription = entries.length
+    ? `Read ${entries.length} GTU Diploma model paper solutions across ${groups.size} subjects. Compare the worked answers with the original GTU paper and current syllabus.`
+    : 'Request a GTU Diploma paper solution. The original syllabus and question papers remain the authority.';
   const fullDescription = `${pageDescription} Covers ${subjectList}.`;
   const dateModified = entries.map(e => String(e.updatedAt || '')).filter(Boolean).sort().pop();
   const faqItems = [
@@ -606,10 +641,10 @@ function buildIndex() {
 <meta charset="utf-8" />
 <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>GTU Paper Solutions | Solved Previous Year Papers - Khudkibook</title>
+<title>GTU Diploma Paper Solutions | Khudkibook</title>
 <meta name="description" content="${esc(pageDescription)}" />
 <meta name="keywords" content="GTU paper solutions, GTU solved papers, GTU previous year solved question papers, diploma engineering paper solutions, GTU exam answer sheet, khudkibook solved papers" />
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<meta name="robots" content="${hubIndexable ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' : 'noindex, follow'}" />
 <meta name="author" content="Khudkibook" />
 <meta name="language" content="English" />
 <meta name="geo.region" content="IN-GJ" />
@@ -617,15 +652,15 @@ function buildIndex() {
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Khudkibook" />
 <meta property="og:locale" content="en_IN" />
-<meta property="og:title" content="GTU Paper Solutions | Solved Previous Year Papers - Khudkibook" />
-<meta property="og:description" content="Read ${entries.length} step-by-step GTU solved papers online, free to print as PDF. Covers ${groups.size} subjects." />
+<meta property="og:title" content="GTU Diploma Paper Solutions | Khudkibook" />
+<meta property="og:description" content="${esc(pageDescription)}" />
 <meta property="og:url" content="${SITE_URL}/paper-solutions" />
 <meta property="og:image" content="${SITE_URL}/assets/brand/khudkibook-logo.png" />
 <meta property="og:image:alt" content="Khudkibook GTU Paper Solutions" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:site" content="@khudkibook" />
-<meta name="twitter:title" content="GTU Paper Solutions | Solved Previous Year Papers - Khudkibook" />
-<meta name="twitter:description" content="Read step-by-step GTU solved papers online, free to print as PDF." />
+<meta name="twitter:title" content="GTU Diploma Paper Solutions | Khudkibook" />
+<meta name="twitter:description" content="${esc(pageDescription)}" />
 <meta name="twitter:image" content="${SITE_URL}/assets/brand/khudkibook-logo.png" />
 <link rel="canonical" href="${SITE_URL}/paper-solutions" />
 <script type="application/ld+json">${structuredData}</script>
@@ -720,22 +755,22 @@ function buildIndex() {
 </style>
 </head>
 <body class="solutions-page">
-<nav id="nav"></nav>
+<nav id="nav" class="navbar-root"></nav>
 <main>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/"><i class="fas fa-home" aria-hidden="true"></i> Home</a><span aria-hidden="true">/</span><span aria-current="page">Paper Solutions</span></nav>
   <header class="hero">
-    <span class="eyebrow"><i class="fas fa-file-check" aria-hidden="true"></i> Paper Solutions</span>
-    <h1>GTU Paper Solutions</h1>
-    <p>Step-by-step, marks-wise model answers for real GTU question papers. Pick a subject code, read the full solution online, and print it or save it as a PDF. Use the <a href="/papers">original question papers</a> first to attempt the paper yourself; solutions here are study aids, not official GTU answer keys.</p>
+    <span class="eyebrow"><i class="fas fa-file-check" aria-hidden="true"></i> Diploma Paper Solutions</span>
+    <h1>GTU Diploma Paper Solutions</h1>
+    <p>${entries.length ? 'Browse Khudkibook paper solutions for GTU Diploma papers. Use them to compare your method after attempting the original paper and verify important steps against the syllabus and your textbook.' : 'No Diploma paper solutions are available yet. Request a subject below, or use the linked official syllabus and question papers to study now.'} These are study aids, not official GTU answer keys.</p>
     <div class="hero-actions">
       <a class="btn primary" href="/papers"><i class="fas fa-file-alt" aria-hidden="true"></i> Original question papers</a>
       <a class="btn" href="/"><i class="fas fa-book" aria-hidden="true"></i> Browse subjects</a>
     </div>
-    <div class="stats"><span><strong>${entries.length}</strong> solved paper${entries.length === 1 ? '' : 's'}</span><span><strong>${groups.size}</strong> subject${groups.size === 1 ? '' : 's'}</span></div>
+    <div class="stats"><span><strong>${entries.length}</strong> paper solution${entries.length === 1 ? '' : 's'}</span><span><strong>${groups.size}</strong> subject${groups.size === 1 ? '' : 's'}</span></div>
   </header>
   <section class="request-card" aria-labelledby="request-heading">
     <h2 id="request-heading"><i class="fas fa-envelope-open-text" aria-hidden="true"></i> Request the next paper solution</h2>
-    <p id="request-help">Choose your branch, semester and subject so we know exactly which GTU paper to solve next. We read every request and prioritise the papers students ask for most.</p>
+    <p id="request-help">Choose your branch, semester and subject so we know exactly which GTU paper to solve next. Subjects with published solutions are hidden. We read every request and prioritise the papers students ask for most.</p>
     <form id="solution-request-form" aria-labelledby="request-heading" aria-describedby="request-help">
       <div class="request-grid">
         <label for="req-branch"><span>1. Branch</span><select id="req-branch" name="branch" required aria-describedby="request-help"><option value="">Loading branches…</option></select></label>
@@ -774,7 +809,7 @@ function buildIndex() {
   </section>
 </main>
 <footer id="footer"></footer>
-<script src="/ru444ts.js?v=3.1"></script>
+<script src="/ru444ts.js?v=20261219-nav-1"></script>
 <script>
 (function(){
   function escHtml(value){
@@ -987,7 +1022,7 @@ function buildIndex() {
   const out = path.join(ROOT, 'public', 'paper-solutions.html');
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, html);
-  writeRequestCatalog();
+  writeRequestCatalog(entries);
   refreshSearchIndex(entries);
   refreshSitemapSolutions(entries);
   console.log(`✓ Built ${out} (${entries.length} published solution${entries.length === 1 ? '' : 's'})`);
@@ -1051,7 +1086,7 @@ function main() {
     const publicHtml = path.join(publicDir, `${paperId}.html`);
     fs.copyFileSync(htmlPath, publicHtml);
     console.log(`✓ Published ${publicHtml}`);
-    buildIndex();
+    if (process.env.SKIP_SOLUTION_INDEX !== '1') buildIndex();
   }
   return { htmlPath, jsonPath };
 }

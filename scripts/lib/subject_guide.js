@@ -113,14 +113,16 @@ function parsePapers(html) {
     const re = /<a\b[^>]*>([\s\S]*?)<\/a>/gi;
     let m;
     while ((m = re.exec(html))) {
+        if (/href=["'][^"']*\/papers\//i.test(m[0])) continue;
         const text = m[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-        if (!/Exam Paper|Question Paper|Solved Paper/i.test(text)) continue;
+        if (!/Exam Paper|Question Paper/i.test(text)) continue;
         if (/Coming Soon/i.test(text)) continue;
         if (seen.has(text)) continue;
         seen.add(text);
         labels.push(text);
     }
-    const solved = /href="[^"]*\/papers\/[^"]*\.pdf"/i.test(html);
+    // The generator emits the solutions modal only for editor-reviewed answers.
+    const solved = /id="modal-solutions"/i.test(html);
     return { labels, solved };
 }
 
@@ -176,7 +178,7 @@ function renderSubjectGuide(code, html) {
     const source = units.length
         ? `the official GTU syllabus for code ${esc(code)}${papers.labels.length ? ' and the question papers linked on this page' : ''}`
         : `the question papers linked on this page for code ${esc(code)}`;
-    const lead = `This guide compiles the ${leadBits.length ? joinList(leadBits) : 'available material'} published for <strong>${esc(name)}</strong>${place ? ` (${esc(place)})` : ''} into a revision plan. Everything below is drawn from ${source}.`;
+    const lead = `This page organises the ${leadBits.length ? joinList(leadBits) : 'available material'} published for <strong>${esc(name)}</strong>${place ? ` (${esc(place)})` : ''} into a revision checklist. Course facts, unit titles and paper labels come from ${source}; the preparation suggestions are general Khudkibook guidance.`;
 
     const factsRow = `
                 <dl class="kb-subject-guide-facts">
@@ -212,7 +214,7 @@ function renderSubjectGuide(code, html) {
         const recent = papers.labels.slice(0, 3);
         paperBlock = `
                 <h3>Practice with the previous-year papers</h3>
-                <p>This page links ${papers.labels.length} paper${papers.labels.length === 1 ? '' : 's'}${recent.length ? `, starting with ${esc(joinList(recent))}` : ''}. Sit the most recent paper first under real exam conditions — ${facts.semester ? 'same duration and marks as your semester exam' : 'timed and without notes'} — then use the older papers to drill the topics you lost marks on.${papers.solved ? ' At least one solved paper is available on this page, so compare your answers against a worked solution before moving on.' : ''}</p>`;
+                <p>This page links ${papers.labels.length} paper${papers.labels.length === 1 ? '' : 's'}${recent.length ? `, starting with ${esc(joinList(recent))}` : ''}. Attempt the most recent paper using its printed duration and marking guidance. Review mistakes against the syllabus, then use older linked papers to practise weaker topics.${papers.solved ? ' An editor-reviewed solution is linked on this page for checking your working.' : ''}</p>`;
     } else {
         paperBlock = `
                 <h3>Practice with the previous-year papers</h3>
@@ -228,7 +230,7 @@ function renderSubjectGuide(code, html) {
         planSteps.push('Revise in the order of the checklist above, starting with the heaviest units and leaving the shortest unit for the final pass.');
     }
     if (papers.labels.length) {
-        planSteps.push('Attempt the latest paper in one sitting, mark it honestly, and list every topic that cost you marks.');
+        planSteps.push('Attempt the latest linked paper in one sitting, follow the duration stated on that paper, and list every topic that cost you marks.');
         planSteps.push(`Use the remaining ${Math.max(papers.labels.length - 1, 0)} paper${papers.labels.length - 1 === 1 ? '' : 's'} for timed practice, and re-read the matching syllabus topics after each attempt.`);
     } else {
         planSteps.push('Write your own short-answer questions from the topic list and answer them without notes before the exam.');
@@ -245,7 +247,7 @@ function renderSubjectGuide(code, html) {
                 <ol class="kb-subject-guide-plan">
                     ${planSteps.map((s) => `<li>${esc(s)}</li>`).join('\n                    ')}
                 </ol>
-                <p class="kb-subject-guide-note">Compiled automatically from the official GTU syllabus (code ${esc(code)}) and the question papers published by GTU. Nothing on this page is invented; check the linked PDF for the authoritative wording.</p>
+                <p class="kb-subject-guide-note">The course details and linked paper labels are compiled from GTU material for code ${esc(code)}. Revision suggestions are general guidance, not official GTU instructions. Check the linked PDFs for current syllabus wording and exam details.</p>
             </div>
         </section>
 

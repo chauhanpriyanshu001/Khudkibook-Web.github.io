@@ -9,11 +9,33 @@
   "hosting": [
     {
       "target": "main",
-      "public": "public",
+      "public": ".firebase-hosting",
       "ignore": [
         "firebase.json",
         "**/.*",
         "**/node_modules/**",
+        "papers/3130006/**",
+        "papers/3170721/**",
+        "papers/3700002/**",
+        "blog/gtu-current-term-extension-form.html",
+        "blog/gtu-winter-2026-exam-dates-schedule.html",
+        "blog/gtu-winter-2026-term-extension-form.html",
+        "blog/gtu-winter-2026-exam-form-instructions.html",
+        "blog/gtu-recheck-result-summer-2026.html",
+        "blog/gtu-recheck-result-winter-2026.html",
+        "BE/biotechnology/sem5/XXm91o9Y",
+        "ME/power-electronics/sem2/XXj7ddcS",
+        "templates/**",
+        "admin/**",
+        "admin-panel/**",
+        "**/.env*",
+        "**/*credentials*.json",
+        "**/*service-account*.json",
+        "**/*.map",
+        "**/*.log",
+        "**/*.bak",
+        "**/*_backup.*",
+        "instagram-gtu-notices-caption.txt",
         "**/site_db*.json",
         "**/crawled_*.json",
         "**/*_backup.json"
@@ -21,6 +43,11 @@
       "cleanUrls": true,
     "trailingSlash": false,
     "redirects": [
+      {
+        "source": "/papers",
+        "destination": "/paper-solutions",
+        "type": 301
+      },
       {
         "source": "/index.html",
         "destination": "/",
@@ -34,16 +61,6 @@
       {
         "source": "/betesting/:path*",
         "destination": "/:path*",
-        "type": 301
-      },
-      {
-        "source": "/admin",
-        "destination": "/admin-panel/",
-        "type": 301
-      },
-      {
-        "source": "/admin/index.html",
-        "destination": "/admin-panel/",
         "type": 301
       }
     ],

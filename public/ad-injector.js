@@ -31,9 +31,11 @@
     // near-empty screens such as login, rewards and short policy stubs.
     minContentWords: 300,
     slots: {
-      // 1. Top High-Viewability Leaderboard (Desktop / Tablet only)
+      // Auto Ads handles overlays and broad page coverage. Keep one curated
+      // in-content unit instead of stacking fixed header and footer units.
+      // 1. Top Leaderboard (disabled; keep the shared header clear)
       topLeaderboard: {
-        enabled: true,
+        enabled: false,
         disableOnMobile: true, // Turn OFF on mobile (< 768px) to preserve UX
         slotId: '4067607591',
         format: 'auto',
@@ -48,9 +50,9 @@
         minHeight: '250px',
         className: 'ad-in-content'
       },
-      // 3. Bottom Pre-Footer Slot (High viewability at bottom of page)
+      // 3. Bottom Banner (disabled; Auto Ads handles anchor placements)
       bottomBanner: {
-        enabled: true,
+        enabled: false,
         slotId: '4067607591',
         format: 'auto',
         minHeight: '90px',
@@ -97,11 +99,10 @@
   /**
    * Load the AdSense library, once, on demand.
    *
-   * `public/templates/base.html` loads this file but deliberately does NOT load
-   * pagead/js/adsbygoogle.js itself, and the hand-written pages (about, contact,
-   * ddcet, papers, syllabus) used to carry their own <script> tag for it. Pushing
-   * to a window.adsbygoogle queue with no library behind it renders nothing, so
-   * ownership of the tag belongs here, next to the code that pushes.
+   * `public/templates/base.html` does not load pagead/js/adsbygoogle.js. The
+   * homepage carries Google's site-verification loader; other qualifying pages
+   * load it here on their first ad push. Pushing to a queue with no library
+   * behind it renders nothing, so the injector owns loading on those pages.
    *
    * It is fetched on first push rather than at load, so a page that fails
    * pageHasPublishableContent() costs no AdSense request at all.
@@ -190,12 +191,11 @@
    *     worth showing an advertiser either. This also covers 404s and the stale
    *     artifacts swept by scripts/noindex_orphans.js, which no structural check
    *     here would otherwise recognise.
-   *  2. A generated subject page needs either reviewed editorial copy
-   *     (`.kb-subject-editorial`) or a compiled study guide (`.kb-subject-guide`)
-   *     over at least 3 parsed syllabus units plus real paper links. Book and
-   *     paper links alone do not qualify a mass-produced page for ads. This
-   *     mirrors `isLowValueSubjectPage()` in scripts/lib/seo.js, which drives
-   *     indexing and the sitemap.
+   *  2. A generated subject page needs reviewed, subject-specific editorial
+   *     copy (`.kb-subject-editorial`). The compiled study guide remains a
+   *     useful on-page study aid, but its repeated automated structure does not
+   *     qualify thousands of pages for search indexing or ads. This mirrors
+   *     `isLowValueSubjectPage()` in scripts/lib/seo.js.
    *  3. Self-declared AI study material is held back until reviewed.
    *
    * Rules 1 and 2 must move together with the build so a page can never be
@@ -205,6 +205,11 @@
     var robotsMeta = document.querySelector('meta[name="robots"]');
     if (robotsMeta && /noindex/i.test(robotsMeta.getAttribute('content') || '')) return false;
     if (AD_CONFIG.guardAiGenerated && /AI-generated study material/i.test(document.title || '')) return false;
+
+    // Keep ads off privacy/legal disclosures and contact routes. These pages
+    // exist for transparency and support, not as ad inventory.
+    var path = (window.location.pathname || '/').replace(/\/+$/, '').toLowerCase();
+    if (/^\/(?:privacy(?:policy|-policy)|terms(?:ofservice|-of-service)|disclaimer|dmca|contact)(?:\.html)?$/.test(path)) return false;
 
     // `base.html` renders <main id="main-content">; some pages still on disk
     // predate that and carry a bare <main>, so fall back to the tag name.
@@ -221,13 +226,8 @@
     // Reviewed editorial copy written for this subject.
     if (main.querySelector('.kb-subject-editorial')) return true;
 
-    // Data-derived value: the same tier used by isLowValueSubjectPage().
-    var hasGuide = !!main.querySelector('.kb-subject-guide');
-    var units = main.querySelectorAll('.kb-unit').length;
-    var paperSoon = /Papers?\s*\(Soon\)/i.test(main.textContent || '');
-    if (hasGuide && units >= 3 && !paperSoon) return true;
-
-    // No ad unit on a catalog subject page that failed the content gate.
+    // A generated subject page may have a useful data-derived study guide, but
+    // ads only run after reviewed, subject-specific editorial has been added.
     return false;
   }
 
@@ -276,17 +276,32 @@
       }
     }
 
-    // 2. In-Content Slot Injection
+    // One in-content unit per useful page layout. Keep it outside linked
+    // subject grids and away from subject resource controls.
     if (AD_CONFIG.slots.inContent.enabled && !document.querySelector('.kb-ad-inContent') && !document.querySelector('.ad-in-content')) {
-      var inContentAnchor = document.querySelector('.rec-module') || 
-                            document.querySelector('#sem-cards') || 
-                            document.querySelector('.feature-grid') || 
-                            document.querySelector('#mainbooks') || 
-                            document.querySelector('.sydrp');
+      var inContentAnchor = document.querySelector('#sem-cards');
+      if (inContentAnchor) {
+        // Place the unit before the full materials section, including its heading.
+        inContentAnchor = inContentAnchor.parentNode;
+      } else {
+        inContentAnchor = document.querySelector('.rec-module') ||
+                          document.querySelector('#features-section');
+      }
+
       if (inContentAnchor && inContentAnchor.parentNode) {
         var midAd = createAdElement('inContent', AD_CONFIG.slots.inContent);
         inContentAnchor.parentNode.insertBefore(midAd.wrapper, inContentAnchor);
         observeAndPush(midAd.ins);
+      } else {
+        // Branch landing pages have semester cards but no shared section ID.
+        var semesterLink = document.querySelector('main .sem-card-link');
+        var semesterGrid = semesterLink && semesterLink.closest('.maniwrraper');
+        var semesterSection = semesterGrid && semesterGrid.parentNode;
+        if (semesterSection && semesterSection.parentNode) {
+          var branchAd = createAdElement('inContent', AD_CONFIG.slots.inContent);
+          semesterSection.parentNode.insertBefore(branchAd.wrapper, semesterSection.nextSibling);
+          observeAndPush(branchAd.ins);
+        }
       }
     }
 

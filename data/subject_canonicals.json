@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T14:22:53.784Z",
+  "generatedAt": "2026-12-16T07:21:49.014Z",
   "note": "One canonical URL per GTU course code. Non-primary subject pages are noindex+canonical to this URL.",
   "codes": {
     "310004": {
@@ -44986,7 +44986,7 @@
       ]
     },
     "4341601": {
-      "primary": "https://khudkibook.in/it/sem4/essentialsofdigitalmarketing",
+      "primary": "https://khudkibook.in/it/sem4/essentialsofDigitalmarketing",
       "primaryPage": "it/sem4/essentialsofDigitalmarketing.html",
       "duplicates": [
         "it/sem4/4341601.html",

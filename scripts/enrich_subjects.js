@@ -8,8 +8,9 @@
  * not run on every change.
  *
  * Only subjects with an entry are touched. A subject without reviewed copy stays
- * syllabus-only and is `noindex` (see scripts/fix_indexing.js), so the indexable
- * set is exactly the pages the site can stand behind.
+ * available to visitors, but is `noindex` and receives no ads (see
+ * scripts/fix_indexing.js), so the indexable set is exactly the pages the site
+ * can stand behind.
  *
  * The block is stripped and re-inserted, so re-running after editing the JSON
  * updates every page without duplicating copy.

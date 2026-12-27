@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Allow: /data/gtu_academic_calendar.json
+Allow: /data/branches.json
 Disallow: /admin/
 Disallow: /admin-panel/
 Disallow: /books/

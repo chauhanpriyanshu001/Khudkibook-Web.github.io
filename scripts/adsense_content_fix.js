@@ -37,6 +37,15 @@ const SKIP_DIRS = new Set(['books', 'data', 'assets', 'icons', 'templates']);
  * contains both.
  */
 const REPLACEMENTS = [
+    // Correct the known misspellings in subject names, metadata and cards.
+    ['Production Planning, Managment & Control', 'Production Planning, Management & Control'],
+    ['Production Planning, Managment &amp; Control', 'Production Planning, Management &amp; Control'],
+    ['Motor Vehicle Acts & Loss Assesment', 'Motor Vehicle Acts & Loss Assessment'],
+    ['Quality Assessment & Analisys', 'Quality Assessment & Analysis'],
+    ['Quality Assessment &amp; Analisys', 'Quality Assessment &amp; Analysis'],
+    ['Quality Assesment Analysis', 'Quality Assessment Analysis'],
+    ['Environmental Impact Assesment', 'Environmental Impact Assessment'],
+
     // Dominant subject-page boilerplate (~33k pages).
     [
         'Get the full GTU study material, English & Gujarati textbook PDFs, syllabus curriculum, and solved previous year question papers.',

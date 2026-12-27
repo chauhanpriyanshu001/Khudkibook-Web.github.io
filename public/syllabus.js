@@ -1,19 +1,51 @@
-console.log("Jai shree Ram")
+(() => {
+  const branchSelect = document.getElementById('branch');
+  const semesterSelect = document.getElementById('semester');
+  const submit = document.getElementById('submit');
+  const status = document.getElementById('directory-status');
+  const dataElement = document.getElementById('kb-diploma-directory-data');
+  if (!branchSelect || !semesterSelect || !submit || !dataElement) return;
 
-var branch=document.getElementById("branch")
-var semester=document.getElementById("semester")
-var submit=document.getElementById("submit")
-var head=document.querySelectorAll(".contenthh")
-var table=document.getElementById("table")
-submit.addEventListener("click",()=>{
-   branch= head[0].innerHTML=branch.value
-   semester=  head[1].innerHTML=semester.value
+  let branches = [];
+  try {
+    branches = JSON.parse(dataElement.textContent || '[]');
+  } catch (_) {
+    if (status) status.textContent = 'The Diploma directory could not be loaded. Please return to the home page.';
+    return;
+  }
 
-    if(branch=="none" || semester=="none"){}
-    if(branch=="it" || semester=="3" || year=="2021-22"){
-        var html=' <tr><th>Subject</th><th>Marks</th><th>Credit</th><th>Download</th></tr><tr> <td>Advance Python Programming</td> <td>150</td><td>5</td><td> <a href="#">Download</a> </td> </tr>    <tr><td>Linux Operating System</td><td>150</td><td>5</td><td> <a href="#">Download</a> </td></tr><tr><td>Database Management</td><td>150</td><td>5</td> <td> <a href="#">Download</a> </td> </tr><tr> <td>Fundamental of Software Development</td> <td>150</td> <td>4</td><td> <a href="#">Download</a> </td> </tr> <tr> <td>Seminar</td><td>50</td> <td>2</td> <td> <a href="#">Download</a> </td></tr>'
-table.innerHTML+=html
-        
+  const branchById = new Map(branches.map(branch => [branch.id, branch]));
+
+  function updateSemesterOptions() {
+    const branch = branchById.get(branchSelect.value);
+    semesterSelect.replaceChildren(new Option('Choose a semester', ''));
+    for (const semester of branch?.semesters || []) {
+      semesterSelect.add(new Option(semester.label, String(semester.number)));
     }
+    semesterSelect.disabled = !branch || !branch.semesters.length;
+    if (status) {
+      status.textContent = branch
+        ? `Choose an available semester for ${branch.name}.`
+        : 'Choose a Diploma branch and semester to open its subject directory.';
+    }
+  }
 
-})
+  branchSelect.addEventListener('change', updateSemesterOptions);
+  semesterSelect.addEventListener('change', () => {
+    if (!status) return;
+    const branch = branchById.get(branchSelect.value);
+    const semester = branch?.semesters.find(item => String(item.number) === semesterSelect.value);
+    status.textContent = semester ? `${branch.name} · ${semester.label}` : 'Choose an available semester.';
+  });
+
+  submit.addEventListener('click', event => {
+    event.preventDefault();
+    const branch = branchById.get(branchSelect.value);
+    const semester = branch?.semesters.find(item => String(item.number) === semesterSelect.value);
+    if (!semester) {
+      if (status) status.textContent = 'Choose a branch and an available semester first.';
+      return;
+    }
+    window.location.assign(semester.route);
+  });
+})();

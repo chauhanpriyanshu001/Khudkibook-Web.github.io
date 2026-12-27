@@ -1,8 +1,8 @@
 /**
  * Regenerates public/sitemap.xml from the generated HTML files.
  * Uses each page's canonical URL so slug duplicates and aliases are
- * automatically collapsed, and skips noindex pages (including unreviewed
- * subject pages and catalog directory pages).
+ * automatically collapsed, and skips noindex pages, thin subject stubs and
+ * duplicate aliases.
  *
  * Usage: node scripts/gen_sitemap.js
  */
@@ -31,6 +31,7 @@ try {
 }
 
 const SKIP_DIRS = new Set(['templates', 'data', 'assets', 'icons']);
+const SKIP_FILES = new Set();
 
 function walk(dir, out = []) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -41,6 +42,7 @@ function walk(dir, out = []) {
             if (SKIP_DIRS.has(first)) continue;
             walk(abs, out);
         } else if (entry.isFile() && entry.name.toLowerCase().endsWith('.html')) {
+            if (SKIP_FILES.has(rel.split(path.sep).join('/'))) continue;
             out.push(abs);
         }
     }
@@ -57,16 +59,19 @@ function isNoindex(html) {
     return !!m && /noindex/i.test(m[1]);
 }
 
-// A page is a "thin placeholder" when its book material is still a "Coming Soon"
-// stub with no real book or paper link. Such pages add no unique value and drag
-// down content quality signals, so they stay out of the sitemap; `noindex_pass`
-// puts the matching directive in the page itself.
+// A page is a "thin placeholder" when its book and paper buttons are empty and
+// it has no reviewed copy or substantial multi-unit syllabus guide. Such pages
+// stay out of the sitemap; the shared SEO gate applies the matching directive.
 // Only generated subject pages qualify -- never blog posts, indexes or other
 // pages, which may legitimately mention "Coming Soon" or ship it inside inline
 // scripts.
 
 function w3cDate(ms) {
     return new Date(ms).toISOString().split('T')[0];
+}
+
+function xmlEscape(value) {
+    return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
 }
 
 // Priority/changefreq are matched against clean (slashless) paths, since that is
@@ -79,6 +84,7 @@ function priorityFor(loc, isRoot) {
     // The live GTU notices page is the site's news surface and is rewritten
     // whenever GTU publishes a circular, so it deserves to be recrawled often.
     if (/^\/gtu-notices$/.test(pathOnly)) return '0.9';
+    if (/^\/academic-calendar$/.test(pathOnly)) return '0.9';
     if (/homepage$/.test(pathOnly)) return '0.8';
     return '0.6';
 }
@@ -87,6 +93,7 @@ function changeFreqFor(loc, isRoot) {
     const pathOnly = loc.replace(SITE_URL, '');
     if (isRoot || loc === SITE_URL + '/') return 'weekly';
     if (/^\/gtu-notices$/.test(pathOnly)) return 'hourly';
+    if (/^\/academic-calendar$/.test(pathOnly)) return 'daily';
     if (/homepage$/.test(pathOnly)) return 'weekly';
     return 'monthly';
 }
@@ -176,9 +183,27 @@ function buildLastmodMap() {
 }
 
 const lastmodByPath = buildLastmodMap();
+// When the sitemap is built from a working tree before its changes are
+// committed, git log still reports the previous content date. Use the file
+// timestamp only for paths changed relative to HEAD; clean checkout files keep
+// their committed dates and therefore do not all appear freshly updated in CI.
+function buildDirtyPathSet() {
+    try {
+        const out = execFileSync('git', ['diff', '--name-only', 'HEAD', '--'], {
+            cwd: ROOT_DIR,
+            encoding: 'utf8',
+            stdio: ['ignore', 'pipe', 'ignore']
+        });
+        return new Set(out.split(/\r?\n/).filter(Boolean).map(p => p.split(path.sep).join('/')));
+    } catch (_) {
+        return new Set();
+    }
+}
+const dirtyPaths = buildDirtyPathSet();
 const lastmodFor = (file, fallbackMs) => {
     if (!lastmodByPath) return fallbackMs;
     const rel = path.relative(ROOT_DIR, file);
+    if (dirtyPaths.has(rel.split(path.sep).join('/'))) return fallbackMs;
     const iso = lastmodByPath.get(rel);
     if (iso) {
         const t = Date.parse(iso);
@@ -197,7 +222,7 @@ const entries = [...seen.entries()]
         } catch (e) {
             mtime = Date.now();
         }
-        return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${w3cDate(mtime)}</lastmod>\n    <changefreq>${changeFreqFor(loc, isRoot)}</changefreq>\n    <priority>${priorityFor(loc, isRoot)}</priority>\n  </url>`;
+        return `  <url>\n    <loc>${xmlEscape(loc)}</loc>\n    <lastmod>${w3cDate(mtime)}</lastmod>\n    <changefreq>${changeFreqFor(loc, isRoot)}</changefreq>\n    <priority>${priorityFor(loc, isRoot)}</priority>\n  </url>`;
     });
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>

@@ -18,7 +18,7 @@
     "audit": "node scripts/content_audit.js",
     "quality-gate": "node scripts/quality_gate.js",
     "check:links": "node scripts/sync_to_app.js --check",
-    "adsense-fix": "node scripts/prune_junk.js && node scripts/enrich_subjects.js && node scripts/enrich_pages.js && node scripts/enrich_subject_data.js && node scripts/fix_indexing.js && node scripts/dedupe_subjects.js && node scripts/fix_indexing.js && node scripts/gen_sitemap.js",
+    "adsense-fix": "node scripts/prune_junk.js && node scripts/enrich_subjects.js && node scripts/enrich_pages.js && node scripts/enrich_subject_data.js && node scripts/fix_empty_material_states.js && node scripts/fix_indexing.js && node scripts/dedupe_subjects.js && node scripts/fix_indexing.js && node scripts/gen_sitemap.js",
     "indexing": "node scripts/fix_indexing.js",
     "noindex-orphans": "node scripts/noindex_orphans.js",
     "sync:app": "node scripts/sync_to_app.js"

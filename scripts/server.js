@@ -1,11 +1,17 @@
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
-const { exec, execFileSync } = require('child_process');
+const { exec, execFile, execFileSync } = require('child_process');
 const multer = require('multer');
 const { PDF_CACHE_VERSION } = require('./ai_book/build_solution_page');
 const app = express();
 const PORT = process.env.PORT || 3001;
+// This application exposes unauthenticated build, crawl, content-editing and
+// AI-job APIs for local development. Never bind it to a LAN/public interface.
+const HOST = '127.0.0.1';
+if (process.env.HOST && !['127.0.0.1', 'localhost', '::1'].includes(process.env.HOST)) {
+    throw new Error('Refusing to expose the private Khudkibook admin server outside localhost.');
+}
 
 app.disable('x-powered-by');
 app.use((req, res, next) => {
@@ -16,8 +22,18 @@ app.use((req, res, next) => {
     next();
 });
 
+// The template is a build source, not a public page. Keep it unreachable in
+// local development too; Firebase Hosting also excludes templates/**.
+app.use(['/templates', '/admin-panel'], (_req, res) => res.sendStatus(404));
+
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ limit: '50mb', extended: true }));
+
+// API responses must always reflect live admin/paper state (no browser caching).
+app.use('/api', (req, res, next) => {
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+    next();
+});
 
 const PUBLIC_DIR = path.join(__dirname, '../public');
 
@@ -44,8 +60,12 @@ app.use(express.static(PUBLIC_DIR, {
     }
 }));
 
-// Serve the Admin Panel at /admin
-app.use('/admin', express.static(path.join(__dirname, '../admin-panel')));
+// Serve the Admin Panel at /admin (never cache admin HTML/JS so fixes show up immediately)
+app.use('/admin', express.static(path.join(__dirname, '../admin-panel'), {
+    setHeaders: (res) => {
+        res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+    }
+}));
 
 const DATA_FILE = path.join(__dirname, '../data/site_db.json');
 const PDF_LAB_ROOT = path.join(__dirname, '../data/ai_books_lab');
@@ -186,6 +206,15 @@ for (const type of ['notices', 'syllabus', 'papers', 'sync']) {
     });
 }
 
+// Academic calendar sync: rebuild from official GTU academic-calendar circulars.
+app.post('/api/calendar/sync', (req, res) => {
+    console.log('/api/calendar/sync triggered');
+    const { buildCalendar } = require('./monitor/academic_calendar');
+    buildCalendar({ log: (m) => console.log(String(m)), limit: 60, force: !!req.body?.force })
+        .then(result => res.json({ status: 'success', ...result }))
+        .catch(err => res.status(500).json({ status: 'error', message: err.message }));
+});
+
 // ============================ Phase 4: AI Book Job Runner ============================
 const { spawn } = require('child_process');
 const crypto = require('crypto');
@@ -196,7 +225,7 @@ const AI_RUN_SCRIPT = path.join(__dirname, 'ai_book', 'run_subject.js');
 const AI_BOOK_DEFS = path.join(__dirname, '../data/ai_books');
 const AI_PUBLIC_BOOKS = path.join(__dirname, '../public/books');
 const { analyzeMermaid, repairMarkdown } = require('./ai_book/mermaid_fix');
-const { listPapers, paperId } = require('./ai_book/parse_paper');
+const { listPapers, paperId, subjectMeta } = require('./ai_book/parse_paper');
 
 function loadAiConfig() {
   try { return JSON.parse(fs.readFileSync(AI_CONFIG_FILE, 'utf8')); } catch (_) {
@@ -585,7 +614,7 @@ function buildAiCatalog() {
             if (!code) continue;
             let g = groups.get(code);
             if (!g) {
-                g = { code, name: sub.name || `Subject ${code}`, slug: sub.slug || code, page: null, placements: 0, realBook: false, hasSyllabus: false, hasPapers: false, hasSolutions: false, solutionCount: 0, paperLinks: new Set(), branchList: [] };
+                g = { code, name: sub.name || `Subject ${code}`, slug: sub.slug || code, page: null, placements: 0, realBook: false, hasSyllabus: false, hasPapers: false, hasSolutions: false, solutionCount: 0, paperLinks: new Set(), branchList: [], placementList: [] };
                 groups.set(code, g);
             }
             g.placements++;
@@ -600,6 +629,14 @@ function buildAiCatalog() {
             if (g.page === null) g.page = `/${b.id || ''}/${s.id || ''}/${(sub.slug || code)}.html`;
             const branchLabel = `${u.name || ''} ${b.name || b.shortName || ''}  ·  ${s.name || ''}`.trim();
             if (g.branchList.length < 60 && !g.branchList.includes(branchLabel)) g.branchList.push(branchLabel);
+            const placementKey = `${u.id || u.name}|${d.id || d.name}|${b.id || b.name}|${s.id || s.name}`;
+            if (!g.placementList.some(p => p.key === placementKey)) g.placementList.push({
+                key: placementKey,
+                universityId: u.id || '', university: u.name || '',
+                domainId: d.id || '', domain: d.name || '',
+                branchId: b.id || '', branch: b.name || b.shortName || '',
+                semesterId: s.id || '', semester: s.name || ''
+            });
         }
     }
 
@@ -630,6 +667,43 @@ function buildAiCatalog() {
 }
 
 // ---- endpoints ----
+// Lightweight branch/semester index for the paper-solution browser. Keep this
+// separate from the AI book catalog: that catalog also scans every generated
+// book for quality issues and is much heavier than this navigation view needs.
+app.get('/api/ai/paper-browser', (req, res) => {
+    try {
+        const db = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
+        const domainId = String(req.query.domain || '');
+        const branchId = String(req.query.branch || '');
+        const semesterId = String(req.query.semester || '');
+        const withPapers = !!(domainId && branchId && semesterId);
+        const groups = new Map();
+        for (const u of db.universities || []) for (const d of u.domains || []) for (const b of d.branches || []) for (const s of b.semesters || []) {
+            if (domainId && String(d.id || d.name) !== domainId) continue;
+            if (branchId && String(b.id || b.name) !== branchId) continue;
+            if (semesterId && String(s.id || s.name) !== semesterId) continue;
+            for (const sub of s.subjects || []) {
+                const code = String(sub.code || '').trim();
+                if (!code) continue;
+                let g = groups.get(code);
+                if (!g) { g = { code, name: sub.name || `Subject ${code}`, placementList: [] }; groups.set(code, g); }
+                const key = `${u.id || u.name}|${d.id || d.name}|${b.id || b.name}|${s.id || s.name}`;
+                if (!g.placementList.some(p => p.key === key)) g.placementList.push({
+                    key, universityId: u.id || '', university: u.name || '',
+                    domainId: d.id || '', domain: d.name || '',
+                    branchId: b.id || '', branch: b.name || b.shortName || '',
+                    semesterId: s.id || '', semester: s.name || ''
+                });
+            }
+        }
+        const subjects = [...groups.values()].sort((a, b) => a.name.localeCompare(b.name) || a.code.localeCompare(b.code));
+        if (withPapers) for (const subject of subjects) subject.papers = listPapers(subject.code);
+        res.json({ status: 'success', subjects });
+    } catch (err) {
+        res.status(500).json({ status: 'error', message: err.message });
+    }
+});
+
 app.get('/api/ai/catalog', (req, res) => {
     try {
         let cat = buildAiCatalog();
@@ -658,7 +732,9 @@ app.get('/api/ai/catalog', (req, res) => {
 
 app.get('/api/ai/papers/:code', (req, res) => {
     try {
-        res.json({ status: 'success', code: String(req.params.code), papers: listPapers(String(req.params.code)) });
+        const code = String(req.params.code);
+        const meta = subjectMeta(code);
+        res.json({ status: 'success', code, subject: meta.subject || '', papers: listPapers(code) });
     } catch (err) {
         res.status(500).json({ status: 'error', message: err.message });
     }
@@ -678,6 +754,22 @@ app.get('/api/ai/papers/:code/:paper/pdf', (req, res) => {
     res.set('Cache-Control', 'private, max-age=3600');
     res.set('X-Content-Type-Options', 'nosniff');
     return res.sendFile(pdf);
+});
+
+app.post('/api/ai/deploy-hosting', (req, res) => {
+    execFile(process.execPath, [path.join(__dirname, 'deploy_hosting.js')], {
+        cwd: path.join(__dirname, '..'), maxBuffer: 20 * 1024 * 1024, encoding: 'utf8'
+    }, (err, stdout, stderr) => {
+        const out = String(stdout || '').trim();
+        const errOut = String(stderr || '').trim();
+        if (err) {
+            const tail = (errOut || out || err.message).split('\n').slice(-6).join('\n');
+            return res.status(500).json({ status: 'error', message: tail || 'Hosting deploy failed' });
+        }
+        const lines = (out + '\n' + errOut).trim().split('\n').filter(Boolean);
+        const summary = lines.find(l => l.includes('Deployed hosting:main')) || lines.slice(-1)[0] || 'Hosting deployed';
+        res.json({ status: 'success', message: summary, output: lines.slice(-4) });
+    });
 });
 
 app.post('/api/ai/papers/:code/review', (req, res) => {
@@ -995,11 +1087,11 @@ app.post('/api/ai/textbook-lab/jobs/:id/publish', (req, res) => {
     }
 });
 
-app.listen(PORT, () => {
+app.listen(PORT, HOST, () => {
     console.log(`
     =========================================
     KHUDKIBOOK PRIVATE ADMIN SYSTEM ACTIVE
-    Access: http://localhost:${PORT}
+    Access: http://${HOST}:${PORT}
     =========================================
     `);
 });

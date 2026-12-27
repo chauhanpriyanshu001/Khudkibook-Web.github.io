@@ -9,6 +9,7 @@ firebase-debug.*.log*
 
 # Firebase cache
 .firebase/
+.firebase-hosting/
 
 # Firebase config
 
@@ -87,3 +88,7 @@ data/subject_canonicals_all.json
 *.bak
 *.orig
 *.rej
+data/calendar_pdf_cache/
+data/site_db_backup_before_*.json
+data/gtu_archive_snapshot_latest.json
+firepit-log.txt

@@ -173,85 +173,10 @@ const modernNavbarHTML = `
     <ul class="nav-links-desktop">
         <li><a href="/" class="nav-item-link"><i class="fas fa-home"></i> Home</a></li>
         
-        <!-- Diploma Dropdown -->
-        <li class="nav-dropdown-wrapper">
-            <button class="nav-dropdown-btn" type="button">
-                <i class="fas fa-graduation-cap"></i> Diploma <i class="fas fa-chevron-down nav-chevron"></i>
-            </button>
-            <div class="nav-dropdown-panel">
-                <div class="dropdown-grid">
-                    <div class="dropdown-branch-item">
-                        <a href="/ithomepage.html" class="branch-title"><i class="fas fa-laptop-code"></i> Information Technology</a>
-                        <div class="sem-quick-links">
-                            <a href="/it/sem1/index.html">Sem 1</a>
-                            <a href="/it/sem2/index.html">Sem 2</a>
-                            <a href="/it/sem3/index.html">Sem 3</a>
-                            <a href="/it/sem4/index.html">Sem 4</a>
-                            <a href="/it/sem5/index.html">Sem 5</a>
-                            <a href="/it/sem6/index.html">Sem 6</a>
-                        </div>
-                    </div>
-                    <div class="dropdown-branch-item">
-                        <a href="/computerhomepage.html" class="branch-title"><i class="fas fa-desktop"></i> Computer Engineering</a>
-                        <div class="sem-quick-links">
-                            <a href="/computer/sem1/index.html">Sem 1</a>
-                            <a href="/computer/sem2/index.html">Sem 2</a>
-                            <a href="/computer/sem3/index.html">Sem 3</a>
-                            <a href="/computer/sem4/index.html">Sem 4</a>
-                            <a href="/computer/sem5/index.html">Sem 5</a>
-                            <a href="/computer/sem6/index.html">Sem 6</a>
-                        </div>
-                    </div>
-                    <div class="dropdown-branch-item">
-                        <a href="/civilhomepage.html" class="branch-title"><i class="fas fa-building"></i> Civil Engineering</a>
-                        <div class="sem-quick-links">
-                            <a href="/civil/sem1/index.html">Sem 1</a>
-                            <a href="/civil/sem2/index.html">Sem 2</a>
-                            <a href="/civil/sem3/index.html">Sem 3</a>
-                            <a href="/civil/sem4/index.html">Sem 4</a>
-                            <a href="/civil/sem5/index.html">Sem 5</a>
-                            <a href="/civil/sem6/index.html">Sem 6</a>
-                        </div>
-                    </div>
-                    <div class="dropdown-branch-item">
-                        <a href="/electricalhomepage.html" class="branch-title"><i class="fas fa-bolt"></i> Electrical Engineering</a>
-                        <div class="sem-quick-links">
-                            <a href="/electrical/sem1/index.html">Sem 1</a>
-                            <a href="/electrical/sem2/index.html">Sem 2</a>
-                            <a href="/electrical/sem3/index.html">Sem 3</a>
-                            <a href="/electrical/sem4/index.html">Sem 4</a>
-                            <a href="/electrical/sem5/index.html">Sem 5</a>
-                            <a href="/electrical/sem6/index.html">Sem 6</a>
-                        </div>
-                    </div>
-                    <div class="dropdown-branch-item">
-                        <a href="/mechanicalhomepage.html" class="branch-title"><i class="fas fa-cogs"></i> Mechanical Engineering</a>
-                        <div class="sem-quick-links">
-                            <a href="/mechanical/sem1/index.html">Sem 1</a>
-                            <a href="/mechanical/sem2/index.html">Sem 2</a>
-                            <a href="/mechanical/sem3/index.html">Sem 3</a>
-                            <a href="/mechanical/sem4/index.html">Sem 4</a>
-                            <a href="/mechanical/sem5/index.html">Sem 5</a>
-                            <a href="/mechanical/sem6/index.html">Sem 6</a>
-                        </div>
-                    </div>
-                    <div class="dropdown-branch-item">
-                        <a href="/chemicalhomepage.html" class="branch-title"><i class="fas fa-flask"></i> Chemical Engineering</a>
-                        <div class="sem-quick-links">
-                            <a href="/chemical/sem1/index.html">Sem 1</a>
-                            <a href="/chemical/sem2/index.html">Sem 2</a>
-                            <a href="/chemical/sem3/index.html">Sem 3</a>
-                            <a href="/chemical/sem4/index.html">Sem 4</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </li>
-
-        <li><a href="/BE/behomepage.html" class="nav-item-link"><i class="fas fa-university"></i> Degree (BE)</a></li>
         <li><a href="/paper-solutions" class="nav-item-link"><i class="fas fa-file-check"></i> Paper Solutions</a></li>
         <li><a href="/gtu-calculator" class="nav-item-link"><i class="fas fa-calculator"></i> GTU Calculator</a></li>
-        <li><a href="/gtu-notices.html" class="nav-item-link"><i class="fas fa-bullhorn"></i> GTU Notices</a></li>
+        <li><a href="/gtu-notices" class="nav-item-link"><i class="fas fa-bullhorn"></i> GTU Notices</a></li>
+        <li><a href="/academic-calendar" class="nav-item-link"><i class="fas fa-calendar-days"></i> Academic Calendar</a></li>
         <li><a href="/blog/" class="nav-item-link"><i class="fas fa-pen-nib"></i> Blog</a></li>
         <li><a href="/contribute" class="nav-item-link"><i class="fas fa-hands-helping"></i> Contribute</a></li>
     </ul>
@@ -278,72 +203,13 @@ const modernNavbarHTML = `
     </div>
     <div class="drawer-content">
         <a href="/" class="drawer-link"><i class="fas fa-home"></i> Home</a>
-        <a href="/BE/behomepage.html" class="drawer-link"><i class="fas fa-university"></i> Degree (BE)</a>
         <a href="/paper-solutions" class="drawer-link"><i class="fas fa-file-check"></i> Paper Solutions</a>
         <a href="/gtu-calculator" class="drawer-link"><i class="fas fa-calculator"></i> GTU Calculator</a>
-        <a href="/gtu-notices.html" class="drawer-link"><i class="fas fa-bullhorn"></i> GTU Notices</a>
+        <a href="/gtu-notices" class="drawer-link"><i class="fas fa-bullhorn"></i> GTU Notices</a>
+        <a href="/academic-calendar" class="drawer-link"><i class="fas fa-calendar-days"></i> Academic Calendar</a>
         <a href="/blog/" class="drawer-link"><i class="fas fa-pen-nib"></i> Blog</a>
         <a href="/rewards" class="drawer-link"><i class="fas fa-gift"></i> Rewards</a>
-        <a href="/contact.html" class="drawer-link"><i class="fas fa-envelope"></i> Contact Us</a>
-        
-        <div class="drawer-section-title"><i class="fas fa-graduation-cap"></i> Diploma Branches</div>
-        <div class="drawer-branch-list">
-            <div class="drawer-accordion">
-                <button class="accordion-header"><span>Information Technology</span> <i class="fas fa-chevron-down"></i></button>
-                <div class="accordion-body">
-                    <a href="/it/sem1/index.html">Semester 1</a>
-                    <a href="/it/sem2/index.html">Semester 2</a>
-                    <a href="/it/sem3/index.html">Semester 3</a>
-                    <a href="/it/sem4/index.html">Semester 4</a>
-                    <a href="/it/sem5/index.html">Semester 5</a>
-                    <a href="/it/sem6/index.html">Semester 6</a>
-                </div>
-            </div>
-            <div class="drawer-accordion">
-                <button class="accordion-header"><span>Computer Engineering</span> <i class="fas fa-chevron-down"></i></button>
-                <div class="accordion-body">
-                    <a href="/computer/sem1/index.html">Semester 1</a>
-                    <a href="/computer/sem2/index.html">Semester 2</a>
-                    <a href="/computer/sem3/index.html">Semester 3</a>
-                    <a href="/computer/sem4/index.html">Semester 4</a>
-                    <a href="/computer/sem5/index.html">Semester 5</a>
-                    <a href="/computer/sem6/index.html">Semester 6</a>
-                </div>
-            </div>
-            <div class="drawer-accordion">
-                <button class="accordion-header"><span>Civil Engineering</span> <i class="fas fa-chevron-down"></i></button>
-                <div class="accordion-body">
-                    <a href="/civil/sem1/index.html">Semester 1</a>
-                    <a href="/civil/sem2/index.html">Semester 2</a>
-                    <a href="/civil/sem3/index.html">Semester 3</a>
-                    <a href="/civil/sem4/index.html">Semester 4</a>
-                    <a href="/civil/sem5/index.html">Semester 5</a>
-                    <a href="/civil/sem6/index.html">Semester 6</a>
-                </div>
-            </div>
-            <div class="drawer-accordion">
-                <button class="accordion-header"><span>Electrical Engineering</span> <i class="fas fa-chevron-down"></i></button>
-                <div class="accordion-body">
-                    <a href="/electrical/sem1/index.html">Semester 1</a>
-                    <a href="/electrical/sem2/index.html">Semester 2</a>
-                    <a href="/electrical/sem3/index.html">Semester 3</a>
-                    <a href="/electrical/sem4/index.html">Semester 4</a>
-                    <a href="/electrical/sem5/index.html">Semester 5</a>
-                    <a href="/electrical/sem6/index.html">Semester 6</a>
-                </div>
-            </div>
-            <div class="drawer-accordion">
-                <button class="accordion-header"><span>Mechanical Engineering</span> <i class="fas fa-chevron-down"></i></button>
-                <div class="accordion-body">
-                    <a href="/mechanical/sem1/index.html">Semester 1</a>
-                    <a href="/mechanical/sem2/index.html">Semester 2</a>
-                    <a href="/mechanical/sem3/index.html">Semester 3</a>
-                    <a href="/mechanical/sem4/index.html">Semester 4</a>
-                    <a href="/mechanical/sem5/index.html">Semester 5</a>
-                    <a href="/mechanical/sem6/index.html">Semester 6</a>
-                </div>
-            </div>
-        </div>
+        <a href="/contact" class="drawer-link"><i class="fas fa-envelope"></i> Contact Us</a>
     </div>
 </div>
 `;
@@ -373,22 +239,23 @@ const modernFooterHTML = `
     <div class="social">
         <h3 class="fotthead"><i class="fas fa-compass" style="color:#a5b4fc; margin-right:8px;"></i> QUICK LINKS</h3>
         <div class="col">
-            <a href="/about.html"><i class="fas fa-info-circle"></i> About Us</a>
+            <a href="/about"><i class="fas fa-info-circle"></i> About Us</a>
             <a href="/paper-solutions"><i class="fas fa-file-check"></i> Paper Solutions</a>
             <a href="/gtu-calculator"><i class="fas fa-calculator"></i> GTU Calculator</a>
-            <a href="/gtu-notices.html"><i class="fas fa-bullhorn"></i> GTU Notices</a>
+            <a href="/gtu-notices"><i class="fas fa-bullhorn"></i> GTU Notices</a>
+            <a href="/academic-calendar"><i class="fas fa-calendar-days"></i> Academic Calendar</a>
             <a href="/blog/"><i class="fas fa-pen-nib"></i> Blog</a>
-            <a href="/contact.html"><i class="fas fa-envelope"></i> Contact Us</a>
+            <a href="/contact"><i class="fas fa-envelope"></i> Contact Us</a>
         </div>
     </div>
     <div class="social">
         <h3 class="fotthead"><i class="fas fa-shield-alt" style="color:#a5b4fc; margin-right:8px;"></i> LEGAL & SOCIAL</h3>
         <div class="col">
-            <a href="/privacypolicy.html"><i class="fas fa-user-shield"></i> Privacy Policy</a>
-            <a href="/editorial-policy.html"><i class="fas fa-scroll"></i> Editorial Policy</a>
-            <a href="/termsofservice.html"><i class="fas fa-file-contract"></i> Terms of Service</a>
-            <a href="/disclaimer.html"><i class="fas fa-exclamation-triangle"></i> Disclaimer</a>
-            <a href="/dmca.html"><i class="fas fa-copyright"></i> DMCA Policy</a>
+            <a href="/privacypolicy"><i class="fas fa-user-shield"></i> Privacy Policy</a>
+            <a href="/editorial-policy"><i class="fas fa-scroll"></i> Editorial Policy</a>
+            <a href="/termsofservice"><i class="fas fa-file-contract"></i> Terms of Service</a>
+            <a href="/disclaimer"><i class="fas fa-exclamation-triangle"></i> Disclaimer</a>
+            <a href="/dmca"><i class="fas fa-copyright"></i> DMCA Policy</a>
             <a href="https://www.instagram.com/khudkibook/" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i> Follow on Instagram</a>
             <a href="https://play.google.com/store/apps/details?id=web.app.khudkibook" target="_blank" rel="noopener noreferrer"><i class="fab fa-google-play"></i> Rate on Play Store</a>
         </div>
@@ -691,6 +558,21 @@ function initKhudkibookUI() {
     if (navbar) {
         navbar.innerHTML = modernNavbarHTML;
 
+        // Keep the same utility navigation on every page and mark only the
+        // current destination. Branch and degree links belong in page content.
+        const currentPath = (window.location.pathname.replace(/\/$/, '') || '/').toLowerCase();
+        navbar.querySelectorAll('.nav-item-link, .drawer-link').forEach(link => {
+            const href = new URL(link.href, window.location.origin).pathname.replace(/\/$/, '') || '/';
+            const normalizedHref = href.toLowerCase();
+            const isCurrent = normalizedHref === currentPath ||
+                (normalizedHref === '/blog' && currentPath.startsWith('/blog/'));
+            if (isCurrent) {
+                link.setAttribute('aria-current', 'page');
+            } else {
+                link.removeAttribute('aria-current');
+            }
+        });
+
         // Load all branches and make navigation data-driven
         try {
             fetch("/data/branches.json", { cache: "no-store" })
@@ -702,8 +584,6 @@ function initKhudkibookUI() {
                         const diplomas = diplomaDomain.branches;
                         const grid = navbar.querySelector(".dropdown-grid");
                         if (grid) grid.innerHTML = buildDropdownItems(diplomas);
-                        const drawerList = document.getElementById("drawer-branch-list");
-                        if (drawerList) drawerList.innerHTML = buildDrawerBranches(diplomas);
                     }
                     renderBranchGrids(data);
                 })

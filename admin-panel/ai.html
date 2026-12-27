@@ -98,6 +98,21 @@
         .catalog-table .actions button, .catalog-table .actions select { font-size: .72rem; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; }
         .catalog-table .actions button:hover { background: var(--accent); color: #000; }
         .catalog-table .actions button:disabled { opacity: .4; cursor: not-allowed; }
+        .paper-browser { margin: 4px 0 20px; padding: 18px; border: 1px solid var(--border); border-radius: 14px; background: rgba(255,255,255,.025); }
+        .paper-browser-head { display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:12px; }
+        .paper-browser-head h3 { margin:0; font-size:.98rem; }
+        .paper-browser-head p { color:var(--text-muted); font-size:.76rem; margin:4px 0 0; }
+        .paper-browser-selects { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+        .paper-browser-selects select { min-width:160px; max-width:100%; padding:9px 11px; color:var(--text); background:#17191e; border:1px solid var(--border); border-radius:9px; }
+        .paper-browser-summary { color:var(--text-muted); font-size:.75rem; margin:8px 0; }
+        .paper-browser-table { width:100%; border-collapse:collapse; font-size:.8rem; }
+        .paper-browser-table th { text-align:left; color:var(--text-muted); font-size:.67rem; text-transform:uppercase; letter-spacing:.04em; padding:8px; border-bottom:1px solid var(--border); }
+        .paper-browser-table td { padding:9px 8px; border-bottom:1px solid rgba(255,255,255,.05); }
+        .paper-browser-table tr:hover td { background:rgba(255,255,255,.025); }
+        .coverage-good { color:var(--success); font-weight:700; }
+        .coverage-missing { color:var(--accent); font-weight:700; }
+        .paper-browser-table .subject-title { font-weight:600; }
+        @media(max-width:700px) { .paper-browser-table th:nth-child(2), .paper-browser-table td:nth-child(2) { display:none; } .paper-browser-selects select { flex:1; min-width:130px; } }
         .quality-badge { display:inline-flex; align-items:center; gap:4px; cursor:help; }
         .quality-badge.ready { color:#7ee787; border-color:rgba(126,231,135,.35); }
         .quality-badge.review { color:#ffb86b; border-color:rgba(255,184,107,.4); }
@@ -145,6 +160,13 @@
 
         .req-login { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:14px; }
         .req-login input { min-width:210px; }
+        .req-filter-bar { display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end; margin:0 0 14px; }
+        .req-filter { display:flex; flex-direction:column; gap:5px; min-width:135px; flex:1 1 135px; color:var(--text-muted); font-size:.7rem; }
+        .req-filter > span { font-weight:600; }
+        .req-filter input, .req-filter select { width:100%; min-height:39px; box-sizing:border-box; background:rgba(255,255,255,.06); border:1px solid var(--border); color:var(--text); border-radius:10px; padding:8px 10px; font:inherit; font-size:.82rem; }
+        .req-filter input::placeholder { color:var(--text-muted); }
+        .req-filter select option { background:var(--card-bg); color:var(--text); }
+        .req-filter-search { flex:2 1 260px; }
         .req-table { width:100%; border-collapse:collapse; font-size:.8rem; }
         .req-table th { text-align:left; color:var(--text-muted); font-size:.68rem; text-transform:uppercase; padding:8px 10px; border-bottom:1px solid var(--border); letter-spacing:.05em; }
         .req-table td { padding:10px; border-bottom:1px solid rgba(255,255,255,.05); vertical-align:top; }
@@ -156,6 +178,8 @@
         .tab-panel { display:none; }
         .tab-panel.active { display:block; }
     </style>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4211827566541334"
+     crossorigin="anonymous"></script>
 </head>
 <body>
     <div class="container">
@@ -233,10 +257,23 @@
         <div class="tab-panel" data-tab-panel="papers">
             <div class="ai-card">
                 <h2><i class="fas fa-file-check"></i> Paper Solutions <span class="sub" id="active-paper-subject">real GTU papers → solved PDF + app download</span></h2>
+                <section class="paper-browser" aria-label="Browse paper solutions by branch and semester">
+                    <div class="paper-browser-head">
+                        <div><h3><i class="fas fa-sitemap"></i> Browse by program, branch &amp; semester</h3><p>See which subjects have unsolved GTU papers, then queue missing solutions without looking up subject codes.</p></div>
+                    </div>
+                    <div class="paper-browser-selects">
+                        <select id="paper-domain" aria-label="Program"><option value="">Choose program</option></select>
+                        <select id="paper-branch" aria-label="Branch" disabled><option value="">Choose branch</option></select>
+                        <select id="paper-semester" aria-label="Semester" disabled><option value="">Choose semester</option></select>
+                    </div>
+                    <div id="paper-browser-summary" class="paper-browser-summary">Choose a program, branch and semester to view paper coverage.</div>
+                    <div id="paper-browser-wrap"></div>
+                </section>
                 <div class="control-bar">
                     <input type="text" id="paper-code" placeholder="Subject code, e.g. 3316301" />
                     <button class="btn secondary-btn" onclick="loadPapers()"><i class="fas fa-magnifying-glass"></i> Load papers</button>
-                    <button class="btn secondary-btn" onclick="enqueueMissingPapers(ACTIVE_PAPER_CODE || $('paper-code').value.trim(), this)"><i class="fas fa-layer-group"></i> Generate missing</button>
+                    <button class="btn secondary-btn" onclick="enqueueMissingPapers($('paper-code').value.trim() || ACTIVE_PAPER_CODE, this)"><i class="fas fa-layer-group"></i> Generate missing</button>
+                    <button class="btn secondary-btn" id="deploy-hosting-btn" onclick="deployHosting(this)"><i class="fas fa-cloud-arrow-up"></i> Deploy to hosting</button>
                     <span class="muted" style="font-size:.75rem;">One click downloads the real paper, uses syllabus context, solves by marks, builds the PDF and syncs the app catalog.</span>
                 </div>
                 <div id="papers-wrap"><div class="empty">Enter a subject code to see its GTU question papers.</div></div>
@@ -353,6 +390,11 @@
         return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
     let CATALOG = [];
+    let PAPER_CATALOG = [];
+    const PAPER_COVERAGE = new Map();
+    let paperBrowseSeq = 0;
+    let REQUEST_ROWS = [];
+    let REQUEST_FILTERS = { search: '', branch: '', sem: '', year: '', status: '' };
     let PAPERS = [];
     let PAPER_CODE = '';
     let ACTIVE_PAPER_CODE = '';
@@ -365,17 +407,19 @@
     let focusedSource = null;
     let jobFilter = 'all';
     let activeTab = localStorage.getItem('ai_active_tab') || 'jobs';
+    let catalogLoaded = false;
 
     function switchTab(name, btn) {
         activeTab = name;
         localStorage.setItem('ai_active_tab', name);
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
         document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.dataset.tabPanel === name));
+        if (name === 'catalog' && !catalogLoaded) reloadCatalog();
         if (name === 'requests' && typeof firebase !== 'undefined' && firebase.auth().currentUser) loadRequests();
         if (btn) btn.blur();
     }
 
-    const REQUEST_FB_CONFIG = {
+    const REQUEST_FB_CONFIG = (window.KBAdmin && window.KBAdmin.CFG) || {
         apiKey: "AIzaSyCOtzUhhTUVpFcieuCNWJ1F6IG4uyM5D8I",
         authDomain: "khudkibook-7c412.firebaseapp.com",
         projectId: "khudkibook-7c412",
@@ -385,21 +429,59 @@
         measurementId: "G-W3YGP01PX3"
     };
 
+    function ensureRequestFirebase() {
+        if (typeof firebase === 'undefined') return false;
+        if (!firebase.apps.length) firebase.initializeApp(REQUEST_FB_CONFIG);
+        return true;
+    }
+
     function initRequestAdmin() {
-        if (typeof firebase === 'undefined') {
+        if (!ensureRequestFirebase()) {
             $('req-auth-state').textContent = 'Firebase unavailable';
             return;
         }
-        if (!firebase.apps.length) firebase.initializeApp(REQUEST_FB_CONFIG);
         firebase.auth().onAuthStateChanged(function (user) {
-            $('req-auth-state').textContent = user ? 'Signed in as ' + (user.email || user.uid) : 'Signed out';
-            if (user) loadRequests();
-            else $('requests-wrap').innerHTML = '<div class="empty">Sign in with an admin account to see student paper requests.</div>';
+            if (!user) {
+                REQUEST_ROWS = [];
+                REQUEST_FILTERS = { search: '', branch: '', sem: '', year: '', status: '' };
+                $('req-auth-state').textContent = 'Signed out';
+                $('requests-wrap').innerHTML = '<div class="empty">Sign in with an admin account to see student paper requests.</div>';
+                return;
+            }
+            $('req-auth-state').textContent = 'Checking admin access…';
+            checkRequestAdmin(user, function (isAdmin) {
+                if (!isAdmin) {
+                    REQUEST_ROWS = [];
+                    REQUEST_FILTERS = { search: '', branch: '', sem: '', year: '', status: '' };
+                    $('req-auth-state').textContent = 'Signed in as ' + (user.email || user.uid) + ' (not an admin)';
+                    $('requests-wrap').innerHTML = '<div class="empty">This account is not an admin. Add Firestore doc <code>admins/' + esc(user.uid) + '</code> (or set <code>users/' + esc(user.uid) + '.isAdmin = true</code>), then sign in again.</div>';
+                    return;
+                }
+                $('req-auth-state').textContent = 'Signed in as ' + (user.email || user.uid);
+                loadRequests();
+            });
+        });
+    }
+
+    function isAdminValue(v) { return v === true || v === 'true' || v === 1 || v === '1'; }
+    function checkRequestAdmin(user, callback) {
+        var db = firebase.firestore();
+        // Check users/{uid} first (owner-readable, avoids admins-read permission issues).
+        db.collection('users').doc(user.uid).get().then(function (userDoc) {
+            if (userDoc.exists && isAdminValue(userDoc.data().isAdmin)) { callback(true); return; }
+            return db.collection('admins').doc(user.uid).get().then(function (doc) {
+                callback(doc.exists);
+            }).catch(function () { callback(false); });
+        }).catch(function () {
+            db.collection('admins').doc(user.uid).get().then(function (doc) {
+                callback(doc.exists);
+            }).catch(function () { callback(false); });
         });
     }
 
     async function requestAdminLogin() {
         try {
+            if (!ensureRequestFirebase()) throw new Error('Firebase SDK unavailable');
             await firebase.auth().signInWithEmailAndPassword($('req-admin-email').value.trim(), $('req-admin-pass').value);
             $('req-admin-pass').value = '';
         } catch (e) {
@@ -413,30 +495,111 @@
         return isNaN(d.getTime()) ? '—' : d.toLocaleString();
     }
 
+    function requestFilterOptions(field) {
+        const values = new Set();
+        REQUEST_ROWS.forEach(function(item) {
+            const r = item.data || {};
+            const value = field === 'year' ? String(r.year || 'Any year').trim() :
+                field === 'status' ? String(r.status || 'new').trim().toLowerCase() :
+                String(r[field] || '').trim();
+            if (value) values.add(value);
+        });
+        return Array.from(values).sort(function(a, b) { return a.localeCompare(b, undefined, { numeric: true }); });
+    }
+
+    function requestFilterSelect(id, label, values, selected) {
+        return '<label class="req-filter"><span>' + esc(label) + '</span><select id="' + id + '"><option value="">All</option>' +
+            values.map(function(value) { return '<option value="' + esc(value) + '"' + (value === selected ? ' selected' : '') + '>' + esc(value) + '</option>'; }).join('') +
+            '</select></label>';
+    }
+
+    function renderStudentRequests(preserveFocus) {
+        const wrap = $('requests-wrap');
+        if (!wrap) return;
+        const filters = REQUEST_FILTERS;
+        const active = preserveFocus ? document.activeElement : null;
+        const activeId = active && wrap.contains(active) ? active.id : '';
+        const selectionStart = active && typeof active.selectionStart === 'number' ? active.selectionStart : null;
+        const selectionEnd = active && typeof active.selectionEnd === 'number' ? active.selectionEnd : null;
+        const q = String(filters.search || '').trim().toLowerCase();
+        const filtered = REQUEST_ROWS.filter(function(item) {
+            const r = item.data || {};
+            const year = String(r.year || 'Any year').trim();
+            const status = String(r.status || 'new').trim().toLowerCase();
+            const haystack = [r.subject, r.code, r.branch, r.sem, r.year, r.email, r.message, status].join(' ').toLowerCase();
+            return (!q || haystack.indexOf(q) !== -1)
+                && (!filters.branch || String(r.branch || '').trim() === filters.branch)
+                && (!filters.sem || String(r.sem || '').trim() === filters.sem)
+                && (!filters.year || year === filters.year)
+                && (!filters.status || status === filters.status);
+        });
+        const rows = filtered.map(function(item) {
+            const r = item.data || {};
+            const status = String(r.status || 'new').trim().toLowerCase();
+            const done = status === 'done';
+            return '<tr>' +
+                '<td><strong>' + esc(r.subject || '') + '</strong><span class="req-note">' + esc(r.branch || '') + (r.branch && r.sem ? ' · ' : '') + esc(r.sem || '') + '</span><span class="req-note"><button class="btn-x" type="button" data-open-papers="' + esc(r.code || '') + '">Open papers</button></span></td>' +
+                '<td><span class="req-code">' + esc(r.code || '') + '</span></td>' +
+                '<td>' + esc(r.year || 'Any year') + '</td>' +
+                '<td>' + esc(r.email || '—') + (r.message ? '<span class="req-note">' + esc(r.message) + '</span>' : '') + '</td>' +
+                '<td>' + requestDate(r.createdAt) + '</td>' +
+                '<td><span class="req-status-pill ' + (done ? 'done' : '') + '">' + esc(status) + '</span><span class="req-note"><button class="btn-x" type="button" data-request-id="' + esc(item.id) + '" data-next-status="' + (done ? 'new' : 'done') + '">' + (done ? 'Reopen' : 'Mark done') + '</button></span></td>' +
+                '</tr>';
+        }).join('');
+        wrap.innerHTML =
+            '<div class="req-filter-bar">' +
+                '<label class="req-filter req-filter-search"><span>Search requests</span><input type="search" id="req-filter-search" placeholder="Subject, code, student, email or note…" value="' + esc(filters.search) + '"></label>' +
+                requestFilterSelect('req-filter-branch', 'Branch', requestFilterOptions('branch'), filters.branch) +
+                requestFilterSelect('req-filter-sem', 'Semester', requestFilterOptions('sem'), filters.sem) +
+                requestFilterSelect('req-filter-year', 'Year', requestFilterOptions('year'), filters.year) +
+                requestFilterSelect('req-filter-status', 'Status', requestFilterOptions('status'), filters.status) +
+            '</div>' +
+            (rows ? '<table class="req-table"><thead><tr><th>Subject / branch · semester</th><th>Code</th><th>Year</th><th>Student</th><th>Requested</th><th>Status</th></tr></thead><tbody>' + rows + '</tbody></table>' : '<div class="empty">No paper requests match these filters.</div>') +
+            '<div class="req-note">Showing ' + filtered.length + ' of ' + REQUEST_ROWS.length + ' loaded requests.</div>';
+        $('tab-requests-count').textContent = String(REQUEST_ROWS.length);
+        $('requests-count').textContent = filtered.length + ' matching of ' + REQUEST_ROWS.length + ' loaded requests';
+        function bindFilter(id, key, isSearch) {
+            const control = $(id);
+            if (!control) return;
+            control.addEventListener(isSearch ? 'input' : 'change', function() {
+                filters[key] = control.value;
+                renderStudentRequests(isSearch);
+            });
+        }
+        bindFilter('req-filter-search', 'search', true);
+        bindFilter('req-filter-branch', 'branch', false);
+        bindFilter('req-filter-sem', 'sem', false);
+        bindFilter('req-filter-year', 'year', false);
+        bindFilter('req-filter-status', 'status', false);
+        wrap.querySelectorAll('[data-open-papers]').forEach(function(btn) {
+            btn.addEventListener('click', function() { openRequestedPapers(btn.getAttribute('data-open-papers')); });
+        });
+        wrap.querySelectorAll('[data-request-id]').forEach(function(btn) {
+            btn.addEventListener('click', function() { setRequestStatus(btn.getAttribute('data-request-id'), btn.getAttribute('data-next-status')); });
+        });
+        if (activeId) {
+            const restored = $(activeId);
+            if (restored) {
+                restored.focus();
+                if (selectionStart !== null && typeof restored.setSelectionRange === 'function') restored.setSelectionRange(selectionStart, selectionEnd);
+            }
+        }
+    }
+
     async function loadRequests() {
         const wrap = $('requests-wrap');
         if (typeof firebase === 'undefined' || !firebase.auth().currentUser) return;
         wrap.innerHTML = '<div class="empty">Loading requests…</div>';
         try {
             const snap = await firebase.firestore().collection('solutionRequests').orderBy('createdAt', 'desc').limit(200).get();
-            const rows = snap.docs.map(doc => {
-                const r = doc.data();
-                const done = r.status === 'done';
-                return `<tr>
-                    <td><strong>${esc(r.subject)}</strong><span class="req-note">${esc(r.branch || '')}${r.branch && r.sem ? ' · ' : ''}${esc(r.sem || '')}</span><span class="req-note"><button class="btn-x" onclick="openRequestedPapers('${esc(r.code)}')">Open papers</button></span></td>
-                    <td><span class="req-code">${esc(r.code)}</span></td>
-                    <td>${esc(r.year || 'Any year')}</td>
-                    <td>${esc(r.email || '—')}${r.message ? `<span class="req-note">${esc(r.message)}</span>` : ''}</td>
-                    <td>${requestDate(r.createdAt)}</td>
-                    <td><span class="req-status-pill ${done ? 'done' : ''}">${esc(r.status || 'new')}</span><span class="req-note"><button class="btn-x" onclick="setRequestStatus('${doc.id}', '${done ? 'new' : 'done'}')">${done ? 'Reopen' : 'Mark done'}</button></span></td>
-                </tr>`;
-            }).join('');
-            $('tab-requests-count').textContent = String(snap.size);
-            $('requests-count').textContent = `${snap.size} request${snap.size === 1 ? '' : 's'} · newest first`;
-            wrap.innerHTML = rows ? `<table class="req-table"><thead><tr><th>Subject / branch · semester</th><th>Code</th><th>Year</th><th>Student</th><th>Requested</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table>`
-                : '<div class="empty">No paper requests yet.</div>';
+            REQUEST_ROWS = snap.docs.map(function(doc) { return { id: doc.id, data: doc.data() || {} }; });
+            renderStudentRequests();
         } catch (e) {
-            wrap.innerHTML = `<div class="empty">Could not load requests: ${esc(e.message || e)}</div>`;
+            var msg = esc(e.message || e);
+            if (e && e.code === 'permission-denied') {
+                msg += '<br><span style="font-size:12px;color:#9aa3b2;">Check that this signed-in account has an <code>admins/{uid}</code> doc (or <code>users/{uid}.isAdmin = true</code>), then check Firestore rules.</span>';
+            }
+            wrap.innerHTML = '<div class="empty">Could not load requests: ' + msg + '</div>';
         }
     }
 
@@ -450,9 +613,13 @@
     }
 
     function openRequestedPapers(code) {
+        code = String(code || '').trim();
         switchTab('papers');
+        ACTIVE_PAPER_CODE = code;
+        ACTIVE_PAPER_NAME = (CATALOG.find(s => String(s.code) === code) || {}).name || '';
         $('paper-code').value = code;
-        loadPapers();
+        $('paper-code').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        loadPapers(code);
     }
     let logAnchor = null;       // holds last rendered log text so re-renders don't reset SSE buffer
     let BACKEND = 'local';      // active generation backend (local | race)
@@ -561,13 +728,35 @@
     }
 
     async function api(path, opts) {
-        const r = await fetch(path, opts);
-        const d = await r.json().catch(() => ({}));
-        if (!r.ok) throw new Error(d.message || r.statusText);
+        let r;
+        try {
+            r = await fetch(path, Object.assign({ cache: 'no-store' }, opts || {}));
+        } catch (e) {
+            throw new Error('Cannot reach local admin API. Run "npm start" and open http://127.0.0.1:3001/admin/ai.html');
+        }
+        const text = await r.text();
+        let d = {};
+        try { d = text ? JSON.parse(text) : {}; } catch (_) {
+            throw new Error(`API unavailable (${r.status || 'network'}). Open this page from the local admin server.`);
+        }
+        if (!r.ok || d.status === 'error') throw new Error(d.message || r.statusText || 'Request failed');
         return d;
     }
 
     // ---------------- Summary cards ----------------
+    async function deployHosting(btn) {
+        const old = btn ? btn.innerHTML : '';
+        if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Deploying…'; }
+        try {
+            const d = await api('/api/ai/deploy-hosting', { method: 'POST' });
+            toast(d.message || 'Hosting deployed');
+        } catch (e) {
+            toast('Deploy failed: ' + e.message);
+        } finally {
+            if (btn) { btn.disabled = false; btn.innerHTML = old; }
+        }
+    }
+
     function renderSummary() {
         const counts = { queued: 0, running: 0, done: 0, error: 0, cancelled: 0, interrupted: 0 };
         JOBS.forEach(j => { if (counts.hasOwnProperty(j.status)) counts[j.status]++; });
@@ -798,6 +987,16 @@
         try {
             const d = await api(`/api/ai/catalog?q=${q}&filter=${filter}&badge=${badge}&limit=2000`);
             CATALOG = d.subjects || [];
+            catalogLoaded = true;
+            if (!q && filter === 'all' && !badge) {
+                COVERAGE.total = d.total || CATALOG.length;
+                COVERAGE.placements = d.placements || 0;
+                COVERAGE.withAI = CATALOG.filter(s => s.aiUnits && s.aiUnits.length).length;
+                COVERAGE.guUnits = CATALOG.filter(s => s.aiGu && s.aiGu.length).length;
+                COVERAGE.full = CATALOG.filter(s => s.aiFull).length;
+                COVERAGE.missing = CATALOG.filter(s => !(s.aiUnits && s.aiUnits.length)).length;
+                renderCoverage();
+            }
             const shown = CATALOG.length;
             const placements = d.placements || 0;
             const of = d.total;
@@ -808,6 +1007,18 @@
                 `&nbsp;·&nbsp;<span class="refresh-tip" title="Same subject code across branches shares one book">No clones: grouped by code</span>`;
             renderCatalog();
         } catch (e) { $('catalog-wrap').innerHTML = `<div class="empty">Catalog error: ${e.message}</div>`; }
+    }
+
+    async function loadPaperBrowserCatalog() {
+        const summary = $('paper-browser-summary');
+        try {
+            const d = await api('/api/ai/paper-browser');
+            PAPER_CATALOG = d.subjects || [];
+            populatePaperBrowser();
+        } catch (e) {
+            summary.textContent = `Could not load branch and semester list: ${e.message}`;
+            $('paper-browser-wrap').innerHTML = '';
+        }
     }
 
     function unitChips(s) {
@@ -892,6 +1103,99 @@
         });
     }
 
+    function populatePaperBrowser() {
+        const domainEl = $('paper-domain');
+        if (!domainEl) return;
+        const domains = new Map();
+        PAPER_CATALOG.forEach(s => (s.placementList || []).forEach(p => {
+            const id = p.domainId || p.domain;
+            if (id && !domains.has(id)) domains.set(id, p.domain || id);
+        }));
+        const previous = domainEl.value;
+        domainEl.innerHTML = '<option value="">Choose program</option>' + [...domains].sort((a,b) => a[1].localeCompare(b[1])).map(([id,name]) => `<option value="${esc(id)}">${esc(name)}</option>`).join('');
+        if (domains.has(previous)) domainEl.value = previous;
+        populatePaperBranches();
+    }
+
+    function populatePaperBranches() {
+        const domainId = $('paper-domain').value;
+        const branchEl = $('paper-branch');
+        const previous = branchEl.value;
+        const branches = new Map();
+        PAPER_CATALOG.forEach(s => (s.placementList || []).forEach(p => {
+            if ((p.domainId || p.domain) !== domainId) return;
+            const id = p.branchId || p.branch;
+            if (!branches.has(id)) branches.set(id, p.branch || p.branchId);
+        }));
+        branchEl.innerHTML = '<option value="">Choose branch</option>' + [...branches].sort((a,b) => a[1].localeCompare(b[1])).map(([id,name]) => `<option value="${esc(id)}">${esc(name)}</option>`).join('');
+        branchEl.disabled = !domainId;
+        if (branches.has(previous)) branchEl.value = previous;
+        populatePaperSemesters();
+    }
+
+    function populatePaperSemesters() {
+        const branchId = $('paper-branch').value;
+        const semesterEl = $('paper-semester');
+        const previous = semesterEl.value;
+        const semesters = new Map();
+        PAPER_CATALOG.forEach(s => (s.placementList || []).forEach(p => {
+            const key = p.branchId || p.branch;
+            if (key !== branchId) return;
+            const id = p.semesterId || p.semester;
+            if (id && !semesters.has(id)) semesters.set(id, p.semester || id);
+        }));
+        semesterEl.innerHTML = '<option value="">Choose semester</option>' + [...semesters].sort((a,b) => a[1].localeCompare(b[1], undefined, {numeric:true})).map(([id,name]) => `<option value="${esc(id)}">${esc(name)}</option>`).join('');
+        semesterEl.disabled = !branchId;
+        if (semesters.has(previous)) semesterEl.value = previous;
+        renderPaperBrowser();
+    }
+
+    async function renderPaperBrowser() {
+        const wrap = $('paper-browser-wrap');
+        const summary = $('paper-browser-summary');
+        const domainId = $('paper-domain').value;
+        const branchId = $('paper-branch').value;
+        const semesterId = $('paper-semester').value;
+        const seq = ++paperBrowseSeq;
+        if (!domainId || !branchId || !semesterId) {
+            wrap.innerHTML = '';
+            summary.textContent = 'Choose a program, branch and semester to view paper coverage.';
+            return;
+        }
+        summary.textContent = 'Loading paper coverage…';
+        wrap.innerHTML = '<div class="empty"><i class="fas fa-spinner fa-spin"></i> Loading papers for this semester…</div>';
+        try {
+            const params = new URLSearchParams({ domain: domainId, branch: branchId, semester: semesterId });
+            const d = await api('/api/ai/paper-browser?' + params.toString());
+            if (seq !== paperBrowseSeq) return;
+            const subjects = d.subjects || [];
+            if (!subjects.length) { wrap.innerHTML = '<div class="empty">No subjects found for this semester.</div>'; summary.textContent = 'No subjects found.'; return; }
+            let total = 0, solved = 0, remainingTotal = 0;
+            const rows = subjects.map(s => {
+                const papers = Array.isArray(s.papers) ? s.papers : [];
+                const active = new Set(JOBS.filter(j => j.type === 'papersolution' && String(j.code) === String(s.code) && /^(queued|running)$/.test(j.status)).map(j => j.paper));
+                const solvedCount = papers.filter(p => p.solved).length;
+                const remainingCount = papers.filter(p => !p.solved).length;
+                const queueable = papers.filter(p => !p.solved && !active.has(p.id)).length;
+                const queued = papers.filter(p => !p.solved && active.has(p.id)).length;
+                total += papers.length; solved += solvedCount; remainingTotal += remainingCount;
+                PAPER_COVERAGE.set(String(s.code), { total: papers.length, solved: solvedCount, remaining: remainingCount, missing: queueable, queued });
+                const remaining = !papers.length ? '<span class="muted">No papers found</span>' : (remainingCount ? `<span class="coverage-missing">${remainingCount} left${queued ? ` · ${queued} queued` : ''}</span>` : '<span class="coverage-good">Complete</span>');
+                return `<tr><td><div class="subject-title">${esc(s.name)}</div><span class="paper-id">${esc(s.code)}</span></td><td>${papers.length}</td><td>${solvedCount} / ${papers.length} solved</td><td>${remaining}</td><td class="actions"><button onclick="focusPapers('${esc(s.code)}')"><i class="fas fa-list"></i> Papers</button><button class="btn-full" ${!queueable ? 'disabled' : ''} onclick="enqueueMissingPapers('${esc(s.code)}', this)"><i class="fas fa-wand-magic-sparkles"></i> Queue missing</button></td></tr>`;
+            }).join('');
+            wrap.innerHTML = `<table class="paper-browser-table"><thead><tr><th>Subject</th><th>Papers</th><th>Solved</th><th>Remaining</th><th>Actions</th></tr></thead><tbody>${rows}</tbody></table>`;
+            summary.textContent = `${total} papers · ${solved} solved · ${remainingTotal} remaining across ${subjects.length} subjects`;
+        } catch (e) {
+            if (seq !== paperBrowseSeq) return;
+            wrap.innerHTML = `<div class="empty">Could not load paper status: ${esc(e.message)}</div>`;
+            summary.textContent = 'Paper coverage failed to load.';
+        }
+    }
+
+    $('paper-domain').addEventListener('change', populatePaperBranches);
+    $('paper-branch').addEventListener('change', populatePaperSemesters);
+    $('paper-semester').addEventListener('change', renderPaperBrowser);
+
     async function enqueueSyllabus(code, btn) {
         btn.disabled = true;
         try {
@@ -942,18 +1246,26 @@
         return JOBS.find(j => j.type === 'papersolution' && j.code === code && (!paperId || j.paper === paperId) && /^(queued|running)$/.test(j.status));
     }
 
+    let paperLoadSeq = 0;
+
     function focusPapers(code, name = '') {
+        code = String(code || '').trim();
         ACTIVE_PAPER_CODE = code;
-        ACTIVE_PAPER_NAME = name || (CATALOG.find(s => s.code === code) || {}).name || '';
+        ACTIVE_PAPER_NAME = name || (CATALOG.find(s => String(s.code) === code) || PAPER_CATALOG.find(s => String(s.code) === code) || {}).name || '';
         $('paper-code').value = code;
         $('paper-code').scrollIntoView({ behavior: 'smooth', block: 'center' });
         loadPapers(code);
     }
 
-    async function loadPapers(code = ACTIVE_PAPER_CODE || $('paper-code').value.trim()) {
+    async function loadPapers(code = $('paper-code').value.trim()) {
+        code = String(code || '').trim();
         if (!code) { toast('Enter a subject code first'); return; }
+        if (code !== ACTIVE_PAPER_CODE) {
+            ACTIVE_PAPER_NAME = (CATALOG.find(s => String(s.code) === code) || {}).name || '';
+        }
         ACTIVE_PAPER_CODE = code;
         PAPER_CODE = code;
+        const seq = ++paperLoadSeq;
         $('paper-code').value = code;
         $('active-paper-subject').textContent = ACTIVE_PAPER_NAME
             ? `${ACTIVE_PAPER_NAME} · ${code}`
@@ -962,9 +1274,19 @@
         w.innerHTML = '<div class="empty">Loading papers…</div>';
         try {
             const d = await api('/api/ai/papers/' + encodeURIComponent(code));
-            PAPERS = d.papers || [];
+            if (seq !== paperLoadSeq) return;
+            if (d.subject) {
+                ACTIVE_PAPER_NAME = d.subject;
+                $('active-paper-subject').textContent = `${d.subject} · ${code}`;
+            }
+            PAPERS = Array.isArray(d.papers) ? d.papers : [];
             renderPapers();
-        } catch (e) { w.innerHTML = `<div class="empty">Paper list error: ${e.message}</div>`; }
+        } catch (e) {
+            if (seq !== paperLoadSeq) return;
+            PAPERS = [];
+            w.innerHTML = `<div class="empty">Paper list error: ${esc(e.message)}</div>`;
+            toast(e.message);
+        }
     }
 
     function paperStatus(p) {
@@ -1004,7 +1326,7 @@
     }
 
     async function enqueuePaper(paperId, btn) {
-        const code = ACTIVE_PAPER_CODE || PAPER_CODE;
+        const code = PAPER_CODE || ACTIVE_PAPER_CODE;
         const p = PAPERS.find(x => x.id === paperId) || {};
         if (activePaperJob(code, paperId)) { toast('This paper already has an active job'); return; }
         btn.disabled = true;
@@ -1014,7 +1336,9 @@
                 body: JSON.stringify({ type: 'papersolution', code, paper: paperId, link: p.link, label: p.label, year: p.year, regen: !!p.solved, backend: BACKEND })
             });
             toast('Paper job queued: ' + (p.label || paperId));
+            PAPER_COVERAGE.delete(String(code));
             await Promise.all([loadJobs(), loadPapers(code)]);
+            renderPaperBrowser();
         } catch (e) { toast(e.message); } finally { btn.disabled = false; }
     }
 
@@ -1033,12 +1357,14 @@
                 });
             }
             toast(`Queued ${missing.length} paper job(s)`);
+            PAPER_COVERAGE.delete(String(code));
             await Promise.all([loadJobs(), loadPapers(code)]);
+            renderPaperBrowser();
         } catch (e) { toast(e.message); } finally { btn.disabled = false; }
     }
 
     async function togglePaperReview(paperId, reviewed, btn) {
-        const code = ACTIVE_PAPER_CODE || PAPER_CODE;
+        const code = PAPER_CODE || ACTIVE_PAPER_CODE;
         btn.disabled = true;
         btn.textContent = reviewed ? 'Publishing…' : 'Updating…';
         try {
@@ -1165,6 +1491,9 @@
     $('q').addEventListener('input', () => { clearTimeout(qTimer); qTimer = setTimeout(reloadCatalog, 350); });
     $('filter').addEventListener('change', reloadCatalog);
     $('badge').addEventListener('change', reloadCatalog);
+    $('paper-code').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); loadPapers(); }
+    });
 
     setInterval(async () => {
         // Refresh running job id from server separately so jobs table can highlight it.
@@ -1177,11 +1506,13 @@
             const tabJobs = $('tab-jobs-count');
             if (tabJobs) tabJobs.textContent = JOBS.filter(j => ['queued','running'].includes(j.status)).length || JOBS.length;
             if (ACTIVE_PAPER_CODE) {
-                const finished = JOBS
-                    .filter(j => j.type === 'papersolution' && j.code === ACTIVE_PAPER_CODE && /^(done|failed)$/.test(j.status))
+                const signature = JOBS
+                    .filter(j => j.type === 'papersolution' && String(j.code) === String(ACTIVE_PAPER_CODE))
                     .map(j => `${j.id}:${j.status}`).sort().join('|');
-                if (finished && finished !== PAPER_JOB_SIGNATURE && !activePaperJob(ACTIVE_PAPER_CODE)) {
-                    PAPER_JOB_SIGNATURE = finished;
+                if (signature !== PAPER_JOB_SIGNATURE) {
+                    PAPER_JOB_SIGNATURE = signature;
+                    PAPER_COVERAGE.clear();
+                    renderPaperBrowser();
                     loadPapers(ACTIVE_PAPER_CODE);
                 }
             }
@@ -1232,8 +1563,7 @@
         await loadAiConfig();   // sets BACKEND + AI_CONFIG before anything uses them
         ollamaStatus();
         loadJobs();
-        reloadCatalog();
-        loadCoverage();
+        loadPaperBrowserCatalog();
         loadTextbookLabJobs();
         setInterval(() => ollamaStatus(), 25000); // periodic status ping for the active backend
     })();

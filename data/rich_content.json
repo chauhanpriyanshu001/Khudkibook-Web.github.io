@@ -22,7 +22,6 @@
     "  - Do not paste the same paragraph into two page types; each block below is",
     "    rendered once per page type and made unique by its placeholders."
   ],
-
   "site": {
     "name": "Khudkibook",
     "siteUrl": "https://khudkibook.in",
@@ -32,12 +31,10 @@
     "email": "khudkibook.in@gmail.com",
     "instagram": "https://www.instagram.com/khudkibook/"
   },
-
   "thresholds": {
     "minWords": 250,
     "_comment": "Any indexable page with fewer visible words than this is considered thin. scripts/enrich_pages.js enriches the page types it knows; anything still under the line is noindexed so it cannot trigger a low-value finding."
   },
-
   "shared": {
     "whatYouGet": {
       "title": "What You Get On Every Subject Page",
@@ -71,7 +68,7 @@
         {
           "n": "1",
           "heading": "Pick your branch and semester",
-          "body": "Start from the home page, choose Diploma, BE or ME, then your branch. Each branch page lists every semester with the number of subjects it holds, so you can jump straight to the semester you are sitting."
+          "body": "Start from the home page, choose a GTU Diploma branch, then open your semester. Each semester page lists its subject names and codes with the resource links currently available for that subject."
         },
         {
           "n": "2",
@@ -109,15 +106,14 @@
       },
       {
         "q": "Which branches and semesters are covered?",
-        "a": "The site covers GTU Diploma, BE Degree and ME programmes across every branch GTU offers, with a semester page for each one. Coverage depth varies by branch because paper availability varies; each semester page shows the exact subject count it currently holds."
+        "a": "Khudkibook currently publishes GTU Diploma Engineering branch and semester pages. Coverage differs by subject: use the listed subject code to match your GTU syllabus, and check each page to see which syllabus, book or question-paper links are actually available."
       }
     ]
   },
-
   "homepage": {
     "title": "Free GTU Study Material, Organised The Way Your Syllabus Is",
     "intro": "Khudkibook gathers the study material a Gujarat Technological University engineering student actually needs — the official syllabus PDF, the previous year question papers, and textbook links where they exist — and files every one of them under the branch and semester it belongs to. There is no login, no download limit and no paywall. You land on a subject page, take what you need, and close the tab.",
-    "intro2": "The reason the material is organised by branch and semester rather than in one long list is simple: GTU's exam system is semester-wise, and so is the way students revise. A student sitting Sem-3 Information Technology papers does not want Sem-5 Mechanical subjects in the way. Choosing Diploma, BE or ME, then your branch, then your semester, puts the correct subject table in front of you in three clicks.",
+    "intro2": "The library is organised by branch and semester so Diploma students can compare the site with their own GTU syllabus. Open your branch, select the semester shown on your timetable, and match the subject code before using a book or paper link. Resource availability varies by course and year.",
     "sections": [
       {
         "icon": "fa-compass",
@@ -146,7 +142,6 @@
     },
     "faqTitle": "Common Questions From GTU Students"
   },
-
   "branch": {
     "default": {
       "heading": "About GTU {{branch}} ({{level}})",
@@ -294,7 +289,6 @@
       }
     }
   },
-
   "profileAliases": {
     "_comment": "Branch id -> profile key in branch.profiles. Add a line here when a new branch should reuse an existing profile instead of the default.",
     "ece": "elec_comm",
@@ -357,7 +351,6 @@
     "animation-and-multimedia-technology": "it",
     "artificial-intelligence-ai-and-machine-learning": "ai"
   },
-
   "semester": {
     "default": {
       "title": "{{semName}} Of GTU {{branch}} {{level}}",
@@ -467,7 +460,6 @@
       "body": "Every paper linked from a subject page in this semester comes from GTU's own question-paper archive. We link to the source rather than hosting a copy, so what you open is the paper as the university published it. Where a subject shows Coming Soon, we have not verified a file for it yet — the official syllabus PDF is still available on that subject's page, which is enough to begin."
     }
   },
-
   "tools": {
     "papers": {
       "title": "Find GTU Previous Year Question Papers",

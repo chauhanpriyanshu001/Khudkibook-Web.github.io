@@ -797,10 +797,42 @@ function cancelCrawl() {
     }
 }
 
+async function syncAcademicCalendar() {
+    const btn = document.getElementById('calendar-sync-btn');
+    const status = document.getElementById('build-status');
+    if (!btn) return;
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Syncing...';
+    try {
+        const response = await fetch('/api/calendar/sync', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ force: true })
+        });
+        const result = await response.json();
+        if (!response.ok || result.status !== 'success') {
+            throw new Error(result.message || `Server returned status ${response.status}`);
+        }
+        if (status) {
+            status.innerHTML = `✓ Academic calendar synced (${result.entries || 0} notices, ${result.events || 0} events) <span id="last-save">${new Date().toLocaleTimeString()}</span>`;
+        }
+    } catch (err) {
+        console.error('Calendar sync error:', err);
+        alert('Calendar sync failed: ' + err.message);
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-calendar-check"></i> Calendar Sync';
+    }
+}
+
 // Initialization
 document.getElementById('save-btn').onclick = () => API.saveDb();
 document.getElementById('build-btn').onclick = () => API.buildSite();
-document.getElementById('crawler-btn').onclick = () => openCrawlerModal();
-document.getElementById('ai-btn').onclick = () => window.location.href = '/admin/ai.html';
+const crawlerBtn = document.getElementById('crawler-btn');
+if (crawlerBtn) crawlerBtn.onclick = () => openCrawlerModal();
+const calBtn = document.getElementById('calendar-sync-btn');
+if (calBtn) calBtn.onclick = () => syncAcademicCalendar();
+const aiBtn = document.getElementById('ai-btn');
+if (aiBtn) aiBtn.onclick = () => window.location.href = '/admin/ai.html';
 
 API.loadDb();

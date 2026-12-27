@@ -88,43 +88,26 @@ function cleanUrl(input, siteUrl = DEFAULT_SITE_URL) {
  *    site looking near-empty to AdSense and is what produced the "low value
  *    content" verdict.
  *
- * Asking "does this subject actually have a book / papers / syllabus prose"
- * answers the question that matters and does not move when a new PDF host is
- * added.
+ * A missing textbook link alone does not make a subject page empty. A real book,
+ * paper links, a multi-unit syllabus guide, or reviewed subject-specific copy
+ * gives the page useful content. Canonical aliases and empty shells remain out
+ * of search.
  */
 const SUBJECT_PAGE = /class="materials-section"/;
-const NO_BOOK = />\s*(?:ENG-)?Book\s*\(Soon\)\s*</i;
-const NO_PAPERS = />\s*Papers?\s*\(Soon\)\s*</i;
+const NO_BOOK = />\s*(?:ENG-)?Book\s*\((?:Coming\s+Soon|Soon|not listed)\)\s*</i;
+const NO_PAPERS = />\s*Papers?\s*\((?:Coming\s+Soon|Soon|not listed)\)\s*</i;
 
 /**
- * True when a generated subject page is a thin, low-value stub.
- *
- * A stub offers neither a textbook nor question papers, so the only body on the
- * page is ~96 words of the same boilerplate wrapped around the scraped GTU
- * syllabus topics. That syllabus text is not ours and is near-identical on the
- * ~11,700 other subject pages, so the page adds no unique value to the index --
- * it is the "thin content" / "scaled content" shape an AdSense reviewer looks
- * for, no matter how many of them there are.
- *
- * The syllabus breakdown used to be treated as enough to index on. It is not:
- * the volume of duplicated, externally-sourced pages is itself the finding, and
- * keeping them indexed is what produced the recurring "low value content"
- * verdict. A textbook or paper link remains useful to visitors but does not
- * by itself make a mass-produced page original. See scripts/fix_indexing.js for
- * the non-destructive pass that keeps unreviewed pages out of search.
- *
- * Indexing and monetizing ask the same question here, so they stay in step:
- * `pageHasPublishableContent()` in public/ad-injector.js suppresses ad units on
- * exactly these pages (and any other `noindex` page) too.
+ * True when a generated subject page has no substantial material at all.
+ * A book marked Coming Soon is not by itself a reason to noindex a page that
+ * has papers, a useful multi-unit syllabus guide, or reviewed editorial copy.
  */
 function isThinPlaceholder(html) {
     if (!html) return false;
     // Only generated subject pages qualify. Blog posts, indexes and notices may
     // legitimately say "Coming Soon" or ship that string inside inline scripts.
     if (!SUBJECT_PAGE.test(html)) return false;
-    if (!NO_BOOK.test(html)) return false;
-    if (!NO_PAPERS.test(html)) return false;
-    return true;
+    return !hasSubstantiveSubjectContent(html);
 }
 
 // A subject page that carries hand-written (or reviewed) editorial copy. The
@@ -136,12 +119,7 @@ const SUBJECT_GUIDE = /class="kb-subject-guide"/;
 const SUBJECT_UNIT = /class="kb-unit"/g;
 const MIN_PARSED_UNITS = 3;
 
-/**
- * True when a subject page has a real textbook attached (not a "Book (Soon)"
- * empty state). Papers alone are not enough: almost every subject links a past
- * paper, so treating papers as value is what let thousands of syllabus-only
- * pages stay indexed.
- */
+/** True when the textbook button is not an empty-state placeholder. */
 function hasRealBook(html) {
     if (!html || !SUBJECT_PAGE.test(html)) return false;
     return !NO_BOOK.test(html);
@@ -156,8 +134,8 @@ function hasOriginalEditorial(html) {
     return !!html && SUBJECT_EDITORIAL.test(html);
 }
 
-// A subject page carrying the compiled study guide (scripts/lib/subject_guide.js)
-// built from the official syllabus units and the paper links on the page.
+// A subject page carrying the compiled study guide. It can help a student use
+// the listed course material, but it is not reviewed editorial work.
 function hasSubjectGuide(html) {
     return !!html && SUBJECT_GUIDE.test(html);
 }
@@ -168,34 +146,32 @@ function parsedUnitCount(html) {
     return (html.match(SUBJECT_UNIT) || []).length;
 }
 
+/**
+ * Content that is useful to students without relying only on repeated shell
+ * copy: reviewed editorial, a real book or paper, or a guide with several
+ * syllabus units. Duplicate URL aliases are handled separately by canonicals.
+ */
+function hasSubstantiveSubjectContent(html) {
+    if (!html || !SUBJECT_PAGE.test(html)) return false;
+    return hasOriginalEditorial(html)
+        || hasRealBook(html)
+        || hasRealPapers(html)
+        || (hasSubjectGuide(html) && parsedUnitCount(html) >= MIN_PARSED_UNITS);
+}
+
 function isSubjectPage(html) {
     return !!html && SUBJECT_PAGE.test(html);
 }
 
 /**
- * The content-quality gate used for indexing, the sitemap and ads.
- *
- * A subject page passes this gate when it carries independent, subject-specific
- * value:
- *
- *   1. reviewed editorial copy written for the code, or
- *   2. a compiled study guide over at least 3 parsed syllabus units AND real
- *      previous-year paper links.
- *
- * A guide built from papers alone (no parsed syllabus) is not enough, and a
- * syllabus-only page is not enough. Requiring both keeps the indexable set to
- * pages a reader can actually study from instead of thousands of near-identical
- * stubs. Resources remain available on every page; this gate only decides
- * indexing, sitemap inclusion and ad placement.
- *
- * `isThinPlaceholder()` still identifies empty stubs for the separate
- * stub-to-redirect pass. This gate never removes a page or its resource links.
+ * The content-quality gate used by indexing, the sitemap, and hosting builds.
+ * Pages with substantive study material can be indexed even without a textbook
+ * or separately reviewed editorial. Canonical duplicate aliases are excluded by
+ * their own canonical checks.
  */
 function isLowValueSubjectPage(html) {
     if (!html || !SUBJECT_PAGE.test(html)) return false;
-    if (hasOriginalEditorial(html)) return false;
-    if (hasRealPapers(html) && hasSubjectGuide(html) && parsedUnitCount(html) >= MIN_PARSED_UNITS) return false;
-    return true;
+    return !hasSubstantiveSubjectContent(html);
 }
 
 /**

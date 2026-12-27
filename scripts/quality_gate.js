@@ -5,7 +5,7 @@
  * Fails (exit 1) when the site would present low-value pages to a crawler or an
  * AdSense reviewer:
  *
- *   - an indexable subject page with no textbook and no reviewed editorial copy
+ *   - an indexable subject page with no reviewed editorial copy
  *   - two indexable pages sharing one GTU course code
  *   - an indexable empty generated landing/semester page
  *   - a sitemap URL whose served page is missing, noindex, or low value

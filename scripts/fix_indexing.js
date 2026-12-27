@@ -10,10 +10,9 @@
  * in place:
  *
  *   1. canonical / og:url / twitter:url  -> the clean, non-redirecting URL
- *   2. robots meta                      -> index the enriched catalog hubs that
- *                                          clear the word floor; keep thin
- *                                          shells and unreviewed subject pages
- *                                          noindex, follow
+ *   2. robots meta                      -> index enriched hubs and substantive
+ *                                          subject pages; keep empty shells and
+ *                                          duplicate aliases noindex, follow
  *   3. same-site links                  -> clean form, dropping a 301 per link
  *
  * Safe to re-run: every rewrite is idempotent, and a file whose content does not
@@ -131,11 +130,9 @@ for (const file of walk(PUBLIC_DIR)) {
 
     // 2. Indexing gate.
     //    Branch landings and semester hubs become search landing pages once they
-    //    carry the per-page editorial copy (MIN_INDEX_WORDS) and a canonical;
-    //    empty generated shells stay noindex. Subject pages are re-evaluated from
-    //    their current content (editorial, or a compiled guide over papers +
-    //    syllabus) so adding a guide to a committed page can index it without a
-    //    full regenerate. Everything else keeps whatever directive it has, so
+    //    carry enough copy (MIN_INDEX_WORDS) and a canonical; empty shells stay
+    //    noindex. Subject pages use the shared material-content gate. Everything
+    //    else keeps whatever directive it has, so
     //    deliberately noindexed utility/orphan pages are never resurrected.
     //    This pass never deletes or redirects.
     const rel = path.relative(PUBLIC_DIR, file).split(path.sep).join('/');

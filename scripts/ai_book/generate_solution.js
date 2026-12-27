@@ -25,7 +25,7 @@ const SYLLABUS_CONTENT = path.join(ROOT, 'data', 'syllabus_content.json');
 const MODEL = process.env.OLLAMA_MODEL || 'qwen2.5:7b';
 const MAX_TOKENS_CAP = Math.max(256, parseInt(process.env.PAPER_SOLUTION_MAX_TOKENS || '4096', 10) || 4096);
 const OPENCODE_MODEL = process.env.OPENCODE_MODEL || '';
-const PROMPT_VERSION = 'paper-solution-v4-2026-11-28-simple-english-or';
+const PROMPT_VERSION = 'paper-solution-v5-2026-12-13-mcq-short-answers';
 const GUJARATI_TEST = /[\u0A80-\u0AFF]/;
 const GUJARATI_G = /[\u0A80-\u0AFF]+/g;
 
@@ -48,6 +48,7 @@ ACCURACY RULES (highest priority):
 - For "Define" give the standard definition first, then one short example if useful.
 - For "Explain / Describe / Discuss" use numbered points with a bold lead-in phrase per point.
 - For "Differentiate / Compare" use a Markdown table with at least three comparison rows.
+- For multiple-choice questions (options printed as A., B., C., D. or (A),(B),(C),(D)): choose exactly ONE option. Begin with "**Answer:**" then the chosen option letter and its full text, e.g. "**Answer:** **B. Large scale drawing** — one short reason." Then give one short reason sentence. Do not list the other options and do not add long theory.
 - For grammar/blank-filling questions: give the answer for each numbered item on its own line, e.g. "1. ... → **answer** (reason)."
 - For essay/report/letter questions: give a complete, correctly formatted answer with all essential parts/headings.
 - Never invent data the question did not supply. If a value is genuinely missing, state the assumption in one short line and then solve.
@@ -73,6 +74,25 @@ function readSnippet(file, maxChars) {
 
 function wordTokens(text) {
   return String(text || '').toLowerCase().match(/[a-z][a-z-]{3,}/g) || [];
+}
+
+const OPTION_MARK_RE = /(?:^|[\s;])(?:\([A-Da-d]\)|[A-Da-d][).])\s+\S/g;
+
+// Objective / short-answer papers legitimately produce one-line answers, so
+// length checks must not treat them like full 4-7 mark theory questions.
+function questionKind(q) {
+  const text = String((q && q.text) || '');
+  if (/choose the correct option|select the correct option|tick the correct option|multiple choice questions?/i.test(text)) return 'mcq';
+  if ((text.match(OPTION_MARK_RE) || []).length >= 3) return 'mcq';
+  const marks = Number(q && q.marks);
+  if (Number.isFinite(marks) && marks >= 3) return 'long';
+  if (/^\s*(?:define|list|state|name|give|write short note|fill in the blank|true or false|match the following|expand|abbreviate|one word)/i.test(text)) return 'short';
+  return 'long';
+}
+
+function hasOptionMark(text) {
+  const t = String(text || '');
+  return /(?:\([A-Da-d]\)|\b[A-D][.)])/.test(t) || /\boption\s+[A-D]\b/i.test(t);
 }
 
 function joinItems(items, max) {
@@ -156,6 +176,17 @@ function englishOnlyAnswer(md) {
   }).filter(line => line.trim()).join('\n').replace(/[ \t]{2,}/g, ' ').trim();
 }
 
+// Collapse repeated "Answer:" prefixes/headings the model sometimes stacks.
+function normalizeAnswerHeading(md) {
+  let s = String(md || '').trim();
+  for (let i = 0; i < 5; i++) {
+    const next = s.replace(/^(?:\s|\n)*(?:\*\*Answer:\*\*|###+\s*Answer:?|Answer:)\s*/i, '');
+    if (next === s) break;
+    s = next.trim();
+  }
+  return s;
+}
+
 function parseArgs() {
   const a = process.argv.slice(2);
   const o = { force: false };
@@ -178,21 +209,34 @@ async function generateOne(def, q, dir, system, state, force) {
     return fs.readFileSync(file, 'utf8');
   }
   const user = userPrompt(def, q, subjectContext(String(def.code || ''), def, q));
-  const marks = q.marks || 4;
-  const maxTokens = Math.min(MAX_TOKENS_CAP, Math.max(900, 500 + marks * 200));
-  console.log(`\n[Q${q.id}] ${marks} marks · ${q.text.slice(0, 90)}…`);
+  const kind = questionKind(q);
+  const marks = q.marks || (kind === 'mcq' ? 1 : 4);
+  const maxTokens = kind === 'mcq'
+    ? Math.min(MAX_TOKENS_CAP, 512)
+    : Math.min(MAX_TOKENS_CAP, Math.max(900, 500 + marks * 200));
+  const kindLabel = kind === 'mcq' ? ' (MCQ)' : kind === 'short' ? ' (short answer)' : '';
+  console.log(`\n[Q${q.id}] ${marks} marks${kindLabel} · ${q.text.slice(0, 90)}…`);
   console.log(`    generating with ${OPENCODE_MODEL || MODEL} (max ${maxTokens} tokens)`);
 
   let text = OPENCODE_MODEL
     ? await callOpenCode(OPENCODE_MODEL, system, user)
     : await callOllama(user, { system, maxTokens, temperature: 0.25, retries: 3 });
 
-  const minChars = 60 + marks * 12;
-  const bad = (s) => !s || s.trim().length < minChars || GUJARATI_TEST.test(s) || /\b(?:as an ai|i cannot|unable to answer|i don't know)\b/i.test(s);
+  const minChars = kind === 'mcq' ? 4 : kind === 'short' ? 30 : 60 + marks * 12;
+  const bad = (s) => {
+    const t = String(s || '').trim();
+    if (t.length < minChars) return true;
+    if (GUJARATI_TEST.test(t)) return true;
+    if (/\b(?:as an ai|i cannot|unable to answer|i don't know)\b/i.test(t)) return true;
+    if (kind === 'mcq' && !hasOptionMark(t)) return true;
+    return false;
+  };
   if (GUJARATI_TEST.test(text || '')) console.log('   ! Gujarati detected — retrying in English only');
   if (bad(text)) {
     console.log(`   ! answer too short/uncertain (${(text || '').trim().length} chars, need ≥${minChars}) — retrying strictly`);
-    const strict = user + `\n\nIMPORTANT: your previous answer was too short, evasive, or used Gujarati script. Produce the COMPLETE solution for every printed item now, with all required steps, in ENGLISH ONLY. Do not apologise and do not explain why.`;
+    const strict = kind === 'mcq'
+      ? user + `\n\nIMPORTANT: answer this multiple-choice question with EXACTLY ONE option in this form: "**Answer:** **<letter>. <option text>** — one short reason." English only. Do not list other options.`
+      : user + `\n\nIMPORTANT: your previous answer was too short, evasive, or used Gujarati script. Produce the COMPLETE solution for every printed item now, with all required steps, in ENGLISH ONLY. Do not apologise and do not explain why.`;
     let retry = OPENCODE_MODEL
       ? await callOpenCode(OPENCODE_MODEL, system, strict)
       : await callOllama(strict, { system, maxTokens, temperature: 0.15, retries: 2 });
@@ -217,6 +261,7 @@ async function generateOne(def, q, dir, system, state, force) {
 
   text = englishOnlyAnswer(text);
   text = cleanLatexMath(text || '').trim();
+  text = normalizeAnswerHeading(text);
   const check = analyzeMermaid(text);
   if (check.count && check.blocks.some(b => !b.ok)) {
     console.log('   ! repaired malformed Mermaid in this answer');
@@ -275,4 +320,4 @@ if (require.main === module) {
   main().catch(e => { console.error('[FATAL]', e.message); process.exit(1); });
 }
 
-module.exports = { main, makeSolutionSystem, userPrompt, subjectContext, PROMPT_VERSION };
+module.exports = { main, makeSolutionSystem, userPrompt, subjectContext, questionKind, PROMPT_VERSION };

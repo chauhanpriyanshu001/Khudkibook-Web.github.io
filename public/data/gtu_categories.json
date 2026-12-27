@@ -1,1 +1,58 @@
-[{"name":"Exam","count":18},{"name":"Circular","count":11}]
+[
+  {
+    "name": "Exam",
+    "count": 148
+  },
+  {
+    "name": "PHD",
+    "count": 103
+  },
+  {
+    "name": "Circular",
+    "count": 68
+  },
+  {
+    "name": "Tender",
+    "count": 31
+  },
+  {
+    "name": "Academic",
+    "count": 16
+  },
+  {
+    "name": "Affiliation",
+    "count": 9
+  },
+  {
+    "name": "Recruitment",
+    "count": 7
+  },
+  {
+    "name": "Convocation",
+    "count": 6
+  },
+  {
+    "name": "College Activity",
+    "count": 4
+  },
+  {
+    "name": "Potential Funding Resources",
+    "count": 3
+  },
+  {
+    "name": "Academic Calendar",
+    "count": 2
+  },
+  {
+    "name": "List of MOOCs Offered",
+    "count": 1
+  },
+  {
+    "name": "Institute Offered Minor / Hons. Programs",
+    "count": 1
+  },
+  {
+    "name": "UFM",
+    "count": 1
+  }
+]

@@ -135,10 +135,24 @@
       79499,
       79509,
       79506,
-      79524
+      79524,
+      79610,
+      79600,
+      79596,
+      79578,
+      79569,
+      79565,
+      79564,
+      79563,
+      79562,
+      79557,
+      79547,
+      79638,
+      79641,
+      79669
     ],
     "firstSeen": "2026-09-27T04:22:49.877Z",
-    "lastPublished": "2026-11-21T12:46:10.209Z"
+    "lastPublished": "2026-12-24T05:46:23.905Z"
   },
   "term-extension:winter-2026": {
     "key": "term-extension:winter-2026",
@@ -182,10 +196,11 @@
       79448,
       79446,
       79498,
-      79497
+      79497,
+      79595
     ],
     "firstSeen": "2026-09-27T04:22:49.878Z",
-    "lastPublished": "2026-11-18T11:46:15.580Z"
+    "lastPublished": "2026-12-12T16:31:28.989Z"
   },
   "term-extension:unspecified": {
     "key": "term-extension:unspecified",
@@ -248,5 +263,61 @@
     ],
     "firstSeen": "2026-11-19T08:16:16.313Z",
     "lastPublished": "2026-11-19T08:16:16.313Z"
+  },
+  "result:winter-2026:recheck": {
+    "key": "result:winter-2026:recheck",
+    "type": "result",
+    "slug": "gtu-recheck-result-winter-2026",
+    "title": "GTU Winter 2026 Recheck Result: How To Check Scorecard & Re-Check",
+    "noticeIds": [
+      79602,
+      79539,
+      79654,
+      79663,
+      79691,
+      79690,
+      79689
+    ],
+    "firstSeen": "2026-12-12T16:31:28.984Z",
+    "lastPublished": "2026-12-26T14:15:57.425Z"
+  },
+  "academic-calendar:2026-2027": {
+    "key": "academic-calendar:2026-2027",
+    "type": "academic-calendar",
+    "slug": "gtu-academic-calendar-2026-2027",
+    "title": "GTU Academic Calendar A.Y. 2026-2027: Tentative Exam Dates & Key Deadlines",
+    "noticeIds": [
+      79584,
+      79583,
+      79649,
+      79648
+    ],
+    "firstSeen": "2026-12-12T16:31:28.985Z",
+    "lastPublished": "2026-12-19T12:16:31.559Z"
+  },
+  "result:winter-2026:main": {
+    "key": "result:winter-2026:main",
+    "type": "result",
+    "slug": "gtu-result-declaration-winter-2026",
+    "title": "GTU Winter 2026 Result Declared: How To Check Scorecard & Re-Check",
+    "noticeIds": [
+      79653,
+      79662,
+      79688
+    ],
+    "firstSeen": "2026-12-19T12:16:31.556Z",
+    "lastPublished": "2026-12-26T14:15:57.423Z"
+  },
+  "result:unspecified:main": {
+    "key": "result:unspecified:main",
+    "type": "result",
+    "slug": "gtu-result-declaration-latest",
+    "title": "GTU Current Result Declared: How To Check Scorecard & Re-Check",
+    "noticeIds": [
+      79661,
+      79674
+    ],
+    "firstSeen": "2026-12-22T12:31:47.798Z",
+    "lastPublished": "2026-12-24T07:16:21.760Z"
   }
 }

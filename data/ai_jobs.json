@@ -167859,8 +167859,8 @@
   "createdAt": "2026-12-15T03:12:44.786Z",
   "cancelRequested": false,
   "sourceJobId": "ai_1796606554551_nc0xvs",
-  "startedAt": "2026-12-16T04:55:13.740Z",
-  "finishedAt": "2026-12-16T04:55:39.550Z",
+  "startedAt": "2026-12-27T16:32:00.677Z",
+  "finishedAt": "2026-12-27T16:32:17.424Z",
   "error": "exit code 1"
  },
  {
@@ -322204,17 +322204,12 @@
   "year": "2024",
   "regen": false,
   "backend": "local",
-  "status": "error",
+  "status": "queued",
   "progress": 33,
   "stepIndex": 1,
   "stepCount": 3,
   "stepLabel": "exit code 1",
-  "logs": [
-   "── Parse paper ──",
-   "Downloading paper: https://gtu.ac.in/api/v1/question-papers/archive/file/S2024/DI/C4300001.pdf?download=1",
-   "[FATAL] fetch failed",
-   "✗ Parse paper failed (exit 1)"
-  ],
+  "logs": [],
   "steps": [
    "parse",
    "generate",
@@ -322223,8 +322218,7 @@
   "createdAt": "2026-12-26T14:50:10.135Z",
   "cancelRequested": false,
   "startedAt": "2026-12-27T05:35:10.193Z",
-  "finishedAt": "2026-12-27T05:35:10.941Z",
-  "error": "exit code 1"
+  "finishedAt": null
  },
  {
   "id": "ai_1798296610704_f9k8e7",
@@ -322238,17 +322232,12 @@
   "year": "2023",
   "regen": false,
   "backend": "local",
-  "status": "error",
+  "status": "queued",
   "progress": 33,
   "stepIndex": 1,
   "stepCount": 3,
   "stepLabel": "exit code 1",
-  "logs": [
-   "── Parse paper ──",
-   "Downloading paper: https://gtu.ac.in/api/v1/question-papers/archive/file/W2023/DI/C4300001.pdf?download=1",
-   "[FATAL] fetch failed",
-   "✗ Parse paper failed (exit 1)"
-  ],
+  "logs": [],
   "steps": [
    "parse",
    "generate",
@@ -322257,8 +322246,7 @@
   "createdAt": "2026-12-26T14:50:10.704Z",
   "cancelRequested": false,
   "startedAt": "2026-12-27T05:35:11.035Z",
-  "finishedAt": "2026-12-27T05:35:11.623Z",
-  "error": "exit code 1"
+  "finishedAt": null
  },
  {
   "id": "ai_1798296610854_9vx3bq",
@@ -322272,17 +322260,12 @@
   "year": "2023",
   "regen": false,
   "backend": "local",
-  "status": "error",
+  "status": "queued",
   "progress": 33,
   "stepIndex": 1,
   "stepCount": 3,
   "stepLabel": "exit code 1",
-  "logs": [
-   "── Parse paper ──",
-   "Downloading paper: https://gtu.ac.in/api/v1/question-papers/archive/file/S2023/DI/C4300001.pdf?download=1",
-   "[FATAL] fetch failed",
-   "✗ Parse paper failed (exit 1)"
-  ],
+  "logs": [],
   "steps": [
    "parse",
    "generate",
@@ -322291,8 +322274,7 @@
   "createdAt": "2026-12-26T14:50:10.854Z",
   "cancelRequested": false,
   "startedAt": "2026-12-27T05:35:11.738Z",
-  "finishedAt": "2026-12-27T05:35:12.327Z",
-  "error": "exit code 1"
+  "finishedAt": null
  },
  {
   "id": "ai_1798296611010_2cu11s",
@@ -322306,17 +322288,12 @@
   "year": "2022",
   "regen": false,
   "backend": "local",
-  "status": "error",
+  "status": "queued",
   "progress": 33,
   "stepIndex": 1,
   "stepCount": 3,
   "stepLabel": "exit code 1",
-  "logs": [
-   "── Parse paper ──",
-   "Downloading paper: https://gtu.ac.in/api/v1/question-papers/archive/file/W2022/DI/C4300001.pdf?download=1",
-   "[FATAL] fetch failed",
-   "✗ Parse paper failed (exit 1)"
-  ],
+  "logs": [],
   "steps": [
    "parse",
    "generate",
@@ -322325,8 +322302,7 @@
   "createdAt": "2026-12-26T14:50:11.010Z",
   "cancelRequested": false,
   "startedAt": "2026-12-27T05:35:12.442Z",
-  "finishedAt": "2026-12-27T05:35:13.026Z",
-  "error": "exit code 1"
+  "finishedAt": null
  },
  {
   "id": "ai_1798296997677_ix4twa",
@@ -322340,17 +322316,12 @@
   "year": "2026",
   "regen": false,
   "backend": "local",
-  "status": "error",
+  "status": "queued",
   "progress": 33,
   "stepIndex": 1,
   "stepCount": 3,
   "stepLabel": "exit code 1",
-  "logs": [
-   "── Parse paper ──",
-   "Downloading paper: https://gtu.ac.in/api/v1/question-papers/archive/file/S2026/DA/4300002.pdf?download=1",
-   "[FATAL] fetch failed",
-   "✗ Parse paper failed (exit 1)"
-  ],
+  "logs": [],
   "steps": [
    "parse",
    "generate",
@@ -322359,8 +322330,7 @@
   "createdAt": "2026-12-26T14:56:37.677Z",
   "cancelRequested": false,
   "startedAt": "2026-12-27T05:35:13.137Z",
-  "finishedAt": "2026-12-27T05:35:13.733Z",
-  "error": "exit code 1"
+  "finishedAt": null
  },
  {
   "id": "ai_1798296997800_zns4m8",
@@ -322374,17 +322344,12 @@
   "year": "2025",
   "regen": false,
   "backend": "local",
-  "status": "error",
+  "status": "queued",
   "progress": 33,
   "stepIndex": 1,
   "stepCount": 3,
   "stepLabel": "exit code 1",
-  "logs": [
-   "── Parse paper ──",
-   "Downloading paper: https://gtu.ac.in/api/v1/question-papers/archive/file/W2025/DA/4300002.pdf?download=1",
-   "[FATAL] fetch failed",
-   "✗ Parse paper failed (exit 1)"
-  ],
+  "logs": [],
   "steps": [
    "parse",
    "generate",
@@ -322393,8 +322358,7 @@
   "createdAt": "2026-12-26T14:56:37.800Z",
   "cancelRequested": false,
   "startedAt": "2026-12-27T05:35:13.868Z",
-  "finishedAt": "2026-12-27T05:35:14.450Z",
-  "error": "exit code 1"
+  "finishedAt": null
  },
  {
   "id": "ai_1798297003457_b81pnd",
@@ -322408,17 +322372,12 @@
   "year": "2025",
   "regen": false,
   "backend": "local",
-  "status": "error",
+  "status": "queued",
   "progress": 33,
   "stepIndex": 1,
   "stepCount": 3,
   "stepLabel": "exit code 1",
-  "logs": [
-   "── Parse paper ──",
-   "Downloading paper: https://gtu.ac.in/api/v1/question-papers/archive/file/S2025/DA/4300002.pdf?download=1",
-   "[FATAL] fetch failed",
-   "✗ Parse paper failed (exit 1)"
-  ],
+  "logs": [],
   "steps": [
    "parse",
    "generate",
@@ -322427,8 +322386,7 @@
   "createdAt": "2026-12-26T14:56:43.457Z",
   "cancelRequested": false,
   "startedAt": "2026-12-27T05:35:14.561Z",
-  "finishedAt": "2026-12-27T05:35:15.150Z",
-  "error": "exit code 1"
+  "finishedAt": null
  },
  {
   "id": "ai_1798297008783_qpmnuq",
@@ -322442,17 +322400,12 @@
   "year": "2024",
   "regen": false,
   "backend": "local",
-  "status": "error",
+  "status": "queued",
   "progress": 33,
   "stepIndex": 1,
   "stepCount": 3,
   "stepLabel": "exit code 1",
-  "logs": [
-   "── Parse paper ──",
-   "Downloading paper: https://gtu.ac.in/api/v1/question-papers/archive/file/W2024/DA/4300002.pdf?download=1",
-   "[FATAL] fetch failed",
-   "✗ Parse paper failed (exit 1)"
-  ],
+  "logs": [],
   "steps": [
    "parse",
    "generate",
@@ -322461,8 +322414,7 @@
   "createdAt": "2026-12-26T14:56:48.783Z",
   "cancelRequested": false,
   "startedAt": "2026-12-27T05:35:15.255Z",
-  "finishedAt": "2026-12-27T05:35:15.834Z",
-  "error": "exit code 1"
+  "finishedAt": null
  },
  {
   "id": "ai_1798297021531_uvtw85",
@@ -322476,17 +322428,12 @@
   "year": "2024",
   "regen": false,
   "backend": "local",
-  "status": "error",
+  "status": "queued",
   "progress": 33,
   "stepIndex": 1,
   "stepCount": 3,
   "stepLabel": "exit code 1",
-  "logs": [
-   "── Parse paper ──",
-   "Downloading paper: https://gtu.ac.in/api/v1/question-papers/archive/file/S2024/DA/4300002.pdf?download=1",
-   "[FATAL] fetch failed",
-   "✗ Parse paper failed (exit 1)"
-  ],
+  "logs": [],
   "steps": [
    "parse",
    "generate",
@@ -322495,8 +322442,7 @@
   "createdAt": "2026-12-26T14:57:01.531Z",
   "cancelRequested": false,
   "startedAt": "2026-12-27T05:35:15.951Z",
-  "finishedAt": "2026-12-27T05:35:16.532Z",
-  "error": "exit code 1"
+  "finishedAt": null
  },
  {
   "id": "ai_1798297038140_wag12y",
@@ -322510,17 +322456,12 @@
   "year": "2023",
   "regen": false,
   "backend": "local",
-  "status": "error",
+  "status": "queued",
   "progress": 33,
   "stepIndex": 1,
   "stepCount": 3,
   "stepLabel": "exit code 1",
-  "logs": [
-   "── Parse paper ──",
-   "Downloading paper: https://gtu.ac.in/api/v1/question-papers/archive/file/W2023/DA/4300002.pdf?download=1",
-   "[FATAL] fetch failed",
-   "✗ Parse paper failed (exit 1)"
-  ],
+  "logs": [],
   "steps": [
    "parse",
    "generate",
@@ -322529,8 +322470,7 @@
   "createdAt": "2026-12-26T14:57:18.140Z",
   "cancelRequested": false,
   "startedAt": "2026-12-27T05:35:16.643Z",
-  "finishedAt": "2026-12-27T05:35:17.226Z",
-  "error": "exit code 1"
+  "finishedAt": null
  },
  {
   "id": "ai_1798297056618_nd21pr",
@@ -322544,17 +322484,12 @@
   "year": "2023",
   "regen": false,
   "backend": "local",
-  "status": "error",
+  "status": "queued",
   "progress": 33,
   "stepIndex": 1,
   "stepCount": 3,
   "stepLabel": "exit code 1",
-  "logs": [
-   "── Parse paper ──",
-   "Downloading paper: https://gtu.ac.in/api/v1/question-papers/archive/file/S2023/DA/4300002.pdf?download=1",
-   "[FATAL] fetch failed",
-   "✗ Parse paper failed (exit 1)"
-  ],
+  "logs": [],
   "steps": [
    "parse",
    "generate",
@@ -322563,8 +322498,7 @@
   "createdAt": "2026-12-26T14:57:36.618Z",
   "cancelRequested": false,
   "startedAt": "2026-12-27T05:35:17.339Z",
-  "finishedAt": "2026-12-27T05:35:17.931Z",
-  "error": "exit code 1"
+  "finishedAt": null
  },
  {
   "id": "ai_1798297061174_m7ajit",
@@ -322578,16 +322512,35 @@
   "year": "2022",
   "regen": false,
   "backend": "local",
-  "status": "error",
-  "progress": 33,
-  "stepIndex": 1,
+  "status": "running",
+  "progress": 67,
+  "stepIndex": 2,
   "stepCount": 3,
-  "stepLabel": "exit code 1",
+  "stepLabel": "Generate solutions",
   "logs": [
    "── Parse paper ──",
    "Downloading paper: https://gtu.ac.in/api/v1/question-papers/archive/file/W2022/DA/4300002.pdf?download=1",
-   "[FATAL] fetch failed",
-   "✗ Parse paper failed (exit 1)"
+   "✓ Parsed 16 question(s), 59 marks -> /Users/prafulbhai/Khudkibook/Khudkibook-Web.github.io/data/ai_papers/4300002/2022-winter-2022-exam-paper-cc32f8/paperdef.json",
+   "Q1A [3 marks] (a) Answer the following questions. (Any three) 1. What is verbal communication? 2. How many steps are there i",
+   "Q1B [? marks] (b) Choose the correct options. (Any four) 1. The woods are filled with ……",
+   "Q1C [? marks] (c) 10 years ago",
+   "Q1D [? marks] (d) 20 years ago 3. Who wrote the poem Where the Mind is without Fear?",
+   "Q2A [3 marks] (a) Explain the central idea of the poem Stopping by Woods on a Snowy Evening.",
+   "Q2B [4 marks] (b) Describe the valley where the leopard lived. 04",
+   "Q2C [7 marks] (c) Answer the following questions. 1. What was the hunter’s advice to the author? 2. What used to be there in",
+   "Q3A [3 marks] (a) Join the sentence using appropriate connector. 1. The crystal glass is ………… the showcase. (of, on, at) 2.",
+   "Q3B [4 marks] (b) Fill in the blanks using proper preposition. 1. He felt bad ………… no reason at all. (for, against, of) 2. H",
+   "Q3C [7 marks] (c) Write 10 sentences what you did during last vacation using Simple Past Tense.",
+   "Q4A [3 marks] (a) Identify the interjection in the following sentences. 1. Hush! Don’t murmur. 2. Hello! My name is Krishna.",
+   "Q4B [4 marks] (b) Rearrange the jumbled words to make meaningful sentences and punctuate them. 1. rest /take /some 2. baked",
+   "Q4C [7 marks] (c) Fill in the blanks using appropriate form of the verb. 1. My friends ………… to Delhi next week. (go) 2. Let",
+   "Q5A [3 marks] (a) Discuss the communication cycle. 03",
+   "Q5B [4 marks] (b) Describe the types of communication. 04",
+   "Q5C [7 marks] (c) You are In-charge of Physical Education in your school, Sardar School, Motera, Ahmedabad write an email to",
+   "── Generate solutions ──",
+   "=== Solving Communication Skills in English · Winter 2022 Exam Paper 2022 (16/16 questions, qwen2.5:3b) ===",
+   "[Q1A] 3 marks · (a) Answer the following questions. (Any three) 1. What is verbal communication? 2. How ma…",
+   "generating with qwen2.5:3b (max 900 tokens)"
   ],
   "steps": [
    "parse",
@@ -322596,9 +322549,8 @@
   ],
   "createdAt": "2026-12-26T14:57:41.174Z",
   "cancelRequested": false,
-  "startedAt": "2026-12-27T05:35:18.042Z",
-  "finishedAt": "2026-12-27T05:35:18.626Z",
-  "error": "exit code 1"
+  "startedAt": "2026-12-27T16:31:53.880Z",
+  "finishedAt": null
  },
  {
   "id": "ai_1798299079077_lzt0zt",
@@ -322612,17 +322564,12 @@
   "year": "2026",
   "regen": false,
   "backend": "local",
-  "status": "error",
+  "status": "queued",
   "progress": 33,
   "stepIndex": 1,
   "stepCount": 3,
   "stepLabel": "exit code 1",
-  "logs": [
-   "── Parse paper ──",
-   "Downloading paper: https://gtu.ac.in/api/v1/question-papers/archive/file/S2026/DI/C4311602.pdf?download=1",
-   "[FATAL] fetch failed",
-   "✗ Parse paper failed (exit 1)"
-  ],
+  "logs": [],
   "steps": [
    "parse",
    "generate",
@@ -322631,8 +322578,7 @@
   "createdAt": "2026-12-26T15:31:19.077Z",
   "cancelRequested": false,
   "startedAt": "2026-12-27T05:35:18.740Z",
-  "finishedAt": "2026-12-27T05:35:19.324Z",
-  "error": "exit code 1"
+  "finishedAt": null
  },
  {
   "id": "ai_1798299079192_8zfu6o",
@@ -322646,17 +322592,12 @@
   "year": "2025",
   "regen": false,
   "backend": "local",
-  "status": "error",
+  "status": "queued",
   "progress": 33,
   "stepIndex": 1,
   "stepCount": 3,
   "stepLabel": "exit code 1",
-  "logs": [
-   "── Parse paper ──",
-   "Downloading paper: https://gtu.ac.in/api/v1/question-papers/archive/file/W2025/DI/C4311602.pdf?download=1",
-   "[FATAL] fetch failed",
-   "✗ Parse paper failed (exit 1)"
-  ],
+  "logs": [],
   "steps": [
    "parse",
    "generate",
@@ -322665,8 +322606,7 @@
   "createdAt": "2026-12-26T15:31:19.192Z",
   "cancelRequested": false,
   "startedAt": "2026-12-27T05:35:19.437Z",
-  "finishedAt": "2026-12-27T05:35:20.025Z",
-  "error": "exit code 1"
+  "finishedAt": null
  },
  {
   "id": "ai_1798299092784_k3n2eg",
@@ -322680,17 +322620,12 @@
   "year": "2025",
   "regen": false,
   "backend": "local",
-  "status": "error",
+  "status": "queued",
   "progress": 33,
   "stepIndex": 1,
   "stepCount": 3,
   "stepLabel": "exit code 1",
-  "logs": [
-   "── Parse paper ──",
-   "Downloading paper: https://gtu.ac.in/api/v1/question-papers/archive/file/S2025/DI/C4311602.pdf?download=1",
-   "[FATAL] fetch failed",
-   "✗ Parse paper failed (exit 1)"
-  ],
+  "logs": [],
   "steps": [
    "parse",
    "generate",
@@ -322699,8 +322634,7 @@
   "createdAt": "2026-12-26T15:31:32.784Z",
   "cancelRequested": false,
   "startedAt": "2026-12-27T05:35:20.142Z",
-  "finishedAt": "2026-12-27T05:35:20.725Z",
-  "error": "exit code 1"
+  "finishedAt": null
  },
  {
   "id": "ai_1798299092933_abwymt",
@@ -322714,17 +322648,12 @@
   "year": "2024",
   "regen": false,
   "backend": "local",
-  "status": "error",
+  "status": "queued",
   "progress": 33,
   "stepIndex": 1,
   "stepCount": 3,
   "stepLabel": "exit code 1",
-  "logs": [
-   "── Parse paper ──",
-   "Downloading paper: https://gtu.ac.in/api/v1/question-papers/archive/file/W2024/DI/C4311602.pdf?download=1",
-   "[FATAL] fetch failed",
-   "✗ Parse paper failed (exit 1)"
-  ],
+  "logs": [],
   "steps": [
    "parse",
    "generate",
@@ -322733,8 +322662,7 @@
   "createdAt": "2026-12-26T15:31:32.933Z",
   "cancelRequested": false,
   "startedAt": "2026-12-27T05:35:20.837Z",
-  "finishedAt": "2026-12-27T05:35:21.420Z",
-  "error": "exit code 1"
+  "finishedAt": null
  },
  {
   "id": "ai_1798299106528_yoejv6",
@@ -322748,17 +322676,12 @@
   "year": "2024",
   "regen": false,
   "backend": "local",
-  "status": "error",
+  "status": "queued",
   "progress": 33,
   "stepIndex": 1,
   "stepCount": 3,
   "stepLabel": "exit code 1",
-  "logs": [
-   "── Parse paper ──",
-   "Downloading paper: https://gtu.ac.in/api/v1/question-papers/archive/file/S2024/DI/C4311602.pdf?download=1",
-   "[FATAL] fetch failed",
-   "✗ Parse paper failed (exit 1)"
-  ],
+  "logs": [],
   "steps": [
    "parse",
    "generate",
@@ -322767,8 +322690,7 @@
   "createdAt": "2026-12-26T15:31:46.528Z",
   "cancelRequested": false,
   "startedAt": "2026-12-27T05:35:21.523Z",
-  "finishedAt": "2026-12-27T05:35:22.256Z",
-  "error": "exit code 1"
+  "finishedAt": null
  },
  {
   "id": "ai_1798299119694_xh1kb6",
@@ -322782,17 +322704,12 @@
   "year": "2023",
   "regen": false,
   "backend": "local",
-  "status": "error",
+  "status": "queued",
   "progress": 33,
   "stepIndex": 1,
   "stepCount": 3,
   "stepLabel": "exit code 1",
-  "logs": [
-   "── Parse paper ──",
-   "Downloading paper: https://gtu.ac.in/api/v1/question-papers/archive/file/W2023/DI/C4311602.pdf?download=1",
-   "[FATAL] fetch failed",
-   "✗ Parse paper failed (exit 1)"
-  ],
+  "logs": [],
   "steps": [
    "parse",
    "generate",
@@ -322801,8 +322718,7 @@
   "createdAt": "2026-12-26T15:31:59.694Z",
   "cancelRequested": false,
   "startedAt": "2026-12-27T05:35:22.346Z",
-  "finishedAt": "2026-12-27T05:35:22.912Z",
-  "error": "exit code 1"
+  "finishedAt": null
  },
  {
   "id": "ai_1798299119854_6l3xfj",
@@ -322816,17 +322732,12 @@
   "year": "2023",
   "regen": false,
   "backend": "local",
-  "status": "error",
+  "status": "queued",
   "progress": 33,
   "stepIndex": 1,
   "stepCount": 3,
   "stepLabel": "exit code 1",
-  "logs": [
-   "── Parse paper ──",
-   "Downloading paper: https://gtu.ac.in/api/v1/question-papers/archive/file/S2023/DI/C4311602.pdf?download=1",
-   "[FATAL] fetch failed",
-   "✗ Parse paper failed (exit 1)"
-  ],
+  "logs": [],
   "steps": [
    "parse",
    "generate",
@@ -322835,8 +322746,7 @@
   "createdAt": "2026-12-26T15:31:59.854Z",
   "cancelRequested": false,
   "startedAt": "2026-12-27T05:35:23.013Z",
-  "finishedAt": "2026-12-27T05:35:23.577Z",
-  "error": "exit code 1"
+  "finishedAt": null
  },
  {
   "id": "ai_1798299132690_6thz8o",
@@ -322850,16 +322760,85 @@
   "year": "2022",
   "regen": false,
   "backend": "local",
-  "status": "error",
+  "status": "cancelled",
   "progress": 33,
   "stepIndex": 1,
   "stepCount": 3,
-  "stepLabel": "exit code 1",
+  "stepLabel": "Cancelled by admin",
   "logs": [
    "── Parse paper ──",
    "Downloading paper: https://gtu.ac.in/api/v1/question-papers/archive/file/W2022/DI/C4311602.pdf?download=1",
-   "[FATAL] fetch failed",
-   "✗ Parse paper failed (exit 1)"
+   "✓ Parsed 70 question(s), 0 marks -> /Users/prafulbhai/Khudkibook/Khudkibook-Web.github.io/data/ai_papers/C4311602/2022-winter-2022-exam-paper-8906f9/paperdef.json",
+   "Q1 [? marks] Attempt all questions.",
+   "Q2 [? marks] Make Suitable assumptions wherever necessary.",
+   "Q3 [? marks] Figures to the right indicate full marks.",
+   "Q4 [? marks] Use of programmable & Communication aids are strictly prohibited.",
+   "Q5 [? marks] Use of non-programmable scientific calculator is permitted.",
+   "Q6 [? marks] English version is authentic.",
+   "Q7 [? marks] Digilocker is useful for easily ________. A. access documents B. share documents C. e-sign documents D. All of",
+   "Q8 [? marks] NSDL stands for ________. A. National Securities Depository Limited B. National Safe Deposit Limited C. Nation",
+   "Q9 [? marks] The octal equivalent of the decimal number (417)10 is ________. A. (639)8 B. (641)8 C. (588)8 D. (642)8 A. (63",
+   "Q10 [? marks] Convert the binary number (01011.1011)2 into decimal. A. (10.6876)10 B. (11.5554)10 C. (11.6875)10 D. (12.7893",
+   "Q11 [? marks] Which of the following logic gates can have only one input? A. NOT gate B. OR gate C. NAND gate D. AND gate",
+   "Q12 [? marks] NAND gate means ________. A. Inversion followed by AND gates B. AND gate followed by OR gate C. AND gates foll",
+   "Q13 [? marks] Hexadecimal number system has base ________. A. 1 B. 10 C. 8 D. 16 A. 1 B. 10 C. 8 D. 16",
+   "Q14 [? marks] Convert the binary number (1011001011)2 into octal. A. (1313)8 B. (3131)8 C. (2589)8 D. (1133)8 A. (1313)8 B.",
+   "Q15 [? marks] The output of a two-input AND gate is high ________. A. Only if one input is high and the other is low B. Only",
+   "Q16 [? marks] The output of two-input NOR gate is high ________. A. Only if both the inputs are low B. Only if both the inpu",
+   "Q17 [? marks] Which of the following is not an operating system? A. Windows B. Oracle C. DOS D. Linux C. DOS D. Linux",
+   "Q18 [? marks] Main functions perform by operating system includes ________. A. Process management B. File management C. Memo",
+   "Q19 [? marks] Operating system provides services to ________. A. Both users and programs B. Only users C. Only programs D. S",
+   "Q20 [? marks] Disadvantage of using batch operating systems includes ________. A. Low throughput B. Time consuming operation",
+   "Q21 [? marks] In ________ operating system each process is given a specific time slice to execute. A. Time sharing B. Batch",
+   "Q22 [? marks] A. Increased reliability B. Increased throughput C. Economy of scale D. All of the above",
+   "Q23 [? marks] The main objective of ________ operating system is their quick and predictable response to events. A. Multitas",
+   "Q24 [? marks] ________ are types of distributed operating systems. A. Client-server systems B. Peer-to-peer systems C. Middl",
+   "Q25 [? marks] Network operating System includes ________. A. LINUX B. Mac OS X C. BSD D. All of the above A. LINUX B. Mac OS",
+   "Q26 [? marks] Mobile operating System includes ________. A. Mac OS X B. MS-DOS C. Android D. All of the above A. Mac OS X B.",
+   "Q27 [? marks] Microsoft Windows is a ________ type of software. A. Freeware B. Proprietary C. Open source D. All of the abov",
+   "Q28 [? marks] Open source software includes ________. A. Ubuntu B. Firefox C. Open office D. All of the above A. Ubuntu B. F",
+   "Q29 [? marks] The element of communication system includes ________. A. Transmitter B. Communication channel C. Receiver D.",
+   "Q30 [? marks] in only one direction. A. Simplex B. Half-duplex C. Full-duplex D. All of the above",
+   "Q31 [? marks] In ________ transmission mode, the communication between sender and receiver is bi- directional. A. Simplex B.",
+   "Q32 [? marks] Walkie-talkie is an example of ________ transmission mode. A. Simplex B. Half-duplex C. Full-duplex D. All of",
+   "Q33 [? marks] In ________ transmission, data is sent in form of blocks or frames between sender and receiver. A. Synchronous",
+   "Q34 [? marks] In ________ transmission, data is sent in form of byte or character between sender and receiver. A. Synchronou",
+   "Q35 [? marks] In ________ modulation, the phase of the carrier signal varies as per amplitude variations of the message sign",
+   "Q36 [? marks] Radio broadcasting is an example of ________ modulation. A. Amplitude B. Frequency C. Phase D. All of the abov",
+   "Q37 [? marks] amplitude of message signal. A. Amplitude B. Frequency C. Phase D. All of the above",
+   "Q38 [? marks] The various types of Phase Shift Keying include ________. A. BPSK B. DPSK C. QPSK D. All of the above A. BPSK",
+   "Q39 [? marks] In ________ division multiplexing, time is shared. A. Frequency B. Time C. Wavelength D. All of the above",
+   "Q40 [? marks] Wi-Fi is an example of ________ division multiplexing. A. Time B. Wavelength C. Orthogonal Frequency D. All of",
+   "Q41 [? marks] Guided media include ________. A. Twisted Pair B. Optical Fibers C. Coaxial Cable D. All of the above",
+   "Q42 [? marks] Wireless media include ________. A. Radiowave B. Microwave C. Infrared D. All of the above",
+   "Q43 [? marks] In telephone lines, ________ twisted pair are used. A. Unshielded B. Shielded C. Optical D. All of the above",
+   "Q44 [? marks] ________ ethernet cables are usually used for terminal server connection. A. Gray B. Green C. Blue D. Yellow T",
+   "Q45 [? marks] hardware specific operations. A. Network B. Application C. Data link D. Session",
+   "Q46 [? marks] Which of the following tasks is not done by data link layer? A. channel coding B. Framing C. error control D.",
+   "Q47 [? marks] The network layer is concerned with ______ of data. A. bytes B. Packets C. frames D. Bits",
+   "Q48 [? marks] Transport layer aggregates data from different applications into a single stream before passing it to ______ l",
+   "Q49 [? marks] ______ layer is responsible for dialog control and synchronization. A. Network B. Application C. Physical D. S",
+   "Q50 [? marks] Presentation layer is responsible for ________. A. Translation B. Compression C. Encryption D. All of the abov",
+   "Q51 [? marks] ______ layer is responsible for providing network services to users and their applications. A. Data link B. Ap",
+   "Q52 [? marks] Physical or logical arrangement of network is called ______. A. Routing B. Networking C. Topology D. Control P",
+   "Q53 [? marks] Which network topology requires a hub? A. Mesh B. Star C. Bus D. Ring",
+   "Q54 [? marks] _______ topology requires a multipoint connection. A. Mesh B. Star C. Bus D. Ring",
+   "Q55 [? marks] Internet is an example of ________ A. PAN B. LAN C. MAN D. WAN A. PAN B. LAN C. MAN D. WAN",
+   "Q56 [? marks] Data communication system within a building or campus is ________ A. PAN B. LAN C. MAN D. WAN A. PAN B. LAN C.",
+   "Q57 [? marks] ________ is not a class of IP address. A. Class C B. Class F C. Class E D. Class D",
+   "Q58 [? marks] The size of an IP address in IPv6 is _________ bits. A. 64 B. 32 C. 128 D. 256 A. 64 B. 32 C. 128 D. 256",
+   "Q59 [? marks] IEEE ________ standard is used for Ethernet LAN. A. 802.3 B. 802.4 C. 802.1 D. 802.2 A. 802.3 B. 802.4 C. 802.",
+   "Q60 [? marks] UDP protocol is used in ________ layer. A. Data link B. Application C. Transport D. Session",
+   "Q61 [? marks] Information security controls includes _______. A. Physical controls B. Administrative controls Page 9 of 10 C",
+   "Q62 [? marks] In information security, ________ means maintaining accuracy and completeness of data. A. Availability B. Conf",
+   "Q63 [? marks] In information security, ________ means information must be available when needed. A. Availability B. Confiden",
+   "Q64 [? marks] ________ is a process that is used to encrypt and decrypt information that cannot be deciphered by unauthorize",
+   "Q65 [? marks] MD5 is an example of ________. A. Asymmetric Key B. Non-symmetric Function C. Hash Function D. All of the abov",
+   "Q66 [? marks] Diffie-Hellman is an example of ________. A. Asymmetric Key B. Symmetric Key C. Hash Function D. All of the ab",
+   "Q67 [? marks] Man-in-the-middle attacks include ________. A. Session hijacking B. DNS Spoofing C. IP Spoofing D. All of the",
+   "Q68 [? marks] Section ________ in The Information Technology Act mentions punishment for identity theft. A. 67C B. 66D C. 66",
+   "Q69 [? marks] A ________ exploit is the method hacker’s use to attack systems with a previously unidentified vulnerability.",
+   "Q70 [? marks] A ________ attack floods a computer or network with requests so making it inaccessible to its intended users."
   ],
   "steps": [
    "parse",
@@ -322867,10 +322846,10 @@
    "build"
   ],
   "createdAt": "2026-12-26T15:32:12.690Z",
-  "cancelRequested": false,
-  "startedAt": "2026-12-27T05:35:23.688Z",
-  "finishedAt": "2026-12-27T05:35:24.325Z",
-  "error": "exit code 1"
+  "cancelRequested": true,
+  "startedAt": "2026-12-27T16:31:42.541Z",
+  "finishedAt": "2026-12-27T16:31:53.752Z",
+  "error": "Cancelled by admin"
  },
  {
   "id": "ai_1798307410323_8l2m7h",

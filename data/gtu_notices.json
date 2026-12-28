@@ -1,5 +1,122 @@
 [
   {
+    "id": 79698,
+    "title": "Public Viva-Voce of Bhatt Manishkumar Chaitanyabhai (219999919014) on 11/01/2027",
+    "rawTitle": "Public Viva-Voce of Bhatt Manishkumar Chaitanyabhai (219999919014) on 11/01/2027",
+    "date": "2026-12-28",
+    "postedAt": "2026-12-28T12:00:00+05:30",
+    "category": "PHD",
+    "categoryId": 3,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-manish-bhatt-0ba818cf86.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-manish-bhatt-0ba818cf86.pdf",
+        "name": "Public Viva-Voce of Bhatt Manishkumar Chaitanyabhai (219999919014) on 11/01/2027"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/0-abstract-manishkumar-chaitanyabhai-bhatt-en.no.-2199999190-d54320c927.pdf",
+        "name": "Abstract"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false,
+      "eventDate": "2027-01-11"
+    },
+    "topic": {
+      "type": "noise",
+      "key": "noise:phd",
+      "label": "PHD",
+      "newsworthy": false,
+      "priority": 0
+    }
+  },
+  {
+    "id": 79697,
+    "title": "Public Viva-Voce of Patel Vinaykumar Babarbhai (179999911008) on 11/01/2027",
+    "rawTitle": "Public Viva-Voce of Patel Vinaykumar Babarbhai (179999911008) on 11/01/2027",
+    "date": "2026-12-28",
+    "postedAt": "2026-12-28T12:00:00+05:30",
+    "category": "Circular",
+    "categoryId": 1,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-vinay-b.-patel-4c5c3c7f0d.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/public-viva-voce-notice-vinay-b.-patel-4c5c3c7f0d.pdf",
+        "name": "Public Viva-Voce of Patel Vinaykumar Babarbhai (179999911008) on 11/01/2027"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/0-abstract-of-the-thesis-vinay-b-patel-en-no-179999911008-b9f26744f7.pdf",
+        "name": "Abstract"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false,
+      "eventDate": "2027-01-11"
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:79697",
+      "label": "Circular",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
+    "id": 79696,
+    "title": "I-card for Ph. D. Scholars of Batch 2025 (January 2026 Session)",
+    "rawTitle": "I-card for Ph.D. Scholars of Batch 2025 (January 2026 Session)",
+    "date": "2026-12-28",
+    "postedAt": "2026-12-28T12:00:00+05:30",
+    "category": "PHD",
+    "categoryId": 3,
+    "link": "https://www.ht.gtu.ac.in/",
+    "documents": [
+      {
+        "url": "https://www.ht.gtu.ac.in/",
+        "name": "I-card for Ph.D. Scholars of Batch 2025 (January 2026 Session)"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "program": "PhD",
+      "programShort": "PhD",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "noise",
+      "key": "noise:phd",
+      "label": "PHD",
+      "newsworthy": false,
+      "priority": 0
+    }
+  },
+  {
     "id": 79695,
     "title": "Extension in dates regarding filling the Remedial Exam Forms of BE NCC Sem 1 & 2 (For NCC as General Elective Course Students) Winter-2026 Examination",
     "rawTitle": "Extension in dates regarding filling the Remedial Exam Forms of BE NCC Sem -1 & 2 (For NCC as General Elective Course Students) Winter-2026 Examination",

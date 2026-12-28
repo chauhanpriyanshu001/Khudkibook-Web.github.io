@@ -1,5 +1,166 @@
 [
   {
+    "id": 79695,
+    "title": "Extension in dates regarding filling the Remedial Exam Forms of BE NCC Sem 1 & 2 (For NCC as General Elective Course Students) Winter-2026 Examination",
+    "rawTitle": "Extension in dates regarding filling the Remedial Exam Forms of BE NCC Sem -1 & 2 (For NCC as General Elective Course Students) Winter-2026 Examination",
+    "date": "2026-12-28",
+    "postedAt": "2026-12-28T12:00:00+05:30",
+    "category": "Exam",
+    "categoryId": 2,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/ext-ncc-sem12-1-746b3a6d22.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/ext-ncc-sem12-1-746b3a6d22.pdf",
+        "name": "Extension in dates regarding filling the Remedial Exam Forms of BE NCC Sem -1 & 2 (For NCC as General Elective Course Students) Winter-2026 Examination"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "session": "Winter 2026",
+      "sessionSlug": "winter-2026",
+      "sessionYear": "2026",
+      "sessionName": "Winter",
+      "semester": 1,
+      "semesterFrom": 1,
+      "semesterTo": 2,
+      "program": "Bachelor of Engineering",
+      "programShort": "BE",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": true,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "exam-form",
+      "key": "exam-form:winter-2026",
+      "label": "Exam form — Winter 2026",
+      "newsworthy": true,
+      "priority": 8
+    }
+  },
+  {
+    "id": 79694,
+    "title": "PhD Notification No. 338/2026 for Swaprabha Prathmesh Patel (229999911001)",
+    "rawTitle": "PhD Notification No. 338/2026 for Swaprabha Prathmesh Patel (229999911001)",
+    "date": "2026-12-28",
+    "postedAt": "2026-12-28T12:00:00+05:30",
+    "category": "Circular",
+    "categoryId": 1,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-swaprabha-patel-94f874257d.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-swaprabha-patel-94f874257d.pdf",
+        "name": "PhD Notification No. 338/2026 for Swaprabha Prathmesh Patel (229999911001)"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/full-thesis-229999911001-swaprabha-patel-0eafbff2c6.pdf",
+        "name": "Thesis"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/synopsis-229999911001-swaprabha-patel-ff4228f774.pdf",
+        "name": "Synopsis"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "program": "PhD",
+      "programShort": "PhD",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:79694",
+      "label": "Circular",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
+    "id": 79693,
+    "title": "MOOCs (Offered in January-2027 for A. Y. 2026-27)",
+    "rawTitle": "MOOCs (Offered in January-2027 for A.Y. 2026-27)",
+    "date": "2026-12-28",
+    "postedAt": "2026-12-28T12:00:00+05:30",
+    "category": "List of MOOCs Offered",
+    "categoryId": 28,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/moocs-even-term-january-2027-format-be-5a900d3387.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/moocs-even-term-january-2027-format-be-5a900d3387.pdf",
+        "name": "List of MOOCs for Bachelor of Engineering Even Term  A.Y. 2026-27(Jan-Apr 2027) (Part 1)"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "academicYear": "2026-2027",
+      "academicYearSlug": "2026-2027",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:79693",
+      "label": "List of MOOCs Offered",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
+    "id": 79692,
+    "title": "Circular- Dissemination of UGC Letter and AICTE Circular for Organization of the “Yuva Swadeshi Sankalp Daud (Run for Swadeshi)” on the occasion of National Youth Day on 12th January, 2027.",
+    "rawTitle": "Circular- Dissemination of UGC Letter and AICTE Circular for Organization of the “Yuva Swadeshi Sankalp Daud (Run for Swadeshi)” on the occasion of National Youth Day on 12th January, 2027.",
+    "date": "2026-12-28",
+    "postedAt": "2026-12-28T12:00:00+05:30",
+    "category": "Circular",
+    "categoryId": 1,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/circular-dissemination-of-ugc-letter-and-aicte-circular-for--f225913c4a.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/circular-dissemination-of-ugc-letter-and-aicte-circular-for--f225913c4a.pdf",
+        "name": "Circular- Dissemination of UGC Letter and AICTE Circular for Organization of the “Yuva Swadeshi Sankalp Daud (Run for Swadeshi)” on the occasion of National Youth Day on 12th January, 2027."
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:79692",
+      "label": "Circular",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
     "id": 79691,
     "title": "Notification for Result Declaration of Result of Pharm. D. (PB) Year - 3 (Remedial) Winter - 2026 Examination.",
     "rawTitle": "Notification for Result Declaration of Result of Pharm.D. (PB) Year - 3 (Remedial) Winter - 2026 Examination.",

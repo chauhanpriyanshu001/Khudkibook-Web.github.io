@@ -1,5 +1,124 @@
 [
   {
+    "id": 79705,
+    "title": "Pre-Submission Seminar of Agravatt Hardik Mohanbhai (Enrolment No. : 199999914533; Electrical Engineering Discipline)",
+    "rawTitle": "Pre-Submission Seminar of Agravatt Hardik Mohanbhai (Enrolment No.: 199999914533; Electrical Engineering Discipline)",
+    "date": "2026-12-29",
+    "postedAt": "2026-12-29T12:00:00+05:30",
+    "category": "PHD",
+    "categoryId": 3,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/agravatt-hardik-mohanbhai-os-8749f78d21.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/agravatt-hardik-mohanbhai-os-8749f78d21.pdf",
+        "name": "Pre-Submission Seminar of Agravatt Hardik Mohanbhai (Enrolment No.: 199999914533; Electrical Engineering Discipline)"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "noise",
+      "key": "noise:phd",
+      "label": "PHD",
+      "newsworthy": false,
+      "priority": 0
+    }
+  },
+  {
+    "id": 79704,
+    "title": "MOOCs (Offered in January-2027 for A. Y. 2026-27)",
+    "rawTitle": "MOOCs (Offered in January-2027 for A.Y. 2026-27)",
+    "date": "2026-12-29",
+    "postedAt": "2026-12-29T12:00:00+05:30",
+    "category": "List of MOOCs Offered",
+    "categoryId": 28,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/moocs-jan-2027-format-pgdbi-09eaed2043.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/moocs-jan-2027-format-pgdbi-09eaed2043.pdf",
+        "name": "List of MOOCs (Jan-Apr 2027 ) for Even Term A.Y. 2026-27 of Post Graduate Diploma in Bioinformatics"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/final-pdf-bca-imca-mca-f10f14b141.pdf",
+        "name": "List of MOOCs (Jan-Apr 2027) of Even Term A.Y. 2026-27 for BCA(Honours/Honours with Research), MCA(Integrated)& MCA"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/moocs-jan-2027-final-pdf-gtu-sms-5d3431295d.pdf",
+        "name": "List of MOOCs (Jan-Apr 2027 ) for Even Term A.Y. 2026-27 only for MBA (International Business) and MBA(Fintech) of GTU School of Management Studies"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "academicYear": "2026-2027",
+      "academicYearSlug": "2026-2027",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:79704",
+      "label": "List of MOOCs Offered",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
+    "id": 79702,
+    "title": "Implementation of Mandatory Non-Credit Course “Disaster Risk Reduction and Management” in Semester 2 of BBA (Honours/Honours with Research), MBA (Integrated), BCA (Honours/Honours with Research) and MCA (Integrated) Programs from Academic Year 2026-27",
+    "rawTitle": "Implementation of Mandatory Non-Credit Course “Disaster Risk Reduction and Management” in Semester-2 of BBA (Honours/Honours with Research), MBA (Integrated), BCA (Honours/Honours with Research) and MCA (Integrated) Programs from Academic Year 2026-27",
+    "date": "2026-12-29",
+    "postedAt": "2026-12-29T12:00:00+05:30",
+    "category": "Academic",
+    "categoryId": 10,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/circular-disater-management-bba-bca-6c277c1144.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/circular-disater-management-bba-bca-6c277c1144.pdf",
+        "name": "Implementation of Mandatory Non-Credit Course “Disaster Risk Reduction and Management” in Semester-2 of BBA (Honours/Honours with Research), MBA (Integrated), BCA (Honours/Honours with Research) and MCA (Integrated) Programs from Academic Year 2026-27"
+      }
+    ],
+    "important": true,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "academicYear": "2026-27",
+      "semester": 2,
+      "program": "Master of Business Administration",
+      "programShort": "MBA",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "syllabus",
+      "key": "syllabus:-MBA-sem2:2026-12",
+      "label": "Syllabus / curriculum change — Master of Business Administration",
+      "newsworthy": true,
+      "priority": 7
+    }
+  },
+  {
     "id": 79701,
     "title": "PhD Notification No. 340/2026 for Avani Nakul Dave (179999913004)",
     "rawTitle": "PhD Notification No. 340/2026 for Avani Nakul Dave (179999913004)",

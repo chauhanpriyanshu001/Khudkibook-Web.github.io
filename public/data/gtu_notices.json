@@ -1,5 +1,64 @@
 [
   {
+    "id": 79705,
+    "title": "Pre-Submission Seminar of Agravatt Hardik Mohanbhai (Enrolment No. : 199999914533; Electrical Engineering Discipline)",
+    "date": "2026-12-29",
+    "postedAt": "2026-12-29T12:00:00+05:30",
+    "category": "PHD",
+    "topic": "noise",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/agravatt-hardik-mohanbhai-os-8749f78d21.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/agravatt-hardik-mohanbhai-os-8749f78d21.pdf",
+        "name": "Pre-Submission Seminar of Agravatt Hardik Mohanbhai (Enrolment No.: 199999914533; Electrical Engineering Discipline)"
+      }
+    ],
+    "important": false,
+    "post": null
+  },
+  {
+    "id": 79704,
+    "title": "MOOCs (Offered in January-2027 for A. Y. 2026-27)",
+    "date": "2026-12-29",
+    "postedAt": "2026-12-29T12:00:00+05:30",
+    "category": "List of MOOCs Offered",
+    "topic": "other",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/moocs-jan-2027-format-pgdbi-09eaed2043.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/moocs-jan-2027-format-pgdbi-09eaed2043.pdf",
+        "name": "List of MOOCs (Jan-Apr 2027 ) for Even Term A.Y. 2026-27 of Post Graduate Diploma in Bioinformatics"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/final-pdf-bca-imca-mca-f10f14b141.pdf",
+        "name": "List of MOOCs (Jan-Apr 2027) of Even Term A.Y. 2026-27 for BCA(Honours/Honours with Research), MCA(Integrated)& MCA"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/moocs-jan-2027-final-pdf-gtu-sms-5d3431295d.pdf",
+        "name": "List of MOOCs (Jan-Apr 2027 ) for Even Term A.Y. 2026-27 only for MBA (International Business) and MBA(Fintech) of GTU School of Management Studies"
+      }
+    ],
+    "important": false,
+    "post": null
+  },
+  {
+    "id": 79702,
+    "title": "Implementation of Mandatory Non-Credit Course “Disaster Risk Reduction and Management” in Semester 2 of BBA (Honours/Honours with Research), MBA (Integrated), BCA (Honours/Honours with Research) and MCA (Integrated) Programs from Academic Year 2026-27",
+    "date": "2026-12-29",
+    "postedAt": "2026-12-29T12:00:00+05:30",
+    "category": "Academic",
+    "topic": "syllabus",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/circular-disater-management-bba-bca-6c277c1144.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/circular-disater-management-bba-bca-6c277c1144.pdf",
+        "name": "Implementation of Mandatory Non-Credit Course “Disaster Risk Reduction and Management” in Semester-2 of BBA (Honours/Honours with Research), MBA (Integrated), BCA (Honours/Honours with Research) and MCA (Integrated) Programs from Academic Year 2026-27"
+      }
+    ],
+    "important": true,
+    "post": "/blog/gtu-syllabus-update-mba-sem2-2026-12.html"
+  },
+  {
     "id": 79701,
     "title": "PhD Notification No. 340/2026 for Avani Nakul Dave (179999913004)",
     "date": "2026-12-29",
@@ -7398,61 +7457,6 @@
       {
         "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/0-Abstract%20of%20the%20Thesis%20_Smit%20Thacker_889702.pdf",
         "name": "Abstract"
-      }
-    ],
-    "important": false,
-    "post": null
-  },
-  {
-    "id": 69284,
-    "title": "Public Viva-Voce of Jitendra Bapurao Patil (189999903016) on 15/10/2026",
-    "date": "2026-10-06",
-    "postedAt": "2026-10-06T12:00:00+05:30",
-    "category": "PHD",
-    "topic": "noise",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Public%20Viva%20Voce%20Notice-%20Jitendra%20Patil%20%281%29_867897.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Public%20Viva%20Voce%20Notice-%20Jitendra%20Patil%20%281%29_867897.pdf",
-        "name": "Viva-Voce Notice"
-      },
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/0-Abstract_Jitendra%20Patil_710041.pdf",
-        "name": "Abstract"
-      }
-    ],
-    "important": false,
-    "post": null
-  },
-  {
-    "id": 69283,
-    "title": "Implementation of Disaster Risk Reduction and Management (DRRM) initiatives and establishment of DRR Clubs in GTU affiliated institutions-Academic Year 2026-27",
-    "date": "2026-10-06",
-    "postedAt": "2026-10-06T12:00:00+05:30",
-    "category": "Affiliation",
-    "topic": "other",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/DRRM%20Circular_203575.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/DRRM%20Circular_203575.pdf",
-        "name": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/DRRM%20Circular_203575.pdf"
-      }
-    ],
-    "important": false,
-    "post": null
-  },
-  {
-    "id": 69282,
-    "title": "UFM Notification No: 270/2026",
-    "date": "2026-10-06",
-    "postedAt": "2026-10-06T12:00:00+05:30",
-    "category": "Exam",
-    "topic": "other",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/ow7681-notification-270-2026-compressed-2ede0aac49.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/ow7681-notification-270-2026-compressed-2ede0aac49.pdf",
-        "name": "OW7681 Notification 270-2026-compressed.pdf"
       }
     ],
     "important": false,

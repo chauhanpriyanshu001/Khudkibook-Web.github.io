@@ -1,5 +1,42 @@
 [
   {
+    "id": 79706,
+    "title": "GeM BID FOR HIRING OF PACKING, TRANSPORTATION AND FORWARDING SERVICES FOR GTU MOTORSPORTS VEHICLE AND EQUIPMENT FOR FORMULA BHARAT 2027 PARTICIPATION.",
+    "rawTitle": "GeM BID FOR HIRING OF PACKING, TRANSPORTATION AND FORWARDING SERVICES FOR GTU MOTORSPORTS VEHICLE AND EQUIPMENT FOR FORMULA BHARAT 2027 PARTICIPATION.",
+    "date": "2026-12-29",
+    "postedAt": "2026-12-29T12:00:00+05:30",
+    "category": "Tender",
+    "categoryId": 6,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/gem-bidding-10369580-2-49dc49d844.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/gem-bidding-10369580-2-49dc49d844.pdf",
+        "name": "GeM BID FOR HIRING OF PACKING, TRANSPORTATION AND FORWARDING SERVICES FOR GTU MOTORSPORTS VEHICLE AND EQUIPMENT FOR FORMULA BHARAT 2027 PARTICIPATION."
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "program": "Bachelor of Interior Design",
+      "programShort": "BID",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "noise",
+      "key": "noise:tender",
+      "label": "Tender",
+      "newsworthy": false,
+      "priority": 0
+    }
+  },
+  {
     "id": 79705,
     "title": "Pre-Submission Seminar of Agravatt Hardik Mohanbhai (Enrolment No. : 199999914533; Electrical Engineering Discipline)",
     "rawTitle": "Pre-Submission Seminar of Agravatt Hardik Mohanbhai (Enrolment No.: 199999914533; Electrical Engineering Discipline)",
@@ -1576,6 +1613,43 @@
       "type": "noise",
       "key": "noise:phd",
       "label": "PHD",
+      "newsworthy": false,
+      "priority": 0
+    }
+  },
+  {
+    "id": 79707,
+    "title": "GeM Bid For Procurement of Electronic Components for GTU Motorsports",
+    "rawTitle": "GeM Bid For Procurement of Electronic Components for GTU Motorsports",
+    "date": "2026-12-22",
+    "postedAt": "2026-12-22T12:00:00+05:30",
+    "category": "Tender",
+    "categoryId": 6,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/gem-bidding-10307979-f8e7ee343f.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/gem-bidding-10307979-f8e7ee343f.pdf",
+        "name": "GeM Bid For Procurement of Electronic Components for GTU Motorsports"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "program": "Bachelor of Interior Design",
+      "programShort": "BID",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "noise",
+      "key": "noise:tender",
+      "label": "Tender",
       "newsworthy": false,
       "priority": 0
     }

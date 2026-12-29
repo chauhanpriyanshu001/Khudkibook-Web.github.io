@@ -1,5 +1,22 @@
 [
   {
+    "id": 79706,
+    "title": "GeM BID FOR HIRING OF PACKING, TRANSPORTATION AND FORWARDING SERVICES FOR GTU MOTORSPORTS VEHICLE AND EQUIPMENT FOR FORMULA BHARAT 2027 PARTICIPATION.",
+    "date": "2026-12-29",
+    "postedAt": "2026-12-29T12:00:00+05:30",
+    "category": "Tender",
+    "topic": "noise",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/gem-bidding-10369580-2-49dc49d844.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/gem-bidding-10369580-2-49dc49d844.pdf",
+        "name": "GeM BID FOR HIRING OF PACKING, TRANSPORTATION AND FORWARDING SERVICES FOR GTU MOTORSPORTS VEHICLE AND EQUIPMENT FOR FORMULA BHARAT 2027 PARTICIPATION."
+      }
+    ],
+    "important": false,
+    "post": null
+  },
+  {
     "id": 79705,
     "title": "Pre-Submission Seminar of Agravatt Hardik Mohanbhai (Enrolment No. : 199999914533; Electrical Engineering Discipline)",
     "date": "2026-12-29",
@@ -773,6 +790,23 @@
       {
         "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/chauhan-nirav-jashvantkumar-os-2d287b588c.pdf",
         "name": "Pre-Submission Seminar of Chauhan Nirav Jashvantkumar (Enrollment No.: 229999915001; Electronics and Communication Engineering Discipline)"
+      }
+    ],
+    "important": false,
+    "post": null
+  },
+  {
+    "id": 79707,
+    "title": "GeM Bid For Procurement of Electronic Components for GTU Motorsports",
+    "date": "2026-12-22",
+    "postedAt": "2026-12-22T12:00:00+05:30",
+    "category": "Tender",
+    "topic": "noise",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/gem-bidding-10307979-f8e7ee343f.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/gem-bidding-10307979-f8e7ee343f.pdf",
+        "name": "GeM Bid For Procurement of Electronic Components for GTU Motorsports"
       }
     ],
     "important": false,
@@ -7423,43 +7457,5 @@
     ],
     "important": false,
     "post": "/blog/gtu-winter-2026-exam-form-instructions.html"
-  },
-  {
-    "id": 69286,
-    "title": "Pre-Submission Seminar of Urvi Amit Zalavadia (Enrollment No. : 229999903034; Management Discipline) on 17/10/2026",
-    "date": "2026-10-06",
-    "postedAt": "2026-10-06T12:00:00+05:30",
-    "category": "PHD",
-    "topic": "noise",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Urvi%20Zalavadia_Os_844905.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Urvi%20Zalavadia_Os_844905.pdf",
-        "name": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Urvi%20Zalavadia_Os_844905.pdf"
-      }
-    ],
-    "important": false,
-    "post": null
-  },
-  {
-    "id": 69285,
-    "title": "Public Viva-Voce of Thacker Smit Mahendrabhai (219999913010) on 15/10/2026",
-    "date": "2026-10-06",
-    "postedAt": "2026-10-06T12:00:00+05:30",
-    "category": "PHD",
-    "topic": "noise",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Public%20Viva%20Voce%20Notice-%20Smit%20Thacker_860146.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Public%20Viva%20Voce%20Notice-%20Smit%20Thacker_860146.pdf",
-        "name": "Viva-Voce Notice"
-      },
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/0-Abstract%20of%20the%20Thesis%20_Smit%20Thacker_889702.pdf",
-        "name": "Abstract"
-      }
-    ],
-    "important": false,
-    "post": null
   }
 ]

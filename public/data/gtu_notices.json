@@ -1,5 +1,55 @@
 [
   {
+    "id": 79701,
+    "title": "PhD Notification No. 340/2026 for Avani Nakul Dave (179999913004)",
+    "date": "2026-12-29",
+    "postedAt": "2026-12-29T12:00:00+05:30",
+    "category": "PHD",
+    "topic": "noise",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-avani-nakul-dave-ed890fd0c3.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-avani-nakul-dave-ed890fd0c3.pdf",
+        "name": "PhD Notification No. 340/2026 for Avani Nakul Dave (179999913004)"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/179999913004-avani-dave-signed-thesis-for-evaluation-a98eb1ced5.pdf",
+        "name": "Thesis"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/179999913004-and-synopsis-10ddb50817.pdf",
+        "name": "Synopsis"
+      }
+    ],
+    "important": false,
+    "post": null
+  },
+  {
+    "id": 79700,
+    "title": "PhD Notification No. 340/2026 for Panchal Chirag Bhikhabhai (179999917005)",
+    "date": "2026-12-29",
+    "postedAt": "2026-12-29T12:00:00+05:30",
+    "category": "PHD",
+    "topic": "noise",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-panchal-chirag-bhikhabhai-f7d4f035e7.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-panchal-chirag-bhikhabhai-f7d4f035e7.pdf",
+        "name": "PhD Notification No. 340/2026 for Panchal Chirag Bhikhabhai (179999917005)"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/thesis-179999917005-1a9ed69d49.pdf",
+        "name": "Thesis"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/synopsis-chirag-panchal-179999917005-d2a011212a.pdf",
+        "name": "Synopsis"
+      }
+    ],
+    "important": false,
+    "post": null
+  },
+  {
     "id": 79699,
     "title": "Recruitment of IPR-Professor-Chair Position(under SPRIHA) (Advertisement No: 05/2026)",
     "date": "2026-12-29",
@@ -7403,40 +7453,6 @@
       {
         "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/ow7681-notification-270-2026-compressed-2ede0aac49.pdf",
         "name": "OW7681 Notification 270-2026-compressed.pdf"
-      }
-    ],
-    "important": false,
-    "post": null
-  },
-  {
-    "id": 69281,
-    "title": "Information about some research grants available during Oct-Nov. 26",
-    "date": "2026-10-05",
-    "postedAt": "2026-10-05T12:00:00+05:30",
-    "category": "Potential Funding Resources",
-    "topic": "noise",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Nov_26_728442.docx",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Nov_26_728442.docx",
-        "name": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Nov_26_728442.docx"
-      }
-    ],
-    "important": false,
-    "post": null
-  },
-  {
-    "id": 69280,
-    "title": "Notification No. 268/2026 – List of Selected Candidates for the Post of Project Associate-I under ISRO Project at GTU-SET, Ahmedabad",
-    "date": "2026-10-05",
-    "postedAt": "2026-10-05T12:00:00+05:30",
-    "category": "Recruitment",
-    "topic": "noise",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/GTU-SET_ISRO_PA_Notificatiion_191872.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/GTU-SET_ISRO_PA_Notificatiion_191872.pdf",
-        "name": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/GTU-SET_ISRO_PA_Notificatiion_191872.pdf"
       }
     ],
     "important": false,

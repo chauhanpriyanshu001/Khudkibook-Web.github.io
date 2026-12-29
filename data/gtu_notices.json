@@ -1,5 +1,95 @@
 [
   {
+    "id": 79701,
+    "title": "PhD Notification No. 340/2026 for Avani Nakul Dave (179999913004)",
+    "rawTitle": "PhD Notification No. 340/2026 for Avani Nakul Dave (179999913004)",
+    "date": "2026-12-29",
+    "postedAt": "2026-12-29T12:00:00+05:30",
+    "category": "PHD",
+    "categoryId": 3,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-avani-nakul-dave-ed890fd0c3.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-avani-nakul-dave-ed890fd0c3.pdf",
+        "name": "PhD Notification No. 340/2026 for Avani Nakul Dave (179999913004)"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/179999913004-avani-dave-signed-thesis-for-evaluation-a98eb1ced5.pdf",
+        "name": "Thesis"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/179999913004-and-synopsis-10ddb50817.pdf",
+        "name": "Synopsis"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "program": "PhD",
+      "programShort": "PhD",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "noise",
+      "key": "noise:phd",
+      "label": "PHD",
+      "newsworthy": false,
+      "priority": 0
+    }
+  },
+  {
+    "id": 79700,
+    "title": "PhD Notification No. 340/2026 for Panchal Chirag Bhikhabhai (179999917005)",
+    "rawTitle": "PhD Notification No. 340/2026 for Panchal Chirag Bhikhabhai (179999917005)",
+    "date": "2026-12-29",
+    "postedAt": "2026-12-29T12:00:00+05:30",
+    "category": "PHD",
+    "categoryId": 3,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-panchal-chirag-bhikhabhai-f7d4f035e7.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-panchal-chirag-bhikhabhai-f7d4f035e7.pdf",
+        "name": "PhD Notification No. 340/2026 for Panchal Chirag Bhikhabhai (179999917005)"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/thesis-179999917005-1a9ed69d49.pdf",
+        "name": "Thesis"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/synopsis-chirag-panchal-179999917005-d2a011212a.pdf",
+        "name": "Synopsis"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "program": "PhD",
+      "programShort": "PhD",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "noise",
+      "key": "noise:phd",
+      "label": "PHD",
+      "newsworthy": false,
+      "priority": 0
+    }
+  },
+  {
     "id": 79699,
     "title": "Recruitment of IPR-Professor-Chair Position(under SPRIHA) (Advertisement No: 05/2026)",
     "rawTitle": "Recruitment of IPR-Professor-Chair Position(under SPRIHA) (Advertisement No:05/2026)",

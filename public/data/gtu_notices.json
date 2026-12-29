@@ -1,5 +1,42 @@
 [
   {
+    "id": 79699,
+    "title": "Recruitment of IPR-Professor-Chair Position(under SPRIHA) (Advertisement No: 05/2026)",
+    "date": "2026-12-29",
+    "postedAt": "2026-12-29T12:00:00+05:30",
+    "category": "Recruitment",
+    "topic": "noise",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/05-2026-advertisement-0c31a42c6f.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/05-2026-advertisement-0c31a42c6f.pdf",
+        "name": "Advertisement No: 05/2026"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/05-2026-employment-notice-0448ebb521.pdf",
+        "name": "Employment Notice : 05/2026"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/application-form-88a93368dc.docx",
+        "name": "Application Form: .DOC"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/application-form-a7267ce299.pdf",
+        "name": "Application Form: .PDF"
+      },
+      {
+        "url": "https://www.onlinesbi.sbi/sbicollect/icollecthome.htm",
+        "name": "SBI Online Payment Link:"
+      },
+      {
+        "url": "https://www.gtu.ac.in/documents/Quick%20Links/Online%20Payments/SBIPayment%20Instructions.pdf",
+        "name": "SBI Online Payment Instructions:"
+      }
+    ],
+    "important": false,
+    "post": null
+  },
+  {
     "id": 79698,
     "title": "Public Viva-Voce of Bhatt Manishkumar Chaitanyabhai (219999919014) on 11/01/2027",
     "date": "2026-12-28",
@@ -7402,18 +7439,6 @@
         "name": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/GTU-SET_ISRO_PA_Notificatiion_191872.pdf"
       }
     ],
-    "important": false,
-    "post": null
-  },
-  {
-    "id": 69278,
-    "title": "OMR Sheet_Ph. D. Entrance, 2026",
-    "date": "2026-10-04",
-    "postedAt": "2026-10-04T12:00:00+05:30",
-    "category": "PHD",
-    "topic": "noise",
-    "link": "",
-    "documents": [],
     "important": false,
     "post": null
   }

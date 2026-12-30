@@ -1,5 +1,92 @@
 [
   {
+    "id": 79709,
+    "title": "Guidelines and Instructions regarding Online Marks Entry of Master of Engineering (ME) and Master of Architecture (M. Arch. ) Sem 1 & Sem 2 for Winter-2026 examination",
+    "rawTitle": "Guidelines and Instructions regarding Online Marks Entry of Master of Engineering (ME) and Master of Architecture (M.Arch.) Sem-1 & Sem-2 for Winter-2026 examination",
+    "date": "2026-12-30",
+    "postedAt": "2026-12-30T12:00:00+05:30",
+    "category": "Exam",
+    "categoryId": 2,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/img20261230-11414769-d52ece3fe2.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/img20261230-11414769-d52ece3fe2.pdf",
+        "name": "Guidelines and Instructions regarding Online Marks Entry of Master of Engineering (ME) and Master of Architecture (M.Arch.) Sem-1 & Sem-2 for Winter-2026 examination"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "session": "Winter 2026",
+      "sessionSlug": "winter-2026",
+      "sessionYear": "2026",
+      "sessionName": "Winter",
+      "semester": 1,
+      "program": "Master of Engineering",
+      "programShort": "ME",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:79709",
+      "label": "Exam",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
+    "id": 79708,
+    "title": "PhD Notification No. 342/2026 for Patel Dharmendra Jerambhai (189999919012)",
+    "rawTitle": "PhD Notification No. 342/2026 for Patel Dharmendra Jerambhai (189999919012)",
+    "date": "2026-12-30",
+    "postedAt": "2026-12-30T12:00:00+05:30",
+    "category": "Circular",
+    "categoryId": 1,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-dharmendra-patel-c78a864879.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/notification-dharmendra-patel-c78a864879.pdf",
+        "name": "PhD Notification No. 342/2026 for Patel Dharmendra Jerambhai (189999919012)"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/signed-thesis-996c6a03b2.pdf",
+        "name": "Thesis"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/synopsis-189999919012-dharmendra-jerambhai-patel-compressed-72a6cd7866.pdf",
+        "name": "Synopsis"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "program": "PhD",
+      "programShort": "PhD",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:79708",
+      "label": "Circular",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
     "id": 79706,
     "title": "GeM BID FOR HIRING OF PACKING, TRANSPORTATION AND FORWARDING SERVICES FOR GTU MOTORSPORTS VEHICLE AND EQUIPMENT FOR FORMULA BHARAT 2027 PARTICIPATION.",
     "rawTitle": "GeM BID FOR HIRING OF PACKING, TRANSPORTATION AND FORWARDING SERVICES FOR GTU MOTORSPORTS VEHICLE AND EQUIPMENT FOR FORMULA BHARAT 2027 PARTICIPATION.",
@@ -79,19 +166,23 @@
     "postedAt": "2026-12-29T12:00:00+05:30",
     "category": "List of MOOCs Offered",
     "categoryId": 28,
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/moocs-jan-2027-format-pgdbi-09eaed2043.pdf",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/moocs-jan-2027-final-pdf-gtu-sms-00d5211bd1.pdf",
     "documents": [
       {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/moocs-jan-2027-format-pgdbi-09eaed2043.pdf",
-        "name": "List of MOOCs (Jan-Apr 2027 ) for Even Term A.Y. 2026-27 of Post Graduate Diploma in Bioinformatics"
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/moocs-jan-2027-final-pdf-gtu-sms-00d5211bd1.pdf",
+        "name": "List of MOOCs (January 2027 ) for Even Term A.Y. 2026-27 only for MBA (International Business) and MBA(Fintech) of GTU School of Management Studies"
       },
       {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/final-pdf-bca-imca-mca-f10f14b141.pdf",
-        "name": "List of MOOCs (Jan-Apr 2027) of Even Term A.Y. 2026-27 for BCA(Honours/Honours with Research), MCA(Integrated)& MCA"
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/moocs-jan-2027-format-pgdbi-6c7e8fe4ba.pdf",
+        "name": "List of MOOCs (January 2027 ) for Even Term A.Y. 2026-27 of Post Graduate Diploma in Bioinformatics"
       },
       {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/moocs-jan-2027-final-pdf-gtu-sms-5d3431295d.pdf",
-        "name": "List of MOOCs (Jan-Apr 2027 ) for Even Term A.Y. 2026-27 only for MBA (International Business) and MBA(Fintech) of GTU School of Management Studies"
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/final-pdf-bca-imca-mca-3838705259.pdf",
+        "name": "List of MOOCs (January 2027) of Even Term A.Y. 2026-27 for BCA(Honours/Honours with Research), MCA(Integrated)& MCA"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/diploma-engineering-moocs-list-part-1-7216a72437.pdf",
+        "name": "List of MOOCs for Diploma in Engineering  Even Term (January- 2027). (Part-1)"
       }
     ],
     "important": false,

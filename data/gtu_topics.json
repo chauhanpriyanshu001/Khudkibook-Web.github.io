@@ -150,10 +150,11 @@
       79638,
       79641,
       79669,
-      79695
+      79695,
+      79719
     ],
     "firstSeen": "2026-09-27T04:22:49.877Z",
-    "lastPublished": "2026-12-28T08:16:56.935Z"
+    "lastPublished": "2026-12-31T10:18:36.825Z"
   },
   "term-extension:winter-2026": {
     "key": "term-extension:winter-2026",
@@ -279,10 +280,12 @@
       79691,
       79690,
       79689,
-      79717
+      79717,
+      79721,
+      79720
     ],
     "firstSeen": "2026-12-12T16:31:28.984Z",
-    "lastPublished": "2026-12-31T09:32:16.003Z"
+    "lastPublished": "2026-12-31T10:18:36.823Z"
   },
   "academic-calendar:2026-2027": {
     "key": "academic-calendar:2026-2027",

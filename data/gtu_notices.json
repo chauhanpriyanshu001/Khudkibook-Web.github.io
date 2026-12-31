@@ -1,5 +1,127 @@
 [
   {
+    "id": 79718,
+    "title": "EXTENSION IN DATE FOR FILLING EXAM FORMS OF WINTER 2026 EXAMINATION DE Sem – 1 Regular (For NCC as General Elective Course Students) DE Sem – 1 & 2 Remedial/Term Extension Remedial (For NCC as General Elective Course Students)",
+    "rawTitle": "EXTENSION IN DATE FOR FILLING EXAM FORMS OF WINTER 2026 EXAMINATION DE Sem – 1 Regular (For NCC as General Elective Course Students) DE Sem – 1 & 2 Remedial/Term Extension Remedial (For NCC as General Elective Course Students)",
+    "date": "2026-12-31",
+    "postedAt": "2026-12-31T12:00:00+05:30",
+    "category": "Exam",
+    "categoryId": 2,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261231144732-4fee5d385d.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261231144732-4fee5d385d.pdf",
+        "name": "EXTENSION IN DATE FOR FILLING EXAM FORMS OF WINTER 2026 EXAMINATION DE Sem – 1 Regular (For NCC as General Elective Course Students)  DE Sem – 1 & 2 Remedial/Term Extension Remedial (For NCC as General Elective Course Students)"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "session": "Winter 2026",
+      "sessionSlug": "winter-2026",
+      "sessionYear": "2026",
+      "sessionName": "Winter",
+      "semester": 1,
+      "semesterFrom": 1,
+      "semesterTo": 2,
+      "program": "Diploma in Engineering",
+      "programShort": "DE",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": true,
+      "isRemedial": true,
+      "isTermExtension": true,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "term-extension",
+      "key": "term-extension:winter-2026",
+      "label": "Term extension — Winter 2026",
+      "newsworthy": true,
+      "priority": 8
+    }
+  },
+  {
+    "id": 79717,
+    "title": "Notification for Result Declaration of Master of Arts (HINDU STUDIES) Sem 4 (Remedial) Winter- 2026 Examination.",
+    "rawTitle": "Notification for Result Declaration of Master of Arts (HINDU STUDIES) Sem-4 (Remedial) Winter- 2026 Examination.",
+    "date": "2026-12-31",
+    "postedAt": "2026-12-31T12:00:00+05:30",
+    "category": "Exam",
+    "categoryId": 2,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/img20261231-14395916-3ffe1b942a.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/img20261231-14395916-3ffe1b942a.pdf",
+        "name": "Notification for Result Declaration of Master of Arts (HINDU STUDIES) Sem-4 (Remedial) Winter- 2026 Examination."
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "session": "Winter 2026",
+      "sessionSlug": "winter-2026",
+      "sessionYear": "2026",
+      "sessionName": "Winter",
+      "semester": 4,
+      "program": "Master of Arts",
+      "programShort": "MA",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": true,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false,
+      "resultKind": "recheck"
+    },
+    "topic": {
+      "type": "result",
+      "key": "result:winter-2026:recheck",
+      "label": "Recheck result declared — Winter 2026",
+      "newsworthy": true,
+      "priority": 10
+    }
+  },
+  {
+    "id": 79716,
+    "title": "Information about some research grants available during Feb-27-Mar-27",
+    "rawTitle": "Information about some research grants available during Feb-27-Mar-27",
+    "date": "2026-12-31",
+    "postedAt": "2026-12-31T12:00:00+05:30",
+    "category": "Potential Funding Resources",
+    "categoryId": 24,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/feb-27-2a58319fe9.docx",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/feb-27-2a58319fe9.docx",
+        "name": "Information about some research grants available during Feb-27-Mar-27"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "noise",
+      "key": "noise:potential funding resources",
+      "label": "Potential Funding Resources",
+      "newsworthy": false,
+      "priority": 0
+    }
+  },
+  {
     "id": 79715,
     "title": "Corrigendum Public Viva Voce of Shida Shanti Lakhabhai (219999903010)",
     "rawTitle": "Corrigendum Public Viva Voce of Shida Shanti Lakhabhai (219999903010)",

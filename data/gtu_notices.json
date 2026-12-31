@@ -1,5 +1,40 @@
 [
   {
+    "id": 79715,
+    "title": "Corrigendum Public Viva Voce of Shida Shanti Lakhabhai (219999903010)",
+    "rawTitle": "Corrigendum Public Viva Voce of Shida Shanti Lakhabhai (219999903010)",
+    "date": "2026-12-31",
+    "postedAt": "2026-12-31T12:00:00+05:30",
+    "category": "Circular",
+    "categoryId": 1,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/corrigendum-viva-voce-notice-shanti-shida-81500a2211.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/corrigendum-viva-voce-notice-shanti-shida-81500a2211.pdf",
+        "name": "Corrigendum Public Viva Voce of Shida Shanti Lakhabhai (219999903010)"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:79715",
+      "label": "Circular",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
     "id": 79714,
     "title": "Pre-Submission Seminar of Parmar Rohitkumar Ranchhodbhai (Enrolment No. : 199999915515; Electronics & Communication Engineering Discipline)",
     "rawTitle": "Pre-Submission Seminar of Parmar Rohitkumar Ranchhodbhai (Enrolment No.: 199999915515; Electronics & Communication Engineering Discipline)",

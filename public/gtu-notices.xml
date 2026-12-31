@@ -6,7 +6,15 @@
     <atom:link href="https://khudkibook.in/gtu-notices.xml" rel="self" type="application/rss+xml" />
     <description>Official Gujarat Technological University circulars, results, exam forms and syllabus updates — monitored from the GTU feed and published within minutes. GTU records no clock time on its circulars, so the timestamp on each item is the date GTU announced it, not the moment Khudkibook checked.</description>
     <language>en-in</language>
-    <lastBuildDate>Wed, 30 Dec 2026 06:30:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 06:30:00 GMT</lastBuildDate>
+    <item>
+      <title>Corrigendum Public Viva Voce of Shida Shanti Lakhabhai (219999903010)</title>
+      <link>https://khudkibook.in/gtu-notices.html#n79715</link>
+      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79715</guid>
+      <pubDate>Thu, 31 Dec 2026 06:30:00 GMT</pubDate>
+      <category>Circular</category>
+      <description>Corrigendum Public Viva Voce of Shida Shanti Lakhabhai (219999903010) — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/corrigendum-viva-voce-notice-shanti-shida-81500a2211.pdf</description>
+    </item>
     <item>
       <title>Pre-Submission Seminar of Parmar Rohitkumar Ranchhodbhai (Enrolment No. : 199999915515; Electronics &amp; Communication Engineering Discipline)</title>
       <link>https://khudkibook.in/gtu-notices.html#n79714</link>
@@ -798,14 +806,6 @@
       <pubDate>Wed, 09 Dec 2026 06:30:00 GMT</pubDate>
       <category>Tender</category>
       <description>GeM Bid No. : GEM/2026/B/8372436 for laboratory water purification system (Type II &amp; Type I) — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/gem-bidding-10279607-fbe9b3a7df.pdf</description>
-    </item>
-    <item>
-      <title>Notification for result declaration of Post Diploma Degree Course Sem 8 (Remedial) of Winter - 2026 Examination</title>
-      <link>https://khudkibook.in/gtu-notices.html#n79602</link>
-      <guid isPermaLink="false">https://khudkibook.in/gtu-notices.html#n79602</guid>
-      <pubDate>Wed, 09 Dec 2026 06:30:00 GMT</pubDate>
-      <category>Exam</category>
-      <description>Notification for result declaration of Post Diploma Degree Course Sem 8 (Remedial) of Winter - 2026 Examination — official GTU circular. Source: https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/pddc-sem-8-rem-274ff6ecaf.pdf</description>
     </item>
   </channel>
 </rss>

@@ -1,5 +1,22 @@
 [
   {
+    "id": 79715,
+    "title": "Corrigendum Public Viva Voce of Shida Shanti Lakhabhai (219999903010)",
+    "date": "2026-12-31",
+    "postedAt": "2026-12-31T12:00:00+05:30",
+    "category": "Circular",
+    "topic": "other",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/corrigendum-viva-voce-notice-shanti-shida-81500a2211.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/corrigendum-viva-voce-notice-shanti-shida-81500a2211.pdf",
+        "name": "Corrigendum Public Viva Voce of Shida Shanti Lakhabhai (219999903010)"
+      }
+    ],
+    "important": false,
+    "post": null
+  },
+  {
     "id": 79714,
     "title": "Pre-Submission Seminar of Parmar Rohitkumar Ranchhodbhai (Enrolment No. : 199999915515; Electronics & Communication Engineering Discipline)",
     "date": "2026-12-30",
@@ -7436,31 +7453,6 @@
       {
         "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/0-189999919026_Abstract%20of%20the%20Thesis_759870.pdf",
         "name": "Abstract"
-      }
-    ],
-    "important": false,
-    "post": null
-  },
-  {
-    "id": 69294,
-    "title": "PhD Notification No. 272/2026 for Sarika Sanjay Kanojia (189999914015)",
-    "date": "2026-10-07",
-    "postedAt": "2026-10-07T12:00:00+05:30",
-    "category": "PHD",
-    "topic": "noise",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Notification-%20Sarika%20Kanojia_201689.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Notification-%20Sarika%20Kanojia_201689.pdf",
-        "name": "PhD Notification No. 272/2026 for Sarika Sanjay Kanojia (189999914015)"
-      },
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Final%20signed%20thesis_189999914015_887882.pdf",
-        "name": "Thesis"
-      },
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Synopsis_189999914015_SSK_Sep_2026_845834.pdf",
-        "name": "Synopsis"
       }
     ],
     "important": false,

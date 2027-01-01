@@ -1,5 +1,290 @@
 [
   {
+    "id": 89731,
+    "title": "Notification for Result Declaration of Master of Architecture Sem 3 (Regular) Winter- 2026 Examination.",
+    "rawTitle": "Notification for Result Declaration of Master of Architecture Sem-3 (Regular) Winter- 2026 Examination.",
+    "date": "2027-01-01",
+    "postedAt": "2027-01-01T12:00:00+05:30",
+    "category": "Exam",
+    "categoryId": 2,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/img20270101-17350073-f15ceb28dd.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/img20270101-17350073-f15ceb28dd.pdf",
+        "name": "Notification for Result Declaration of Master of Architecture Sem-3 (Regular) Winter- 2026 Examination."
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "session": "Winter 2026",
+      "sessionSlug": "winter-2026",
+      "sessionYear": "2026",
+      "sessionName": "Winter",
+      "semester": 3,
+      "program": "Master of Architecture",
+      "programShort": "M.Arch",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": true,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false,
+      "resultKind": "main"
+    },
+    "topic": {
+      "type": "result",
+      "key": "result:winter-2026:main",
+      "label": "Result declared — Winter 2026",
+      "newsworthy": true,
+      "priority": 11
+    }
+  },
+  {
+    "id": 89730,
+    "title": "Notification for Result Declaration of Result of Doctor of Pharmacy (POST BACCALAUREATE) Year - 1 (Remedial) Winter - 2026 Examination.",
+    "rawTitle": "Notification for Result Declaration of Result of Doctor of Pharmacy (POST BACCALAUREATE) Year - 1 (Remedial) Winter - 2026 Examination.",
+    "date": "2027-01-01",
+    "postedAt": "2027-01-01T12:00:00+05:30",
+    "category": "Exam",
+    "categoryId": 2,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/img-20270101-0001-c6f36903f8.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/img-20270101-0001-c6f36903f8.pdf",
+        "name": "Notification for  Result  Declaration of  Result of Doctor of Pharmacy (POST BACCALAUREATE)  Year - 1 (Remedial)   Winter - 2026 Examination."
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "session": "Winter 2026",
+      "sessionSlug": "winter-2026",
+      "sessionYear": "2026",
+      "sessionName": "Winter",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": true,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false,
+      "resultKind": "recheck"
+    },
+    "topic": {
+      "type": "result",
+      "key": "result:winter-2026:recheck",
+      "label": "Recheck result declared — Winter 2026",
+      "newsworthy": true,
+      "priority": 10
+    }
+  },
+  {
+    "id": 89729,
+    "title": "Notification for Result Declaration of Diploma in Architecture Sem 6 (Remedial) of Winter-2026 Examination",
+    "rawTitle": "Notification for Result Declaration of Diploma in Architecture Sem-6 (Remedial) of Winter-2026 Examination",
+    "date": "2027-01-01",
+    "postedAt": "2027-01-01T12:00:00+05:30",
+    "category": "Exam",
+    "categoryId": 2,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/20270101200915-07f485fab5.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/20270101200915-07f485fab5.pdf",
+        "name": "Notification for Result Declaration of Diploma in Architecture Sem-6 (Remedial) of Winter-2026 Examination"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "session": "Winter 2026",
+      "sessionSlug": "winter-2026",
+      "sessionYear": "2026",
+      "sessionName": "Winter",
+      "semester": 6,
+      "program": "Diploma in Architecture",
+      "programShort": "D.Arch",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": true,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false,
+      "resultKind": "recheck"
+    },
+    "topic": {
+      "type": "result",
+      "key": "result:winter-2026:recheck",
+      "label": "Recheck result declared — Winter 2026",
+      "newsworthy": true,
+      "priority": 10
+    }
+  },
+  {
+    "id": 89728,
+    "title": "Circular-Best Ph. D. Thesis Award 2027",
+    "rawTitle": "Circular-Best Ph.D. Thesis Award 2027",
+    "date": "2027-01-01",
+    "postedAt": "2027-01-01T12:00:00+05:30",
+    "category": "PHD",
+    "categoryId": 3,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/circular-best-ph.d.-thesis-award-2027-7445bfab79.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/circular-best-ph.d.-thesis-award-2027-7445bfab79.pdf",
+        "name": "Circular-Best Ph.D. Thesis Award 2027"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/application-form-annexure-i-38a4a50f51.pdf",
+        "name": "APPLICATION FORM_Annexure-I.pdf"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/guidelines-for-declaring-best-ph.d.-thesis-award-bd3c06bb9a.pdf",
+        "name": "GUIDELINES FOR DECLARING BEST PH.D. THESIS AWARD.pdf"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "program": "PhD",
+      "programShort": "PhD",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "noise",
+      "key": "noise:phd",
+      "label": "PHD",
+      "newsworthy": false,
+      "priority": 0
+    }
+  },
+  {
+    "id": 89727,
+    "title": "EXTENSION IN DATE FOR FILLING EXAM FORMS OF WINTER 2026 EXAMINATION Diploma in Vocation (DV) Sem–1 (Regular) Students",
+    "rawTitle": "EXTENSION IN DATE FOR FILLING EXAM FORMS OF WINTER 2026 EXAMINATION Diploma in Vocation (DV) Sem–1 (Regular) Students",
+    "date": "2027-01-01",
+    "postedAt": "2027-01-01T12:00:00+05:30",
+    "category": "Exam",
+    "categoryId": 2,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/20270101144028-4bf899e4dc.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/20270101144028-4bf899e4dc.pdf",
+        "name": "EXTENSION IN DATE FOR FILLING EXAM FORMS OF WINTER 2026 EXAMINATION Diploma in Vocation (DV) Sem–1 (Regular) Students"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "session": "Winter 2026",
+      "sessionSlug": "winter-2026",
+      "sessionYear": "2026",
+      "sessionName": "Winter",
+      "semester": 1,
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": true,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "exam-form",
+      "key": "exam-form:winter-2026",
+      "label": "Exam form — Winter 2026",
+      "newsworthy": true,
+      "priority": 8
+    }
+  },
+  {
+    "id": 89726,
+    "title": "GEM Bid No. : GEM/2026/B/8347028 for Interenet Bandwidth for GTU-ITR campus",
+    "rawTitle": "GEM Bid No.: GEM/2026/B/8347028 for Interenet Bandwidth for GTU-ITR campus",
+    "date": "2027-01-01",
+    "postedAt": "2027-01-01T12:00:00+05:30",
+    "category": "Tender",
+    "categoryId": 6,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/gem-bidding-10250523-itr-673374ec57.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/gem-bidding-10250523-itr-673374ec57.pdf",
+        "name": "GEM Bid No.: GEM/2026/B/8347028  for Interenet Bandwidth for GTU-ITR campus"
+      }
+    ],
+    "important": true,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "program": "Bachelor of Interior Design",
+      "programShort": "BID",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "noise",
+      "key": "noise:tender",
+      "label": "Tender",
+      "newsworthy": false,
+      "priority": 0
+    }
+  },
+  {
+    "id": 89725,
+    "title": "GeM Bid No. : GEM/2026/B/8346955 for Interenet Bandwidth for GTU Main campus",
+    "rawTitle": "GeM Bid No.: GEM/2026/B/8346955 for Interenet Bandwidth for GTU Main campus",
+    "date": "2027-01-01",
+    "postedAt": "2027-01-01T12:00:00+05:30",
+    "category": "Tender",
+    "categoryId": 6,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/gem-bidding-10250444-1-40d8d7d6a8.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/gem-bidding-10250444-1-40d8d7d6a8.pdf",
+        "name": "GeM Bid No.: GEM/2026/B/8346955 for Interenet Bandwidth for GTU Main campus"
+      }
+    ],
+    "important": true,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "program": "Bachelor of Interior Design",
+      "programShort": "BID",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "noise",
+      "key": "noise:tender",
+      "label": "Tender",
+      "newsworthy": false,
+      "priority": 0
+    }
+  },
+  {
     "id": 89724,
     "title": "Public Viva-Voce of Kartik Chauhan (221459910002) on 08/01/2027",
     "rawTitle": "Public Viva-Voce of Kartik Chauhan (221459910002) on 08/01/2027",

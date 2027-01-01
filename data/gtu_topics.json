@@ -151,10 +151,11 @@
       79641,
       79669,
       79695,
-      79719
+      79719,
+      89727
     ],
     "firstSeen": "2026-09-27T04:22:49.877Z",
-    "lastPublished": "2026-12-31T10:18:36.825Z"
+    "lastPublished": "2027-01-01T13:16:50.955Z"
   },
   "term-extension:winter-2026": {
     "key": "term-extension:winter-2026",
@@ -283,10 +284,12 @@
       79717,
       79721,
       79720,
-      79723
+      79723,
+      89730,
+      89729
     ],
     "firstSeen": "2026-12-12T16:31:28.984Z",
-    "lastPublished": "2026-12-31T13:16:51.454Z"
+    "lastPublished": "2027-01-01T13:16:50.953Z"
   },
   "academic-calendar:2026-2027": {
     "key": "academic-calendar:2026-2027",
@@ -310,10 +313,11 @@
     "noticeIds": [
       79653,
       79662,
-      79688
+      79688,
+      89731
     ],
     "firstSeen": "2026-12-19T12:16:31.556Z",
-    "lastPublished": "2026-12-26T14:15:57.423Z"
+    "lastPublished": "2027-01-01T13:16:50.952Z"
   },
   "result:unspecified:main": {
     "key": "result:unspecified:main",

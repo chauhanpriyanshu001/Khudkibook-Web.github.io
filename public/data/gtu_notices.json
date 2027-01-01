@@ -1,5 +1,85 @@
 [
   {
+    "id": 89724,
+    "title": "Public Viva-Voce of Kartik Chauhan (221459910002) on 08/01/2027",
+    "date": "2027-01-01",
+    "postedAt": "2027-01-01T12:00:00+05:30",
+    "category": "Circular",
+    "topic": "other",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/public-viva-voce-notice-kartik-chauhan-306162874e.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/public-viva-voce-notice-kartik-chauhan-306162874e.pdf",
+        "name": "Public Viva-Voce of Kartik Chauhan (221459910002) on 08/01/2027"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/0-abstract-0c16058510.pdf",
+        "name": "Abstract"
+      }
+    ],
+    "important": false,
+    "post": null
+  },
+  {
+    "id": 89723,
+    "title": "PhD Notification No. 01/2027 for Pandya Purvang Hemantkumar (179999912014)",
+    "date": "2027-01-01",
+    "postedAt": "2027-01-01T12:00:00+05:30",
+    "category": "Circular",
+    "topic": "other",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/notification-purvang-pandya-9db6079856.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/notification-purvang-pandya-9db6079856.pdf",
+        "name": "PhD Notification No. 01/2027 for Pandya Purvang Hemantkumar (179999912014)"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/1.-179999912014-phd-thesis-c567463c2d.pdf",
+        "name": "Thesis"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/2.-synopsis-179999912014-1243130030.pdf",
+        "name": "Synopsis"
+      }
+    ],
+    "important": false,
+    "post": null
+  },
+  {
+    "id": 89722,
+    "title": "Guidelines and Instructions Regarding Online Marks Entry For B. E (BI-Annual) Sem 1 (Remedial) & Sem 2 (Regular)) Winter-2026 Examination.",
+    "date": "2027-01-01",
+    "postedAt": "2027-01-01T12:00:00+05:30",
+    "category": "Exam",
+    "topic": "other",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/miv-biannual-12-w-26-d47985d213.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/miv-biannual-12-w-26-d47985d213.pdf",
+        "name": "Guidelines and Instructions Regarding Online Marks Entry For B.E (BI-Annual) Sem -1 (Remedial) & Sem-2 (Regular))  Winter-2026 Examination."
+      }
+    ],
+    "important": false,
+    "post": null
+  },
+  {
+    "id": 89721,
+    "title": "Guidelines and Instructions Regarding Online Marks Entry For B. E(Sem 1 & 3(Regular/Remedial) & Sem 2 (Remedial)), B. E Working Professional (Sem 3 (Regular/Remedial), B. E NCC(Sem 5 (RegularRemedial) & Sem 4 & 6 (Remedial)) and B. Arch (Sem 1 (Regular/Remedial) & Sem 2 (Remedial)) Winter-2026 Examination.",
+    "date": "2027-01-01",
+    "postedAt": "2027-01-01T12:00:00+05:30",
+    "category": "Exam",
+    "topic": "other",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/miv-b.e-1to3-wp3-ncc-4to6-ba-12-w26-0df6316c6f.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/miv-b.e-1to3-wp3-ncc-4to6-ba-12-w26-0df6316c6f.pdf",
+        "name": "Guidelines and Instructions Regarding Online Marks Entry For B.E(Sem- 1 & 3(Regular/Remedial) & Sem- 2 (Remedial)), B.E Working Professional (Sem- 3 (Regular/Remedial), B.E NCC(Sem- 5 (RegularRemedial) & Sem- 4 & 6 (Remedial)) and B.Arch (Sem-1 (Regular/Remedial) & Sem-2 (Remedial))  Winter-2026 Examination."
+      }
+    ],
+    "important": false,
+    "post": null
+  },
+  {
     "id": 79725,
     "title": "Pre-Submission Seminar of Mansi Rastogi (Enrolment No. : 209999915004; Electronics & Communication Engineering Discipline)",
     "date": "2026-12-31",
@@ -7373,73 +7453,5 @@
     ],
     "important": false,
     "post": "/blog/gtu-recheck-result-summer-2026.html"
-  },
-  {
-    "id": 69308,
-    "title": "Notification for result declaration of Bachelor of Architecture Sem 2 (Remedial) Recheck/ Reassessment of Summer - 2026 Examination.",
-    "date": "2026-10-08",
-    "postedAt": "2026-10-08T12:00:00+05:30",
-    "category": "Exam",
-    "topic": "result",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/ba-2-rem-640bd64d0d.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/ba-2-rem-640bd64d0d.pdf",
-        "name": "BA_2_REM.pdf"
-      }
-    ],
-    "important": false,
-    "post": "/blog/gtu-recheck-result-summer-2026.html"
-  },
-  {
-    "id": 69307,
-    "title": "Notification for result declaration of Bachelor of Architecture Sem 2 (Regular) Recheck/ Reassessment of Summer - 2026 Examination.",
-    "date": "2026-10-08",
-    "postedAt": "2026-10-08T12:00:00+05:30",
-    "category": "Exam",
-    "topic": "result",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/ba-2-reg-2a2cc07065.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/ba-2-reg-2a2cc07065.pdf",
-        "name": "BA_2_REG.pdf"
-      }
-    ],
-    "important": false,
-    "post": "/blog/gtu-recheck-result-summer-2026.html"
-  },
-  {
-    "id": 69306,
-    "title": "Pre-Submission Seminar of Parekh Aarti Manojkumar (Enrollment No. : 219999913025; Computer / It Engineering Discipline) on 16/10/2026",
-    "date": "2026-10-08",
-    "postedAt": "2026-10-08T12:00:00+05:30",
-    "category": "PHD",
-    "topic": "noise",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Parekh%20Aarti_OS_362634.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Parekh%20Aarti_OS_362634.pdf",
-        "name": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Parekh%20Aarti_OS_362634.pdf"
-      }
-    ],
-    "important": false,
-    "post": null
-  },
-  {
-    "id": 69305,
-    "title": "Pre-Submission Seminar of Pipavat Kapilkumar Bhagvandas (Enrollment No. : 169999919016; Mechanical Engineering Discipline) on 27/10/2026",
-    "date": "2026-10-08",
-    "postedAt": "2026-10-08T12:00:00+05:30",
-    "category": "PHD",
-    "topic": "noise",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Pipavat%20Kapil_OS_892244.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Pipavat%20Kapil_OS_892244.pdf",
-        "name": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Pipavat%20Kapil_OS_892244.pdf"
-      }
-    ],
-    "important": false,
-    "post": null
   }
 ]

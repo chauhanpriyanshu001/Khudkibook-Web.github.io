@@ -1,5 +1,176 @@
 [
   {
+    "id": 89724,
+    "title": "Public Viva-Voce of Kartik Chauhan (221459910002) on 08/01/2027",
+    "rawTitle": "Public Viva-Voce of Kartik Chauhan (221459910002) on 08/01/2027",
+    "date": "2027-01-01",
+    "postedAt": "2027-01-01T12:00:00+05:30",
+    "category": "Circular",
+    "categoryId": 1,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/public-viva-voce-notice-kartik-chauhan-306162874e.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/public-viva-voce-notice-kartik-chauhan-306162874e.pdf",
+        "name": "Public Viva-Voce of Kartik Chauhan (221459910002) on 08/01/2027"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/0-abstract-0c16058510.pdf",
+        "name": "Abstract"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false,
+      "eventDate": "2027-01-08"
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:89724",
+      "label": "Circular",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
+    "id": 89723,
+    "title": "PhD Notification No. 01/2027 for Pandya Purvang Hemantkumar (179999912014)",
+    "rawTitle": "PhD Notification No. 01/2027 for Pandya Purvang Hemantkumar (179999912014)",
+    "date": "2027-01-01",
+    "postedAt": "2027-01-01T12:00:00+05:30",
+    "category": "Circular",
+    "categoryId": 1,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/notification-purvang-pandya-9db6079856.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/notification-purvang-pandya-9db6079856.pdf",
+        "name": "PhD Notification No. 01/2027 for Pandya Purvang Hemantkumar (179999912014)"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/1.-179999912014-phd-thesis-c567463c2d.pdf",
+        "name": "Thesis"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/2.-synopsis-179999912014-1243130030.pdf",
+        "name": "Synopsis"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "program": "PhD",
+      "programShort": "PhD",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:89723",
+      "label": "Circular",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
+    "id": 89722,
+    "title": "Guidelines and Instructions Regarding Online Marks Entry For B. E (BI-Annual) Sem 1 (Remedial) & Sem 2 (Regular)) Winter-2026 Examination.",
+    "rawTitle": "Guidelines and Instructions Regarding Online Marks Entry For B.E (BI-Annual) Sem -1 (Remedial) & Sem-2 (Regular)) Winter-2026 Examination.",
+    "date": "2027-01-01",
+    "postedAt": "2027-01-01T12:00:00+05:30",
+    "category": "Exam",
+    "categoryId": 2,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/miv-biannual-12-w-26-d47985d213.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/miv-biannual-12-w-26-d47985d213.pdf",
+        "name": "Guidelines and Instructions Regarding Online Marks Entry For B.E (BI-Annual) Sem -1 (Remedial) & Sem-2 (Regular))  Winter-2026 Examination."
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "session": "Winter 2026",
+      "sessionSlug": "winter-2026",
+      "sessionYear": "2026",
+      "sessionName": "Winter",
+      "semester": 1,
+      "program": "Bachelor of Engineering",
+      "programShort": "BE",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": true,
+      "isRemedial": true,
+      "isTermExtension": false,
+      "isBiAnnual": true,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:89722",
+      "label": "Exam",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
+    "id": 89721,
+    "title": "Guidelines and Instructions Regarding Online Marks Entry For B. E(Sem 1 & 3(Regular/Remedial) & Sem 2 (Remedial)), B. E Working Professional (Sem 3 (Regular/Remedial), B. E NCC(Sem 5 (RegularRemedial) & Sem 4 & 6 (Remedial)) and B. Arch (Sem 1 (Regular/Remedial) & Sem 2 (Remedial)) Winter-2026 Examination.",
+    "rawTitle": "Guidelines and Instructions Regarding Online Marks Entry For B.E(Sem- 1 & 3(Regular/Remedial) & Sem- 2 (Remedial)), B.E Working Professional (Sem- 3 (Regular/Remedial), B.E NCC(Sem- 5 (RegularRemedial) & Sem- 4 & 6 (Remedial)) and B.Arch (Sem-1 (Regular/Remedial) & Sem-2 (Remedial)) Winter-2026 Examination.",
+    "date": "2027-01-01",
+    "postedAt": "2027-01-01T12:00:00+05:30",
+    "category": "Exam",
+    "categoryId": 2,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/miv-b.e-1to3-wp3-ncc-4to6-ba-12-w26-0df6316c6f.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/miv-b.e-1to3-wp3-ncc-4to6-ba-12-w26-0df6316c6f.pdf",
+        "name": "Guidelines and Instructions Regarding Online Marks Entry For B.E(Sem- 1 & 3(Regular/Remedial) & Sem- 2 (Remedial)), B.E Working Professional (Sem- 3 (Regular/Remedial), B.E NCC(Sem- 5 (RegularRemedial) & Sem- 4 & 6 (Remedial)) and B.Arch (Sem-1 (Regular/Remedial) & Sem-2 (Remedial))  Winter-2026 Examination."
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "session": "Winter 2026",
+      "sessionSlug": "winter-2026",
+      "sessionYear": "2026",
+      "sessionName": "Winter",
+      "semester": 1,
+      "semesterFrom": 1,
+      "semesterTo": 3,
+      "program": "Bachelor of Engineering",
+      "programShort": "BE",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": true,
+      "isRemedial": true,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:89721",
+      "label": "Exam",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
     "id": 79725,
     "title": "Pre-Submission Seminar of Mansi Rastogi (Enrolment No. : 209999915004; Electronics & Communication Engineering Discipline)",
     "rawTitle": "Pre-Submission Seminar of Mansi Rastogi (Enrolment No.: 209999915004; Electronics & Communication Engineering Discipline)",

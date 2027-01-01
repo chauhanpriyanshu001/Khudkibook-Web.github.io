@@ -1,5 +1,50 @@
 [
   {
+    "id": 89732,
+    "title": "Final Result Notification_Ph. D. Admission 2026-27",
+    "rawTitle": "Final Result Notification_Ph.D. Admission 2026-27",
+    "date": "2027-01-01",
+    "postedAt": "2027-01-01T12:00:00+05:30",
+    "category": "PHD",
+    "categoryId": 3,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/rpp-result-2026-27-709a6affe5.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/rpp-result-2026-27-709a6affe5.pdf",
+        "name": "Final Result Notification_Ph.D. Admission 2026-27"
+      },
+      {
+        "url": "http://phdprereg.gtu.ac.in/",
+        "name": "Pre-Registration Form for Admission to Ph.D. Programme for the Academic Year 2026-27"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/important-instructions-for-submission-of-pre-registration-fo-a28f2ffa72.pdf",
+        "name": "Instructions to fill the Pre-Registration Form"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "academicYear": "2026-27",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false,
+      "resultKind": "main"
+    },
+    "topic": {
+      "type": "noise",
+      "key": "noise:phd",
+      "label": "PHD",
+      "newsworthy": false,
+      "priority": 0
+    }
+  },
+  {
     "id": 89731,
     "title": "Notification for Result Declaration of Master of Architecture Sem 3 (Regular) Winter- 2026 Examination.",
     "rawTitle": "Notification for Result Declaration of Master of Architecture Sem-3 (Regular) Winter- 2026 Examination.",

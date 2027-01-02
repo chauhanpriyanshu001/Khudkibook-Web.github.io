@@ -1,5 +1,44 @@
 [
   {
+    "id": 99736,
+    "title": "Enrollment Process for A. Y. 2026-27: Phase-1 for Bachelor of Pharmacy, Diploma in Pharmacy, Master of Pharmacy, Pharm. D. and Pharm. D (PB) -Penalty Phase",
+    "rawTitle": "Enrollment Process for A.Y. 2026-27: Phase-1 for Bachelor of Pharmacy, Diploma in Pharmacy, Master of Pharmacy, Pharm.D. and Pharm.D (PB) -Penalty Phase",
+    "date": "2027-01-02",
+    "postedAt": "2027-01-02T12:00:00+05:30",
+    "category": "Academic",
+    "categoryId": 10,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/enrollment-circular-2026-27-pharmacy-fc-phase-1-penalty-ba3134964b.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/enrollment-circular-2026-27-pharmacy-fc-phase-1-penalty-ba3134964b.pdf",
+        "name": "Enrollment Process for A.Y. 2026-27: Phase-1 for Bachelor of Pharmacy, Diploma in Pharmacy, Master of Pharmacy, Pharm.D. and Pharm.D (PB) -Penalty Phase"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "academicYear": "2026-2027",
+      "academicYearSlug": "2026-2027",
+      "program": "Bachelor of Pharmacy",
+      "programShort": "B.Pharm",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "other",
+      "key": "other:99736",
+      "label": "Academic",
+      "newsworthy": false,
+      "priority": 2
+    }
+  },
+  {
     "id": 99735,
     "title": "Pre-Submission Seminar of Gohil Shaktisinh Narendrasinh (Enrolment No. : 199999914508; Electrical Engineering Discipline)",
     "rawTitle": "Pre-Submission Seminar of Gohil Shaktisinh Narendrasinh (Enrolment No.: 199999914508; Electrical Engineering Discipline)",
@@ -1415,6 +1454,18 @@
       {
         "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/diploma-engineering-moocs-list-part-1-7216a72437.pdf",
         "name": "List of MOOCs for Diploma in Engineering  Even Term (January- 2027). (Part-1)"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/moocs-even-term-january-2027-me-part-2-5b9fb91773.pdf",
+        "name": "List of MOOCs (January 2027 ) for Even Term A.Y. 2026-27 of Master of Engineering. (Part 2)"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/moocs-even-term-january-2027-me-part-1-399e3addc9.pdf",
+        "name": "List of MOOCs (January 2027 ) for Even Term A.Y. 2026-27 of Master of Engineering. (Part 1)"
+      },
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/moocs-even-term-january-2027-format-be-bb5d033c30.pdf",
+        "name": "List of MOOCs (January 2027 ) for Even Term A.Y. 2026-27 of Bachelor of Engineering. (Part 1)"
       }
     ],
     "important": false,

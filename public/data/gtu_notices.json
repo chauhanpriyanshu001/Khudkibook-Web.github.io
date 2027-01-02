@@ -1,5 +1,22 @@
 [
   {
+    "id": 99735,
+    "title": "Pre-Submission Seminar of Gohil Shaktisinh Narendrasinh (Enrolment No. : 199999914508; Electrical Engineering Discipline)",
+    "date": "2027-01-02",
+    "postedAt": "2027-01-02T12:00:00+05:30",
+    "category": "PHD",
+    "topic": "noise",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/gohil-shaktisinh-narendrasinh-os-73487d468a.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/gohil-shaktisinh-narendrasinh-os-73487d468a.pdf",
+        "name": "Pre-Submission Seminar of Gohil Shaktisinh Narendrasinh (Enrolment No.: 199999914508; Electrical Engineering Discipline)"
+      }
+    ],
+    "important": false,
+    "post": null
+  },
+  {
     "id": 89736,
     "title": "GeM Bid 2: GEM/2027/B/8462560 for Purchase of Books for GTU-CENTRAL LIBRARY",
     "date": "2027-01-02",
@@ -7428,22 +7445,5 @@
     ],
     "important": false,
     "post": "/blog/gtu-recheck-result-summer-2026.html"
-  },
-  {
-    "id": 69323,
-    "title": "Extension in dates regarding filling the Remedial /Term Extension Remedial Exam Forms of BE (Sem – 1 to 4), BE Working Professional (Sem – 3 & 4) & PDDC (Sem 1 to 8) Winter-2026 Examination",
-    "date": "2026-10-13",
-    "postedAt": "2026-10-13T12:00:00+05:30",
-    "category": "Exam",
-    "topic": "term-extension",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261013151501-5fbebff3c2.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/20261013151501-5fbebff3c2.pdf",
-        "name": "20261013151501.pdf"
-      }
-    ],
-    "important": false,
-    "post": "/blog/gtu-winter-2026-term-extension-form.html"
   }
 ]

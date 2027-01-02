@@ -1,5 +1,73 @@
 [
   {
+    "id": 89736,
+    "title": "GeM Bid 2: GEM/2027/B/8462560 for Purchase of Books for GTU-CENTRAL LIBRARY",
+    "date": "2027-01-02",
+    "postedAt": "2027-01-02T12:00:00+05:30",
+    "category": "Tender",
+    "topic": "noise",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/gem-bidding-10383898-bid2-9c4bbe468e.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/gem-bidding-10383898-bid2-9c4bbe468e.pdf",
+        "name": "GeM Bid 2 :  GEM/2027/B/8462560   for Purchase of Books for GTU-CENTRAL LIBRARY"
+      }
+    ],
+    "important": true,
+    "post": null
+  },
+  {
+    "id": 89735,
+    "title": "GeM Bid 1: GEM/2027/B/8462459 for Purchase of Books for GTU-CENTRAL LIBRARY",
+    "date": "2027-01-02",
+    "postedAt": "2027-01-02T12:00:00+05:30",
+    "category": "Tender",
+    "topic": "noise",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/gem-bidding-10383772-bid1-1-26a65388bf.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/gem-bidding-10383772-bid1-1-26a65388bf.pdf",
+        "name": "GeM Bid 1 :  GEM/2027/B/8462459 for Purchase of Books for GTU-CENTRAL LIBRARY"
+      }
+    ],
+    "important": true,
+    "post": null
+  },
+  {
+    "id": 89734,
+    "title": "Corrigendum-1 with Reference to Notice Inviting Quotation for Plumbing and other miscellaneous works at GTU-ITR campus, village Mevad, District Mehsana.",
+    "date": "2027-01-02",
+    "postedAt": "2027-01-02T12:00:00+05:30",
+    "category": "Tender",
+    "topic": "noise",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/corrigendum-1-extension-of-quotation-13f9633c1f.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/corrigendum-1-extension-of-quotation-13f9633c1f.pdf",
+        "name": "Corrigendum-1 with Reference to Notice Inviting Quotation for Plumbing and other miscellaneous works at GTU-ITR campus, village Mevad, District Mehsana."
+      }
+    ],
+    "important": false,
+    "post": null
+  },
+  {
+    "id": 89733,
+    "title": "Notification for result declaration of Bachelor of Architecture Sem 10 (Remedial) of Winter - 2026 Examination",
+    "date": "2027-01-02",
+    "postedAt": "2027-01-02T12:00:00+05:30",
+    "category": "Exam",
+    "topic": "result",
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/ba-sem-10-rem.-24cd42e6b2.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/ba-sem-10-rem.-24cd42e6b2.pdf",
+        "name": "Notification for result declaration of Bachelor of Architecture Sem - 10 (Remedial) of Winter - 2026 Examination"
+      }
+    ],
+    "important": false,
+    "post": "/blog/gtu-recheck-result-winter-2026.html"
+  },
+  {
     "id": 89732,
     "title": "Final Result Notification_Ph. D. Admission 2026-27",
     "date": "2027-01-01",
@@ -373,7 +441,7 @@
   },
   {
     "id": 79716,
-    "title": "Information about some research grants available during Feb-27-Mar-27",
+    "title": "Information about some research grants available during Jan-27-Mar-27",
     "date": "2026-12-31",
     "postedAt": "2026-12-31T12:00:00+05:30",
     "category": "Potential Funding Resources",
@@ -382,7 +450,7 @@
     "documents": [
       {
         "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/feb-27-2a58319fe9.docx",
-        "name": "Information about some research grants available during Feb-27-Mar-27"
+        "name": "Information about some research grants available during Jan-27-Mar-27"
       }
     ],
     "important": false,
@@ -7377,85 +7445,5 @@
     ],
     "important": false,
     "post": "/blog/gtu-winter-2026-term-extension-form.html"
-  },
-  {
-    "id": 69322,
-    "title": "Corrigendum Pre-Submission Seminar of Modi Arpit Harivadan (Enrollment No. : 199999919558; Mechanical Engineering Discipline) on 30/10/2026",
-    "date": "2026-10-13",
-    "postedAt": "2026-10-13T12:00:00+05:30",
-    "category": "PHD",
-    "topic": "noise",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Corrigendum%20Pre-Submission%20Seminar%20Notice%20Modi%20Arpit_Os_268886.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Corrigendum%20Pre-Submission%20Seminar%20Notice%20Modi%20Arpit_Os_268886.pdf",
-        "name": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Corrigendum%20Pre-Submission%20Seminar%20Notice%20Modi%20Arpit_Os_268886.pdf"
-      }
-    ],
-    "important": false,
-    "post": null
-  },
-  {
-    "id": 69321,
-    "title": "Public Viva-Voce of Joshi Parth Harkishan (189999912027) on 23/10/2026",
-    "date": "2026-10-12",
-    "postedAt": "2026-10-12T12:00:00+05:30",
-    "category": "PHD",
-    "topic": "noise",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Public%20Viva%20Voce-%20Parth%20Joshi_746892.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Public%20Viva%20Voce-%20Parth%20Joshi_746892.pdf",
-        "name": "Viva-Voce Notice"
-      },
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/0-Format_Abstract%20of%20the%20Thesis%20189999912027_964868.pdf",
-        "name": "Abstract"
-      }
-    ],
-    "important": false,
-    "post": null
-  },
-  {
-    "id": 69320,
-    "title": "Extension of last date for submission of MOOCs for Batch 2025 (Regular) and 2024 & 2023 (Remedial)",
-    "date": "2026-10-12",
-    "postedAt": "2026-10-12T12:00:00+05:30",
-    "category": "PHD",
-    "topic": "noise",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Extension%20of%20last%20date%20for%20submission%20of%20MOOCs%20for%20Batch%202025%20%28Regular%29%20and%202024%20&%202023%20%28Remedial%29_0001_275775.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Extension%20of%20last%20date%20for%20submission%20of%20MOOCs%20for%20Batch%202025%20%28Regular%29%20and%202024%20&%202023%20%28Remedial%29_0001_275775.pdf",
-        "name": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Extension%20of%20last%20date%20for%20submission%20of%20MOOCs%20for%20Batch%202025%20%28Regular%29%20and%202024%20&%202023%20%28Remedial%29_0001_275775.pdf"
-      }
-    ],
-    "important": false,
-    "post": null
-  },
-  {
-    "id": 69319,
-    "title": "PhD Notification No. 275/2026 for Gevariya Rinkuben Jayantibhai (219999903024)",
-    "date": "2026-10-12",
-    "postedAt": "2026-10-12T12:00:00+05:30",
-    "category": "PHD",
-    "topic": "noise",
-    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Notification-%20Rinku%20Gevariya_562677.pdf",
-    "documents": [
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Notification-%20Rinku%20Gevariya_562677.pdf",
-        "name": "PhD Notification No. 275/2026 for Gevariya Rinkuben Jayantibhai (219999903024)"
-      },
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/Full%20PhD%20Thesis%20-Rinku_931819.pdf",
-        "name": "Thesis"
-      },
-      {
-        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/PhD%20Synopsis_287119.pdf",
-        "name": "Synopsis"
-      }
-    ],
-    "important": false,
-    "post": null
   }
 ]

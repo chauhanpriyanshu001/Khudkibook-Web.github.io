@@ -1,5 +1,157 @@
 [
   {
+    "id": 89736,
+    "title": "GeM Bid 2: GEM/2027/B/8462560 for Purchase of Books for GTU-CENTRAL LIBRARY",
+    "rawTitle": "GeM Bid 2 : GEM/2027/B/8462560 for Purchase of Books for GTU-CENTRAL LIBRARY",
+    "date": "2027-01-02",
+    "postedAt": "2027-01-02T12:00:00+05:30",
+    "category": "Tender",
+    "categoryId": 6,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/gem-bidding-10383898-bid2-9c4bbe468e.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/gem-bidding-10383898-bid2-9c4bbe468e.pdf",
+        "name": "GeM Bid 2 :  GEM/2027/B/8462560   for Purchase of Books for GTU-CENTRAL LIBRARY"
+      }
+    ],
+    "important": true,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "program": "Bachelor of Interior Design",
+      "programShort": "BID",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "noise",
+      "key": "noise:tender",
+      "label": "Tender",
+      "newsworthy": false,
+      "priority": 0
+    }
+  },
+  {
+    "id": 89735,
+    "title": "GeM Bid 1: GEM/2027/B/8462459 for Purchase of Books for GTU-CENTRAL LIBRARY",
+    "rawTitle": "GeM Bid 1 : GEM/2027/B/8462459 for Purchase of Books for GTU-CENTRAL LIBRARY",
+    "date": "2027-01-02",
+    "postedAt": "2027-01-02T12:00:00+05:30",
+    "category": "Tender",
+    "categoryId": 6,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/gem-bidding-10383772-bid1-1-26a65388bf.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/gem-bidding-10383772-bid1-1-26a65388bf.pdf",
+        "name": "GeM Bid 1 :  GEM/2027/B/8462459 for Purchase of Books for GTU-CENTRAL LIBRARY"
+      }
+    ],
+    "important": true,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "program": "Bachelor of Interior Design",
+      "programShort": "BID",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "noise",
+      "key": "noise:tender",
+      "label": "Tender",
+      "newsworthy": false,
+      "priority": 0
+    }
+  },
+  {
+    "id": 89734,
+    "title": "Corrigendum-1 with Reference to Notice Inviting Quotation for Plumbing and other miscellaneous works at GTU-ITR campus, village Mevad, District Mehsana.",
+    "rawTitle": "Corrigendum-1 with Reference to Notice Inviting Quotation for Plumbing and other miscellaneous works at GTU-ITR campus, village Mevad, District Mehsana.",
+    "date": "2027-01-02",
+    "postedAt": "2027-01-02T12:00:00+05:30",
+    "category": "Tender",
+    "categoryId": 6,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/corrigendum-1-extension-of-quotation-13f9633c1f.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/corrigendum-1-extension-of-quotation-13f9633c1f.pdf",
+        "name": "Corrigendum-1 with Reference to Notice Inviting Quotation for Plumbing and other miscellaneous works at GTU-ITR campus, village Mevad, District Mehsana."
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": false,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false
+    },
+    "topic": {
+      "type": "noise",
+      "key": "noise:tender",
+      "label": "Tender",
+      "newsworthy": false,
+      "priority": 0
+    }
+  },
+  {
+    "id": 89733,
+    "title": "Notification for result declaration of Bachelor of Architecture Sem 10 (Remedial) of Winter - 2026 Examination",
+    "rawTitle": "Notification for result declaration of Bachelor of Architecture Sem - 10 (Remedial) of Winter - 2026 Examination",
+    "date": "2027-01-02",
+    "postedAt": "2027-01-02T12:00:00+05:30",
+    "category": "Exam",
+    "categoryId": 2,
+    "link": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/ba-sem-10-rem.-24cd42e6b2.pdf",
+    "documents": [
+      {
+        "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2027/ba-sem-10-rem.-24cd42e6b2.pdf",
+        "name": "Notification for result declaration of Bachelor of Architecture Sem - 10 (Remedial) of Winter - 2026 Examination"
+      }
+    ],
+    "important": false,
+    "source": "gtu.ac.in",
+    "sourcePage": "https://gtu.ac.in/academics/circulars",
+    "facts": {
+      "session": "Winter 2026",
+      "sessionSlug": "winter-2026",
+      "sessionYear": "2026",
+      "sessionName": "Winter",
+      "semester": 10,
+      "program": "Bachelor of Architecture",
+      "programShort": "B.Arch",
+      "isRecheck": false,
+      "isReassessment": false,
+      "isRegular": false,
+      "isRemedial": true,
+      "isTermExtension": false,
+      "isBiAnnual": false,
+      "isSupplementary": false,
+      "resultKind": "recheck"
+    },
+    "topic": {
+      "type": "result",
+      "key": "result:winter-2026:recheck",
+      "label": "Recheck result declared — Winter 2026",
+      "newsworthy": true,
+      "priority": 10
+    }
+  },
+  {
     "id": 89732,
     "title": "Final Result Notification_Ph. D. Admission 2026-27",
     "rawTitle": "Final Result Notification_Ph.D. Admission 2026-27",
@@ -825,8 +977,8 @@
   },
   {
     "id": 79716,
-    "title": "Information about some research grants available during Feb-27-Mar-27",
-    "rawTitle": "Information about some research grants available during Feb-27-Mar-27",
+    "title": "Information about some research grants available during Jan-27-Mar-27",
+    "rawTitle": "Information about some research grants available during Jan-27-Mar-27",
     "date": "2026-12-31",
     "postedAt": "2026-12-31T12:00:00+05:30",
     "category": "Potential Funding Resources",
@@ -835,7 +987,7 @@
     "documents": [
       {
         "url": "https://s3-ap-southeast-1.amazonaws.com/gtusitecirculars/uploads/2026/feb-27-2a58319fe9.docx",
-        "name": "Information about some research grants available during Feb-27-Mar-27"
+        "name": "Information about some research grants available during Jan-27-Mar-27"
       }
     ],
     "important": false,
